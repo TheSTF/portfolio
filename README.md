@@ -47,5 +47,5 @@ python3 -m http.server 8000
 ## Contact
 
 - **Email** : [bassirima.sanogo@etu.univ-grenoble-alpes.fr](mailto:bassirima.sanogo@etu.univ-grenoble-alpes.fr)
-- **LinkedIn** : [linkedin.com/in/sanogo-bassirima](https://linkedin.com/in/sanogo-bassirima)
+- **LinkedIn** : [linkedin.com/in/sanogo-bassirima-942b122b3](https://www.linkedin.com/in/sanogo-bassirima-942b122b3)
 - **GitHub** : [github.com/thestf](https://github.com/thestf)
