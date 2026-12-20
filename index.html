@@ -12,7 +12,7 @@
   <meta name="robots" content="index, follow" />
   <meta
     name="keywords"
-    content="Bassirima Sanogo, Systèmes Embarqués, Instrumentation, IESE3, Polytech Grenoble, Saint-Martin-d'Hères, Grenoble, C Bare-Metal, STM32, Assembleur ARM, KiCad 10, PCB, Électronique de puissance, MPPT, Automatique industrielle, Siemens S7-1500, TIA Portal, PyTorch, Double DQN, Fusion nucléaire, Stage 2027, Alternance 2027"
+    content="Bassirima Sanogo, Systèmes Embarqués, Instrumentation, IESE3, Polytech Grenoble, Saint-Martin-d'Hères, Grenoble, C Bare-Metal, STM32, Assembleur ARM, KiCad 10, PCB, Électronique de puissance, RF 434 MHz, NanoVNA, RTL-SDR, MPPT, Automatique industrielle, Siemens S7-1500, TIA Portal, PyTorch, Double DQN, Fusion nucléaire, Stage 2027, Alternance 2027"
   />
   <meta name="theme-color" content="#0B0F17" />
   <link id="canonical-link" rel="canonical" href="https://thestf.github.io/portfolio/" />
@@ -74,6 +74,7 @@
         "STM32",
         "KiCad PCB Design",
         "Analog & Power Electronics",
+        "RF Electronics & Transmission Lines (NanoVNA, RTL-SDR)",
         "Industrial Control & PLC",
         "Scientific Instrumentation",
         "Numerical Simulation",
@@ -528,7 +529,7 @@
         </div>
 
         <p class="mt-3 max-w-2xl text-sm sm:text-[15px] leading-relaxed text-slate-400" data-i18n="sec_projects_desc">
-          Sélection de 10 réalisations techniques couvrant l'embarqué bare-metal, la CAO PCB, l'électronique de puissance, l'automatique industrielle et la simulation numérique.
+          Sélection de 11 réalisations techniques couvrant l'embarqué bare-metal, la CAO PCB, l'électronique RF et de puissance, l'automatique industrielle et la simulation numérique.
         </p>
 
         <!-- Barre de filtres interactifs (5 catégories) + compteur -->
@@ -588,7 +589,7 @@
           </div>
 
           <p id="projets-count" class="font-mono text-xs text-slate-400 tabular-nums whitespace-nowrap shrink-0" aria-live="polite">
-            10 / 10 projets
+            11 / 11 projets
           </p>
         </div>
 
@@ -618,7 +619,7 @@
               </h3>
             </div>
             <span id="projets-other-count" class="font-mono text-[11px] text-slate-400 tabular-nums">
-              6 / 6
+              7 / 7
             </span>
           </div>
           <div id="projets-other-container" class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
@@ -695,6 +696,9 @@
               </span>
               <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_boost_mppt">
                 DC-DC Boost &amp; MPPT solaire (IRF1104, FR105)
+              </span>
+              <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_rf_uhf">
+                RF / UHF 434 MHz (ligne bifilaire, adaptation d'impédance, NanoVNA, RTL-SDR)
               </span>
               <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_mosfet">
                 Amplificateurs MOSFET (BS170/BS250 push-pull)
@@ -1524,7 +1528,7 @@
           sec_projects_title: 'Projets',
           sec_projects_meta: 'Embarqué & PCB · Puissance · Automatique · Simulation & IA',
           sec_projects_desc:
-            "Sélection de 10 réalisations techniques couvrant l'embarqué bare-metal, la CAO PCB, l'électronique de puissance, l'automatique industrielle et la simulation numérique.",
+            "Sélection de 11 réalisations techniques couvrant l'embarqué bare-metal, la CAO PCB, l'électronique RF et de puissance, l'automatique industrielle et la simulation numérique.",
           filter_group_aria: 'Filtrer les projets par catégorie',
           filter_all: 'Tous',
           filter_embedded_pcb: 'Embarqué & PCB',
@@ -1567,6 +1571,7 @@
           skill_col_2_sub: 'CAO PCB · Conversion DC-DC · Analogique & Mesures',
           tag_kicad: 'CAO PCB KiCad 10 (schéma, routage 2 couches, plan de masse, ERC/DRC, GerbView, Gerber/Excellon, BOM)',
           tag_boost_mppt: 'DC-DC Boost & MPPT solaire (IRF1104, FR105)',
+          tag_rf_uhf: "RF / UHF 434 MHz (ligne bifilaire, adaptation d'impédance, NanoVNA, RTL-SDR)",
           tag_mosfet: 'Amplificateurs MOSFET (BS170/BS250 push-pull)',
           tag_opamp: 'AOP (LM358, LF356, filtrage actif, Schmitt)',
           tag_sensors: 'Capteurs (LM335, LDR, micro électret, DHT11, optiques/inductifs)',
@@ -1591,7 +1596,7 @@
           edu_1_school: 'Polytech Grenoble (Grenoble INP - UGA)',
           edu_1_degree: "Diplôme d'Ingénieur IESE (Informatique et Électronique des Systèmes Embarqués)",
           edu_1_details:
-            'Cours clés : Microcontrôleurs, C Bare-Metal & Assembleur ARM, Électronique Analogique & de Puissance, Automatique & API (Siemens TIA Portal), Traitement du Signal.',
+            'Cours clés : Microcontrôleurs, C Bare-Metal & Assembleur ARM, Électronique Analogique, RF & de Puissance, Automatique & API (Siemens TIA Portal), Traitement du Signal.',
           edu_2_period: '2023 – 2025',
           edu_2_location: 'Casablanca',
           edu_2_school: 'ESTEM, Casablanca',
@@ -1688,7 +1693,7 @@
           sec_projects_title: 'Projects',
           sec_projects_meta: 'Embedded & PCB · Power · Control · Simulation & AI',
           sec_projects_desc:
-            '10 selected engineering projects spanning bare-metal embedded firmware, PCB design, power electronics, industrial control, and numerical simulation.',
+            '11 selected engineering projects spanning bare-metal embedded firmware, PCB design, RF & power electronics, industrial control, and numerical simulation.',
           filter_group_aria: 'Filter projects by category',
           filter_all: 'All',
           filter_embedded_pcb: 'Embedded & PCB',
@@ -1731,6 +1736,7 @@
           skill_col_2_sub: 'PCB CAD · DC-DC Conversion · Analog & Measurement',
           tag_kicad: 'KiCad 10 PCB CAD (schematic, 2-layer routing, ground plane, ERC/DRC, GerbView, Gerber/Excellon, BOM)',
           tag_boost_mppt: 'DC-DC Boost & Solar MPPT (IRF1104, FR105)',
+          tag_rf_uhf: 'RF / UHF 434 MHz (transmission line, impedance matching, NanoVNA, RTL-SDR)',
           tag_mosfet: 'MOSFET Amplifiers (BS170/BS250 push-pull)',
           tag_opamp: 'Op-Amps (LM358, LF356, active filtering, Schmitt)',
           tag_sensors: 'Sensors (LM335, LDR, electret mic, DHT11, optical/inductive)',
@@ -1755,7 +1761,7 @@
           edu_1_school: 'Polytech Grenoble (Grenoble INP - UGA)',
           edu_1_degree: 'IESE Engineering Degree (Embedded Systems Computer Science & Electronics)',
           edu_1_details:
-            'Core coursework: Microcontrollers, Bare-Metal C & ARM Assembly, Analog & Power Electronics, Control Systems & PLCs (Siemens TIA Portal), Signal Processing.',
+            'Core coursework: Microcontrollers, Bare-Metal C & ARM Assembly, Analog, RF & Power Electronics, Control Systems & PLCs (Siemens TIA Portal), Signal Processing.',
           edu_2_period: '2023 – 2025',
           edu_2_location: 'Casablanca',
           edu_2_school: 'ESTEM, Casablanca',
@@ -2648,21 +2654,21 @@
               context:
                 "Extraire en continu la puissance maximale d'un panneau photovoltaïque 5 W malgré les variations d'éclairement et de charge.",
               architecture:
-                "Hacheur élévateur (Boost) en conduction continue dimensionné avec inductance 10 mH, NMOS IRF1104, diode Schottky FR105, shunt de mesure de courant et pilotage du rapport cyclique par PWM microcontrôleur.",
+                "Hacheur élévateur (Boost) en conduction continue dimensionné avec inductance 10 mH, NMOS IRF1104, diode Schottky FR105, shunt de mesure de courant sur fil retour (séparation de masse) et pilotage du rapport cyclique par PWM microcontrôleur.",
               challenge:
-                "Modéliser les résistances série/shunt du panneau PV et adapter l'impédance vue par la source en temps réel tout en contenant l'ondulation résiduelle et les pertes de commutation.",
+                "Modéliser les résistances série/parallèle du panneau PV et la résistance équivalente d'entrée Re(D) du Boost (D de 0,1 à 0,9) pour adapter l'impédance en temps réel tout en contenant les ondulations résiduelles et les pertes de commutation.",
               validation:
-                "Relevé expérimental des caractéristiques I-V et P-V du panneau, corrélation entre simulation LTspice et mesures banc, analyse du rendement et validation du suivi MPPT par PWM.",
+                "Relevé expérimental des caractéristiques I-V et P-V du panneau, corrélation entre simulation LTspice (bibliothèque SP) et mesures banc, analyse du rendement et validation du suivi MPPT par PWM.",
             },
             en: {
               context:
                 'Continuously extract maximum power from a 5 W photovoltaic panel under varying irradiance and load conditions.',
               architecture:
-                'Continuous-conduction-mode (CCM) DC-DC Boost converter built with a 10 mH inductor, IRF1104 NMOS, FR105 Schottky diode, current-sense shunt, and microcontroller PWM duty-cycle modulation.',
+                'Continuous-conduction-mode (CCM) DC-DC Boost converter built with a 10 mH inductor, IRF1104 NMOS, FR105 Schottky diode, return-path current-sense shunt (ground separation), and microcontroller PWM duty-cycle modulation.',
               challenge:
-                'Extract panel series/shunt resistances and dynamically match input impedance to track the maximum power point while keeping output ripple and switching losses bounded.',
+                'Extract panel series/shunt resistances and model the Boost input equivalent resistance Re(D) (D from 0.1 to 0.9) to dynamically track the maximum power point while keeping output ripple and switching losses bounded.',
               validation:
-                'Measured I-V and P-V curves, correlated LTspice waveforms against bench measurements, analyzed converter efficiency, and verified PWM-driven MPPT tracking.',
+                'Measured I-V and P-V curves, correlated LTspice (SP library) waveforms against bench measurements, analyzed converter efficiency, and verified PWM-driven MPPT tracking.',
             },
           },
         },
@@ -2681,10 +2687,13 @@
           repoUrl: null,
           repoLabel: null,
           repoHost: null,
-          metric: null,
+          metric: {
+            fr: 'MCC : rejet perturbation 940 → 340 mV · API Siemens : 12 E / 11 S parallèles',
+            en: 'DC servo: disturbance drop 940 → 340 mV · Siemens PLC: 12 I / 11 O parallel',
+          },
           stack: {
-            fr: ['MATLAB (rltool)', 'API Siemens S7-1500 (TIA Portal)', 'GRAFCET/GRAPH', 'Ladder', 'PID'],
-            en: ['MATLAB (rltool)', 'Siemens S7-1500 PLC (TIA Portal)', 'GRAFCET/GRAPH', 'Ladder', 'PID'],
+            fr: ['MATLAB (rltool, Bode)', 'API Siemens S7-1500 (TIA Portal)', 'GRAFCET/GRAPH', 'Ladder', 'PID'],
+            en: ['MATLAB (rltool, Bode)', 'Siemens S7-1500 PLC (TIA Portal)', 'GRAFCET/GRAPH', 'Ladder', 'PID'],
           },
           title: {
             fr: 'Automatique avancée & Automatisme industriel',
@@ -2699,21 +2708,21 @@
               context:
                 "Modéliser, stabiliser et automatiser 4 procédés industriels couvrant l'asservissement analogique, la régulation thermique et l'automatisme sur API.",
               architecture:
-                "Correcteur à avance de phase sous MATLAB (rltool) pour pendule inversé Bytronic, asservissement moteur CC à boucle tachymétrique, régulation P/PI/PID sur PT326 Mk2 et programmation Siemens CPU 1516-3 PN/DP sous TIA Portal (GRAFCET/Ladder, OB1/FB/DB, CTUD).",
+                "Correcteur à avance de phase sous MATLAB (rltool) pour pendule inversé Bytronic, asservissement moteur CC (réducteur n = 9, boucle tachymétrique), régulation P/PI/PID sur PT326 Mk2 et programmation Siemens CPU 1516-3 PN/DP sous TIA Portal (GRAFCET/Ladder, 12 entrées / 11 sorties, OB1/FB/DB, temporisations CMP>T 1,75 s, actions S/R, compteurs CTUD).",
               challenge:
-                "Assurer la stabilité de systèmes instables ou à retard pur (marge de phase de 45°, rejet de perturbation par frein à courants de Foucault, critère de Nyquist) et orchestrer des séquences capteurs optiques/inductifs sur ligne automatisée.",
+                "Assurer la stabilité de systèmes instables ou à retard pur (marge de phase de 45° / Butterworth ξ ≈ 0,71 sur MCC avec Kp = 1,06 et limite d'instabilité à Kp = 6, rejet de perturbation par frein magnétique, critère de Nyquist) et découpler tri et assemblage par divergence ET parallèle sur ligne automatisée.",
               validation:
-                "Stabilisation expérimentale du pendule inversé, performances de poursuite/rejet validées sur moteur CC et PT326 Mk2 (Ziegler-Nichols), et exécution fiable du cycle complet sur ligne d'assemblage Siemens S7-1500.",
+                "Identification expérimentale MCC (τ ≈ 0,18 s, fc ≈ 0,9 Hz, zone morte ±0,7 V), temps de réponse vitesse réduit à 85 ms (Kp = 5) et chute sous perturbation divisée de 940 mV à 340 mV ; stabilisation du pendule inversé, régulation PT326 (Ziegler-Nichols) et cycle parallèle validé sur Siemens S7-1500.",
             },
             en: {
               context:
                 'Model, stabilize, and automate 4 industrial systems spanning analog servo loops, thermal process control, and PLC-driven manufacturing.',
               architecture:
-                'MATLAB (rltool) lead compensator for a Bytronic inverted pendulum, tachometer-loop DC motor servo, P/PI/PID control on a PT326 Mk2 thermal plant, and Siemens CPU 1516-3 PN/DP PLC programming in TIA Portal (GRAFCET/Ladder, OB1/FB/DB, CTUD).',
+                'MATLAB (rltool) lead compensator for a Bytronic inverted pendulum, DC motor servo (n = 9 gearbox, tachometer loop), P/PI/PID control on a PT326 Mk2 thermal plant, and Siemens CPU 1516-3 PN/DP PLC programming in TIA Portal (GRAFCET/Ladder, 12 inputs / 11 outputs, OB1/FB/DB, 1.75 s CMP>T timers, Set/Reset actions, CTUD counters).',
               challenge:
-                'Guarantee stability on open-loop unstable and dead-time plants (45° phase margin, eddy-current disturbance rejection, Nyquist criterion) while coordinating optical/inductive sensors on an assembly line.',
+                'Guarantee stability on open-loop unstable and dead-time plants (45° phase margin / Butterworth ξ ≈ 0.71 on DC servo at Kp = 1.06 with instability above Kp = 6, magnetic brake disturbance rejection, Nyquist criterion) and decouple sorting/assembly via parallel AND-divergence on the PLC line.',
               validation:
-                'Experimentally stabilized the inverted pendulum, validated disturbance rejection and Ziegler-Nichols PID tuning on lab benches, and verified full automated cycles on the Siemens S7-1500 line.',
+                'Experimental DC motor identification (τ ≈ 0.18 s, fc ≈ 0.9 Hz, ±0.7 V deadband), velocity response time cut to 85 ms (Kp = 5) and disturbance drop reduced from 940 mV to 340 mV; stabilized inverted pendulum, Ziegler-Nichols PID tuning on PT326, and parallel cycle verified on Siemens S7-1500.',
             },
           },
         },
@@ -2830,9 +2839,9 @@
               context:
                 "Concevoir, polariser et caractériser expérimentalement des étages analogiques discrets à transistors MOSFET et des fonctions actives à amplificateurs opérationnels.",
               architecture:
-                "Étages MOSFET BS170/BS250 (source commune découplée, drain commun, push-pull mis en cascade) et montages AOP LF356 : filtres actifs passe-bas, intégrateur, dérivateur, sommateur inverseur et oscillateur à trigger de Schmitt.",
+                "Étages MOSFET BS170/BS250 (source commune avec découplage f2 = 5 kHz, drain commun, push-pull mis en cascade) et montages AOP LF356 : inverseur et filtre actif passe-bas (gain 35 dB, fc = 20 kHz), intégrateur, dérivateur (0 dB à 10 kHz), sommateur inverseur + filtrage RC et oscillateur carré/triangulaire à trigger de Schmitt.",
               challenge:
-                "Compenser la distorsion de croisement sur l'étage push-pull et quantifier précisément les limitations dynamiques (produit gain-bande, slew rate) ainsi que les incertitudes de mesure.",
+                "Compenser la distorsion de croisement sur l'étage push-pull (diodes 1N4148, LEDs puis réglage fin par potentiomètres) et quantifier précisément les limitations dynamiques (produit gain-bande, slew rate) ainsi que les incertitudes de mesure par calcul différentiel.",
               validation:
                 "Relevés complets en régime DC/petit signal AC, tracé des diagrammes de Bode et validation des budgets d'incertitudes sur l'ensemble des montages de laboratoire.",
             },
@@ -2840,11 +2849,65 @@
               context:
                 'Design, bias, and experimentally characterize discrete MOSFET amplifier stages alongside linear and non-linear op-amp circuits.',
               architecture:
-                'BS170/BS250 MOSFET stages (bypassed common-source, common-drain, cascaded push-pull) and LF356 op-amp topologies: active low-pass filters, integrator, differentiator, inverting summer, and Schmitt-trigger oscillator.',
+                'BS170/BS250 MOSFET stages (common-source bypassed at f2 = 5 kHz, common-drain, cascaded push-pull) and LF356 op-amp topologies: inverting amplifier & active low-pass filter (35 dB gain, fc = 20 kHz), integrator, differentiator (0 dB at 10 kHz), inverting summer + RC filter, and Schmitt-trigger square/triangle oscillator.',
               challenge:
-                'Eliminate crossover distortion in the push-pull output stage while rigorously measuring gain-bandwidth limits, slew rate, and instrumentation uncertainty budgets.',
+                'Eliminate crossover distortion in the push-pull output stage (1N4148 diodes, LEDs, and fine potentiometer biasing) while rigorously measuring gain-bandwidth limits, slew rate, and differential instrumentation uncertainty budgets.',
               validation:
                 'Completed DC/small-signal AC characterization, experimental Bode plots, and full measurement uncertainty validation across all bench circuits.',
+            },
+          },
+        },
+        {
+          id: 'rf-lecher-line-434mhz',
+          index: '11',
+          featured: false,
+          image: null,
+          imageAlt: null,
+          qualityBadge: null,
+          categories: ['electronics-power'],
+          period: {
+            fr: '2026 — Polytech Grenoble',
+            en: '2026 — Polytech Grenoble',
+          },
+          repoUrl: null,
+          repoLabel: null,
+          repoHost: null,
+          metric: {
+            fr: 'NanoVNA : Zc ≈ 390 Ω (transfo 1:9) · Émetteur 434 MHz validé RTL-SDR',
+            en: 'NanoVNA: Zc ≈ 390 Ω (1:9 xfmr) · 434 MHz TX verified on RTL-SDR',
+          },
+          stack: {
+            fr: ['RF / UHF 434 MHz', 'NanoVNA', 'RTL-SDR (R820T2)', 'LTspice (TLine)', 'TX-SAW 433', 'Diode Schottky'],
+            en: ['RF / UHF 434 MHz', 'NanoVNA', 'RTL-SDR (R820T2)', 'LTspice (TLine)', 'TX-SAW 433', 'Schottky Diode'],
+          },
+          title: {
+            fr: "Bureau d'Études RF — Ligne bifilaire (Lecher) & Émetteur 434 MHz",
+            en: 'RF Design Study — Lecher Transmission Line & 434 MHz Transmitter',
+          },
+          summary: {
+            fr: "Réalisation et caractérisation au NanoVNA d'une ligne de Lecher (1,5 m), conception soudée d'un émetteur 434 MHz (TX-SAW 433 + transfo 1:9) et détecteur UHF Schottky.",
+            en: 'Construction and NanoVNA characterization of a 1.5 m Lecher line, soldered 434 MHz transmitter (TX-SAW 433 + 1:9 transformer), and UHF Schottky envelope detector.',
+          },
+          caseStudy: {
+            fr: {
+              context:
+                "Concevoir, réaliser et caractériser expérimentalement une ligne bifilaire de Lecher (l = 1,5 m ≈ 3λ/2 à 434 MHz) ainsi que son émetteur RF et son détecteur d'enveloppe pour étudier la propagation des ondes UHF.",
+              architecture:
+                "Ligne bifilaire dimensionnée pour Zc cible = 450 Ω (h/a ≈ 3,3), émetteur RF à résonateur SAW (TX-SAW 433, 50 Ω) soudé sur PCB avec transformateur d'adaptation WBC9-1L (rapport d'impédance 1:9), et détecteur d'enveloppe UHF soudé (diode Schottky, C2 = 1 nF, potentiomètre 22 kΩ, τ = 22 µs ≫ TRF).",
+              challenge:
+                "Calibrer précisément le NanoVNA sur les plages 30–50 MHz et 434 MHz pour extraire les paramètres linéiques (L', C') et Zc malgré les effets parasites des connecteurs SMA, et minimiser les inductances parasites lors du câblage PCB UHF.",
+              validation:
+                "Paramètres linéiques mesurés proches de la théorie (L' = 2,05×10⁻⁷ H/m à 6,4 % ; C' = 4,31×10⁻¹¹ F/m à 14,8 %), pic d'émission à 434 MHz validé par clé RTL-SDR R820T2, impédance ramenée mesurée au NanoVNA à Zc ≈ 390 Ω et validation des régimes d'ondes stationnaires sous LTspice (TLine).",
+            },
+            en: {
+              context:
+                'Design, build, and experimentally characterize a 1.5 m Lecher two-wire transmission line (≈ 3λ/2 at 434 MHz) together with its RF transmitter and envelope detector to study UHF wave propagation.',
+              architecture:
+                'Two-wire line dimensioned for a 450 Ω target Zc (h/a ≈ 3.3), SAW-resonator 434 MHz transmitter (TX-SAW 433, 50 Ω) soldered on PCB with a WBC9-1L 1:9 impedance-matching RF transformer, and soldered UHF Schottky envelope detector (C2 = 1 nF, 22 kΩ potentiometer, τ = 22 µs ≫ TRF).',
+              challenge:
+                'Calibrate the NanoVNA accurately across 30–50 MHz and 434 MHz to extract per-unit-length parameters (L\', C\') and Zc despite SMA fixture parasitics, while minimizing lead inductances in the UHF PCB layout.',
+              validation:
+                'Extracted L\' = 2.05×10⁻⁷ H/m (6.4% vs theory) and C\' = 4.31×10⁻¹¹ F/m (14.8% vs theory), verified the 434 MHz carrier spectrum via RTL-SDR R820T2, measured Zc ≈ 390 Ω through the 1:9 transformer on the NanoVNA, and simulated standing-wave regimes in LTspice (TLine).',
             },
           },
         },
