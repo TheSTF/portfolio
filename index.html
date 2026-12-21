@@ -1543,6 +1543,9 @@
           projects_featured_heading: 'Projets Phares',
           projects_other_heading: 'Autres Projets & Travaux Techniques',
           diagram_tokamak_label: 'Maillage R×Z & surfaces de flux ψ',
+          diagram_rf_lecher_label: 'TX-SAW 434 MHz → Transfo 1:9 → Ligne de Lecher (Zc ≈ 390 Ω)',
+          diagram_boost_mppt_label: 'PV 5 W → Hacheur Boost CCM (10 mH, IRF1104) & courbe MPPT',
+          diagram_analog_mosfet_label: 'Push-Pull BS170/BS250 (1N4148) & filtre actif LF356 (35 dB)',
           card_gallery_singular: 'visuel',
           card_gallery_plural: 'visuels',
           card_metric_label: 'Métrique clé',
@@ -1710,6 +1713,9 @@
           projects_featured_heading: 'Featured Projects',
           projects_other_heading: 'Other Projects & Technical Work',
           diagram_tokamak_label: 'R×Z mesh mask & ψ magnetic flux surfaces',
+          diagram_rf_lecher_label: '434 MHz TX-SAW → 1:9 Xfmr → Lecher Line (Zc ≈ 390 Ω)',
+          diagram_boost_mppt_label: '5 W PV → CCM Boost (10 mH, IRF1104) & MPPT P-V curve',
+          diagram_analog_mosfet_label: 'BS170/BS250 Push-Pull (1N4148) & LF356 active filter (35 dB)',
           card_gallery_singular: 'visual',
           card_gallery_plural: 'visuals',
           card_metric_label: 'Key Metric',
@@ -2633,6 +2639,8 @@
           index: '07',
           featured: false,
           image: null,
+          imageFit: null,
+          diagramType: 'rf_lecher',
           imageAlt: null,
           qualityBadge: null,
           categories: ['electronics-power'],
@@ -2686,8 +2694,99 @@
           id: 'control-automation-industrial',
           index: '08',
           featured: false,
-          image: null,
-          imageAlt: null,
+          image: 'assets/mcc_step_siglent.jpg',
+          imageFit: 'cover',
+          diagramType: null,
+          imageAlt: {
+            fr: "Oscilloscope numérique Siglent SDS1104X-U mesurant la réponse indicielle en vitesse du moteur à courant continu (ΔY = -2,57 V)",
+            en: 'Siglent SDS1104X-U digital oscilloscope capturing the DC motor velocity step response (ΔY = -2.57 V)',
+          },
+          gallery: [
+            {
+              src: 'assets/mcc_step_siglent.jpg',
+              fit: 'cover',
+              alt: {
+                fr: "Oscilloscope Siglent SDS1104X-U montrant la réponse indicielle d'un moteur à courant continu soumis à un échelon de tension (M 200 ms/div, ΔY = -2,57 V)",
+                en: 'Siglent SDS1104X-U oscilloscope showing the first-order velocity step response of the DC motor (200 ms/div, ΔY = -2.57 V)',
+              },
+              caption: {
+                fr: 'Identification indicielle MCC (Oscilloscope Siglent SDS1104X-U) — Réponse du 1er ordre à un échelon de tension (gain statique pratique G ≈ 0,77)',
+                en: 'DC motor step-response identification (Siglent SDS1104X-U) — First-order velocity response to a voltage step (experimental static gain G ≈ 0.77)',
+              },
+            },
+            {
+              src: 'assets/mcc_perturbation_bo_bf.jpg',
+              fit: 'contain-dark',
+              alt: {
+                fr: "Comparaison à l'oscilloscope Tektronix de l'effet d'un frein magnétique en boucle ouverte (-940 mV) et en boucle fermée (-340 mV)",
+                en: 'Tektronix oscilloscope comparison of magnetic-brake disturbance impact in open loop (-940 mV) versus closed loop (-340 mV)',
+              },
+              caption: {
+                fr: 'Rejet de perturbation (frein magnétique) — Chute de tension divisée par 2,8 en boucle fermée (-340 mV contre -940 mV en boucle ouverte)',
+                en: 'Disturbance rejection (magnetic brake) — Velocity voltage drop reduced 2.8× in closed loop (-340 mV vs -940 mV in open loop)',
+              },
+            },
+            {
+              src: 'assets/mcc_matlab_bode.png',
+              fit: 'contain-light',
+              alt: {
+                fr: 'Diagramme de Bode sous MATLAB de la boucle ouverte en position montrant la pulsation 5,81 rad/s et la phase de -134° (marge de phase de 45°)',
+                en: 'MATLAB open-loop Bode plot for position control showing 5.81 rad/s crossover frequency and -134° phase (45° phase margin)',
+              },
+              caption: {
+                fr: 'Synthèse fréquentielle MATLAB — Diagramme de Bode en boucle ouverte validant la marge de phase de 45° (ω0dB ≈ 5,81 rad/s, φ = -134°, Kp = 1,06 / Butterworth ξ ≈ 0,71)',
+                en: 'MATLAB frequency-domain tuning — Open-loop Bode diagram confirming a 45° phase margin (ω0dB ≈ 5.81 rad/s, φ = -134°, Kp = 1.06 / Butterworth ξ ≈ 0.71)',
+              },
+            },
+            {
+              src: 'assets/mcc_position_kp1_kp10.jpg',
+              fit: 'contain-dark',
+              alt: {
+                fr: "Comparaison à l'oscilloscope Tektronix de l'asservissement de position stable pour Kp = 1 et instable oscillant pour Kp = 10",
+                en: 'Tektronix oscilloscope comparison showing stable damped position tracking at Kp = 1 versus sustained oscillations at Kp = 10',
+              },
+              caption: {
+                fr: 'Compromis rapidité / stabilité en position — Poursuite amortie à Kp = 1 contre oscillations entretenues à Kp = 10 (limite de stabilité expérimentale à Kp = 6)',
+                en: 'Position loop speed/stability trade-off — Clean damped tracking at Kp = 1 vs sustained instability oscillations at Kp = 10 (stability limit at Kp = 6)',
+              },
+            },
+            {
+              src: 'assets/mcc_identification_courbes.png',
+              fit: 'contain-light',
+              alt: {
+                fr: 'Caractéristique statique de linéarité (zone morte ±0,7 V) et diagramme de Bode fréquentiel expérimental du système moteur-dynamo (fc ≈ 0,9 Hz)',
+                en: 'Experimental static linearity curve (±0.7 V deadband) and frequency-response Bode gain plot of the motor-tachometer plant (fc ≈ 0.9 Hz)',
+              },
+              caption: {
+                fr: 'Caractérisation statique & fréquentielle MCC — Mise en évidence de la zone morte ±0,7 V (frottements secs) et coupure à -3 dB mesurée à fc ≈ 0,9 Hz (τ ≈ 0,18 s)',
+                en: 'Static & frequency-domain plant characterization — ±0.7 V dry-friction deadband and experimental -3 dB cutoff at fc ≈ 0.9 Hz (τ ≈ 0.18 s)',
+              },
+            },
+            {
+              src: 'assets/plc_tiaportal_grafcet.jpg',
+              fit: 'contain-dark',
+              alt: {
+                fr: 'Programmation GRAFCET (GRAPH) sous Siemens TIA Portal de la ligne de tri automatisée (étapes Step1 à Step15 avec divergences)',
+                en: 'Siemens TIA Portal GRAPH implementation of the automated sorting sequence (Step1 through Step15 with sensor divergences)',
+              },
+              caption: {
+                fr: 'API Siemens S7-1500 (TIA Portal / GRAPH) — Séquence complète Step1..Step15 : positionnement temporisé sous jauge (1,75 s), rejet hors-cote (HGHT) et tri inductif métal/plastique (IND)',
+                en: 'Siemens S7-1500 PLC (TIA Portal / GRAPH) — Full Step1..Step15 sorting sequence: timed height-gauge stop (1.75 s), oversize rejection (HGHT), and inductive metal/plastic routing (IND)',
+              },
+            },
+            {
+              src: 'assets/plc_grafcet_assemblage.png',
+              fit: 'contain-light',
+              alt: {
+                fr: "Schéma GRAFCET de la séquence d'assemblage rondelle/cheville avec aiguillage final selon la nature métal (IND=1) ou plastique (IND=0)",
+                en: 'GRAFCET chart of the washer-and-peg assembly sequence with final routing based on metal (IND=1) or plastic (IND=0) sensing',
+              },
+              caption: {
+                fr: "GRAFCET d'assemblage & aiguillage — Coordination des goulottes CHUT1/CHUT2, du convoyeur CONV2 et orientation finale métal (gauche) / plastique (droite, SOL4), parallélisée avec le tri",
+                en: 'Assembly & routing GRAFCET — Coordinating chutes CHUT1/CHUT2, conveyor CONV2, and final metal (left) / plastic (right, SOL4) sorting in parallel with washer inspection',
+              },
+            },
+          ],
           qualityBadge: null,
           categories: ['control-signal'],
           period: {
@@ -2740,8 +2839,13 @@
           id: 'embedded-music-box',
           index: '09',
           featured: false,
-          image: null,
-          imageAlt: null,
+          image: 'assets/musicbox_architecture.png',
+          imageFit: 'contain-light',
+          diagramType: null,
+          imageAlt: {
+            fr: 'Schéma bloc matériel et logiciel de la boîte à musique STM32 Bare-Metal (TIM7, TIM2 PWM, ADC1 + DMA2 circulaire)',
+            en: 'Hardware and firmware block diagram of the Bare-Metal STM32 music box (TIM7, TIM2 PWM, circular ADC1 + DMA2)',
+          },
           gallery: [
             {
               src: 'assets/musicbox_architecture.png',
@@ -2821,6 +2925,8 @@
           index: '10',
           featured: false,
           image: null,
+          imageFit: null,
+          diagramType: 'boost_mppt',
           imageAlt: null,
           qualityBadge: null,
           categories: ['electronics-power'],
@@ -2875,6 +2981,8 @@
           index: '11',
           featured: false,
           image: null,
+          imageFit: null,
+          diagramType: 'analog_mosfet',
           imageAlt: null,
           qualityBadge: null,
           categories: ['electronics-power'],
@@ -3076,7 +3184,8 @@
         const bottomCaption = document.createElement('span');
         bottomCaption.className =
           'absolute bottom-2 right-2.5 z-10 max-w-[calc(100%-1.25rem)] truncate rounded border border-line/80 bg-canvas/90 px-2 py-0.5 font-mono text-[10px] text-slate-300';
-        bottomCaption.textContent = dict.diagram_tokamak_label;
+        const captionKey = 'diagram_' + type + '_label';
+        bottomCaption.textContent = dict[captionKey] || dict.diagram_tokamak_label;
 
         const svgWrap = document.createElement('div');
         svgWrap.className =
@@ -3106,6 +3215,75 @@
             '<line x1="224" y1="104" x2="224" y2="116" stroke="#22D3EE" stroke-width="1.5"/>' +
             '<text x="334" y="64" fill="#06B6D4" font-family="monospace" font-size="9">ψ(R,Z)</text>' +
             '<text x="334" y="78" fill="#94A3B8" font-family="monospace" font-size="8.5">grid · mask</text>' +
+            '</svg>';
+        } else if (type === 'rf_lecher') {
+          svgWrap.innerHTML =
+            '<svg class="h-full w-full max-w-[440px]" viewBox="0 0 440 220" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+            '<rect x="20" y="64" width="76" height="86" rx="6" stroke="#06B6D4" stroke-width="1.4" fill="rgba(6,182,212,0.07)"/>' +
+            '<text x="58" y="96" text-anchor="middle" fill="#22D3EE" font-family="monospace" font-size="10" font-weight="600">TX-SAW</text>' +
+            '<text x="58" y="112" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="9.5">434 MHz</text>' +
+            '<text x="58" y="128" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="8.5">Zg = 50 Ω</text>' +
+            '<line x1="96" y1="84" x2="128" y2="84" stroke="#64748B" stroke-width="1.4"/>' +
+            '<line x1="96" y1="130" x2="128" y2="130" stroke="#64748B" stroke-width="1.4"/>' +
+            '<rect x="128" y="68" width="58" height="78" rx="5" stroke="#64748B" stroke-width="1.3" fill="rgba(15,23,42,0.85)"/>' +
+            '<text x="157" y="98" text-anchor="middle" fill="#E2E8F0" font-family="monospace" font-size="9" font-weight="600">WBC9-1L</text>' +
+            '<text x="157" y="114" text-anchor="middle" fill="#06B6D4" font-family="monospace" font-size="9.5">1 : 9</text>' +
+            '<text x="157" y="130" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="8">RF Xfmr</text>' +
+            '<line x1="186" y1="76" x2="412" y2="76" stroke="#94A3B8" stroke-width="1.8"/>' +
+            '<line x1="186" y1="138" x2="412" y2="138" stroke="#94A3B8" stroke-width="1.8"/>' +
+            '<path d="M190 107 Q 218 68, 246 107 Q 274 146, 302 107 Q 330 68, 358 107 Q 385 145, 410 107" stroke="#22D3EE" stroke-width="1.6" fill="none"/>' +
+            '<path d="M190 107 Q 218 146, 246 107 Q 274 68, 302 107 Q 330 146, 358 107 Q 385 69, 410 107" stroke="#06B6D4" stroke-opacity="0.45" stroke-width="1.3" stroke-dasharray="3 3" fill="none"/>' +
+            '<text x="300" y="58" text-anchor="middle" fill="#22D3EE" font-family="monospace" font-size="9.5">Ligne de Lecher · l = 1,5 m (Zc ≈ 390 Ω)</text>' +
+            '<circle cx="330" cy="76" r="3" fill="#22D3EE"/>' +
+            '<line x1="330" y1="79" x2="330" y2="168" stroke="#22D3EE" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>' +
+            '<rect x="276" y="168" width="112" height="28" rx="4" stroke="#06B6D4" stroke-opacity="0.6" stroke-width="1.1" fill="rgba(6,182,212,0.08)"/>' +
+            '<text x="332" y="185" text-anchor="middle" fill="#E2E8F0" font-family="monospace" font-size="8.5">Schottky · τ = 22 µs</text>' +
+            '<text x="58" y="176" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="8.5">NanoVNA · RTL-SDR</text>' +
+            '</svg>';
+        } else if (type === 'boost_mppt') {
+          svgWrap.innerHTML =
+            '<svg class="h-full w-full max-w-[440px]" viewBox="0 0 440 220" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+            '<rect x="22" y="72" width="66" height="84" rx="6" stroke="#06B6D4" stroke-width="1.4" fill="rgba(6,182,212,0.07)"/>' +
+            '<text x="55" y="104" text-anchor="middle" fill="#22D3EE" font-family="monospace" font-size="10" font-weight="600">PV 5 W</text>' +
+            '<text x="55" y="120" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="8.5">I-V / P-V</text>' +
+            '<text x="55" y="136" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="8">Re(D)</text>' +
+            '<line x1="88" y1="84" x2="116" y2="84" stroke="#94A3B8" stroke-width="1.5"/>' +
+            '<path d="M116 84 C122 70,132 70,138 84 C144 70,154 70,160 84 C166 70,176 70,182 84" stroke="#22D3EE" stroke-width="1.6" fill="none"/>' +
+            '<text x="149" y="64" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="8.5">L = 10 mH</text>' +
+            '<line x1="182" y1="84" x2="236" y2="84" stroke="#94A3B8" stroke-width="1.5"/>' +
+            '<polygon points="236,75 236,93 252,84" fill="rgba(6,182,212,0.25)" stroke="#22D3EE" stroke-width="1.4"/>' +
+            '<line x1="252" y1="74" x2="252" y2="94" stroke="#22D3EE" stroke-width="1.6"/>' +
+            '<text x="244" y="64" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="8.5">FR105</text>' +
+            '<line x1="252" y1="84" x2="292" y2="84" stroke="#94A3B8" stroke-width="1.5"/>' +
+            '<line x1="208" y1="84" x2="208" y2="116" stroke="#94A3B8" stroke-width="1.4"/>' +
+            '<rect x="188" y="116" width="40" height="26" rx="4" stroke="#06B6D4" stroke-width="1.3" fill="rgba(6,182,212,0.09)"/>' +
+            '<text x="208" y="132" text-anchor="middle" fill="#22D3EE" font-family="monospace" font-size="8">IRF1104</text>' +
+            '<line x1="208" y1="142" x2="208" y2="156" stroke="#94A3B8" stroke-width="1.4"/>' +
+            '<line x1="88" y1="156" x2="292" y2="156" stroke="#64748B" stroke-width="1.4"/>' +
+            '<text x="208" y="176" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="8.5">PWM (D = 0,1..0,9) · Shunt</text>' +
+            '<rect x="308" y="54" width="112" height="122" rx="6" stroke="#1F2937" stroke-width="1.3" fill="rgba(9,13,20,0.9)"/>' +
+            '<path d="M322 154 L322 72 M322 154 L408 154" stroke="#475569" stroke-width="1.1"/>' +
+            '<path d="M324 152 Q 358 142, 374 86 Q 388 84, 398 152" stroke="#22D3EE" stroke-width="1.7" fill="none"/>' +
+            '<circle cx="376" cy="91" r="3.5" fill="#22D3EE"/>' +
+            '<text x="374" y="77" text-anchor="middle" fill="#22D3EE" font-family="monospace" font-size="8.5" font-weight="600">MPP</text>' +
+            '<text x="365" y="168" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="8">P(V) · MPPT</text>' +
+            '</svg>';
+        } else if (type === 'analog_mosfet') {
+          svgWrap.innerHTML =
+            '<svg class="h-full w-full max-w-[440px]" viewBox="0 0 440 220" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+            '<rect x="22" y="54" width="174" height="124" rx="6" stroke="#1F2937" stroke-width="1.3" fill="rgba(9,13,20,0.85)"/>' +
+            '<text x="109" y="73" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="9" font-weight="600">Push-Pull BS170 / BS250</text>' +
+            '<path d="M36 122 Q 56 84, 76 122 Q 96 160, 116 122 Q 136 84, 156 122 Q 170 148, 182 122" stroke="#22D3EE" stroke-width="1.7" fill="none"/>' +
+            '<line x1="34" y1="122" x2="184" y2="122" stroke="#334155" stroke-width="1" stroke-dasharray="3 3"/>' +
+            '<text x="109" y="164" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="8"> Polarisation 1N4148 (0 distorsion)</text>' +
+            '<rect x="214" y="54" width="204" height="124" rx="6" stroke="#1F2937" stroke-width="1.3" fill="rgba(9,13,20,0.85)"/>' +
+            '<text x="316" y="73" text-anchor="middle" fill="#22D3EE" font-family="monospace" font-size="9" font-weight="600">AOP LF356 · Bode</text>' +
+            '<path d="M234 154 L234 82 M234 154 L402 154" stroke="#475569" stroke-width="1.1"/>' +
+            '<path d="M236 96 L322 96 Q 338 96, 350 110 L396 150" stroke="#06B6D4" stroke-width="1.8" fill="none"/>' +
+            '<line x1="336" y1="84" x2="336" y2="154" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.1" stroke-dasharray="2.5 2.5"/>' +
+            '<text x="276" y="90" fill="#E2E8F0" font-family="monospace" font-size="8.5">+35 dB</text>' +
+            '<text x="342" y="102" fill="#22D3EE" font-family="monospace" font-size="8">fc = 20 kHz</text>' +
+            '<text x="318" y="168" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="8">GBW · Slew-Rate · Schmitt</text>' +
             '</svg>';
         }
 
@@ -3241,8 +3419,8 @@
         card.className =
           'project-card group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface hover:border-plasma/50 cursor-pointer';
 
-        // Zone visuelle 16:9 en haut des Projets Phares (capture réelle ou schéma technique inline)
-        if (isFeatured && (project.image || project.diagramType)) {
+        // Zone visuelle 16:9 en haut des cartes projets (capture réelle ou schéma technique inline)
+        if (project.image || project.diagramType) {
           card.appendChild(createFeaturedVisual(project, dict));
         }
 
@@ -3293,9 +3471,10 @@
         titleEl.textContent = project.title[currentLang];
         bodyWrap.appendChild(titleEl);
 
-        // Micro-badges qualité + indicateur galerie (pour les cartes compactes disposant de captures réelles)
+        // Micro-badges qualité + indicateur galerie (uniquement si aucun visuel d'en-tête n'affiche déjà le compteur)
         const hasQualityBadge = Boolean(project.qualityBadge && project.qualityBadge[currentLang]);
-        const hasCompactGallery = Boolean(!isFeatured && project.gallery && project.gallery.length > 0);
+        const hasHeaderVisual = Boolean(project.image || project.diagramType);
+        const hasCompactGallery = Boolean(!hasHeaderVisual && project.gallery && project.gallery.length > 0);
         if (hasQualityBadge || hasCompactGallery) {
           const badgeWrap = document.createElement('div');
           badgeWrap.className = 'mt-2.5 flex flex-wrap items-center gap-1.5';

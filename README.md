@@ -32,7 +32,7 @@ Portfolio bilingue (**FR / EN**) présentant mes **11 projets d'ingénierie**, m
 | 05 | Conception PCB 2 couches — Oscillateur NE555 | CAO PCB (KiCad 10) | `0 erreur ERC & 0 erreur DRC` (carte 53,5 × 40 mm) |
 | 06 | Jeu des Petits Chevaux (Ludo) graphique avec IA | Logiciel C11 / SDL2 | Rendu vectoriel 100 % procédural, IA heuristique & CI |
 | 07 | **Bureau d'Études RF — Ligne de Lecher & Émetteur 434 MHz** | **RF / UHF** | **NanoVNA : $Z_c \approx 390\ \Omega$ (transfo 1:9), $\dot{L}$ à 6,4 %, RTL-SDR** |
-| 08 | **Automatique avancée & Automatisme industriel** | **Automatique & API** | **MCC : chute `940 → 340 mV` ($t_r \approx 85\text{ ms}$) · Siemens `12 E / 11 S`** |
+| 08 | **Automatique avancée & Automatisme industriel** | **Automatique & API** | **MCC : chute `940 → 340 mV` ($t_r \approx 85\text{ ms}$) · Siemens `12 E / 11 S` (7 visuels labo)** |
 | 09 | Boîte à musique embarquée (STM32 Bare-Metal) | Embarqué Bare-Metal | Sans HAL : `TIM2` PWM + `TIM7` IRQ + `DMA2` circulaire |
 | 10 | **Convertisseur DC-DC Boost & suivi MPPT solaire** | **Puissance** | **Panneau PV 5 W · Boost CCM (`10 mH`, `IRF1104`) · Adaptation $R_e(D)$** |
 | 11 | **Caractérisation de circuits analogiques MOSFET / AOP** | **Analogique** | **AOP `LF356` (`35 dB`, $f_c = 20\text{ kHz}$) · Push-pull `BS170/BS250` · Incertitudes** |
