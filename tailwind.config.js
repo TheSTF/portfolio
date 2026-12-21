@@ -1,7 +1,4 @@
-/** Configuration Tailwind CSS v3 — build de production du portfolio.
- *  Regénérer assets/tailwind.css après toute modification de classes dans index.html :
- *    npx tailwindcss@3 -c tailwind.config.js -i tailwind.input.css -o assets/tailwind.css --minify
- */
+
 module.exports = {
   content: ['./index.html'],
   darkMode: 'class',
