@@ -2942,23 +2942,23 @@
             en: '5 W PV panel · CCM Boost (10 mH, IRF1104) · PWM Re(D) impedance matching',
           },
           stack: {
-            fr: ['Électronique de puissance', 'LTspice (SP lib)', 'NMOS IRF1104', 'Schottky FR105', 'Shunt courant', 'Microcontrôleur (PWM)'],
-            en: ['Power Electronics', 'LTspice (SP lib)', 'NMOS IRF1104', 'Schottky FR105', 'Current Shunt', 'Microcontroller (PWM)'],
+            fr: ['Électronique de puissance', 'LTspice (SP lib)', 'NMOS IRF1104', 'Diode rapide FR105', 'Shunt courant', 'Microcontrôleur (PWM)'],
+            en: ['Power Electronics', 'LTspice (SP lib)', 'NMOS IRF1104', 'Fast-Recovery FR105', 'Current Shunt', 'Microcontroller (PWM)'],
           },
           title: {
             fr: 'Convertisseur DC-DC Boost & suivi MPPT pour panneau solaire',
             en: 'DC-DC Boost Converter & MPPT Tracking for Solar Panel',
           },
           summary: {
-            fr: "Caractérisation I-V/P-V d'un panneau 5 W, modélisation LTspice de la résistance d'entrée Re(D) (D = 0,1 à 0,9) et câblage d'un hacheur Boost CCM (IRF1104, FR105, shunt sur fil retour) piloté en PWM pour suivi MPPT.",
-            en: 'I-V/P-V characterization of a 5 W PV panel, LTspice modeling of input equivalent resistance Re(D) (D = 0.1–0.9), and CCM Boost converter (IRF1104, FR105, return-path shunt) with PWM MPPT tracking.',
+            fr: "Caractérisation I-V/P-V d'un panneau 5 W, modélisation LTspice de la résistance d'entrée Re(D) (D = 0,1 à 0,9) et câblage d'un hacheur Boost CCM (IRF1104, diode rapide FR105, shunt sur fil retour) piloté en PWM pour suivi MPPT.",
+            en: 'I-V/P-V characterization of a 5 W PV panel, LTspice modeling of input equivalent resistance Re(D) (D = 0.1–0.9), and CCM Boost converter (IRF1104, fast-recovery FR105, return-path shunt) with PWM MPPT tracking.',
           },
           caseStudy: {
             fr: {
               context:
                 "Extraire en continu la puissance maximale d'un panneau photovoltaïque 5 W malgré les variations d'éclairement et de charge.",
               architecture:
-                "Hacheur élévateur (Boost) en conduction continue dimensionné avec inductance 10 mH, NMOS IRF1104, diode Schottky FR105, shunt de mesure de courant sur fil retour (séparation de masse) et pilotage du rapport cyclique par PWM microcontrôleur.",
+                "Hacheur élévateur (Boost) en conduction continue dimensionné avec inductance 10 mH, NMOS IRF1104, diode de redressement à recouvrement rapide FR105, shunt de mesure de courant sur fil retour (séparation de masse) et pilotage du rapport cyclique par PWM microcontrôleur.",
               challenge:
                 "Modéliser les résistances série/parallèle du panneau PV et la résistance équivalente d'entrée Re(D) du Boost (D de 0,1 à 0,9) pour adapter l'impédance en temps réel tout en contenant les ondulations résiduelles et les pertes de commutation.",
               validation:
@@ -2968,7 +2968,7 @@
               context:
                 'Continuously extract maximum power from a 5 W photovoltaic panel under varying irradiance and load conditions.',
               architecture:
-                'Continuous-conduction-mode (CCM) DC-DC Boost converter built with a 10 mH inductor, IRF1104 NMOS, FR105 Schottky diode, return-path current-sense shunt (ground separation), and microcontroller PWM duty-cycle modulation.',
+                'Continuous-conduction-mode (CCM) DC-DC Boost converter built with a 10 mH inductor, IRF1104 NMOS, FR105 fast-recovery rectifier diode, return-path current-sense shunt (ground separation), and microcontroller PWM duty-cycle modulation.',
               challenge:
                 'Extract panel series/shunt resistances and model the Boost input equivalent resistance Re(D) (D from 0.1 to 0.9) to dynamically track the maximum power point while keeping output ripple and switching losses bounded.',
               validation:
