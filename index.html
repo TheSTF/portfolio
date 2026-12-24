@@ -1280,18 +1280,14 @@
         <div class="bp-hero-split">
           <!-- Colonne Gauche -->
           <div>
-            <!-- 3 badges pilules Blueprint -->
+            <!-- 2 badges sobres et factuels -->
             <div class="flex flex-wrap items-center gap-2">
               <span class="bp-hero-pill bp-hero-pill--primary">
                 <span class="bp-dot bp-dot--blue" aria-hidden="true"></span>
-                <span data-i18n="hero_pill_1">ÉLÈVE INGÉNIEUR IESE</span>
-                <span class="bp-dot bp-dot--blue" aria-hidden="true"></span>
+                <span data-i18n="hero_pill_1">POLYTECH GRENOBLE · IESE3</span>
               </span>
               <span class="bp-hero-pill" data-i18n="hero_pill_2">
-                STAGE (3 MOIS) &amp; ALTERNANCE 2027
-              </span>
-              <span class="bp-hero-pill" data-i18n="hero_pill_3">
-                C BARE-METAL, STM32 &amp; FUSION
+                STAGE (MAI/JUIN 2027) &amp; ALTERNANCE (SEPT. 2027)
               </span>
             </div>
 
@@ -1335,22 +1331,21 @@
               </a>
             </div>
 
-            <!-- Ligne de statut à 3 pastilles colorées -->
+            <!-- Ligne de repères factuels sans redondance -->
             <div class="bp-meta-strip">
               <span class="inline-flex items-center gap-2">
                 <span class="bp-dot bp-dot--blue" aria-hidden="true"></span>
-                <span data-i18n="hero_meta_1">POLYTECH GRENOBLE (INP - UGA)</span>
+                <span data-i18n="hero_meta_1">SAINT-MARTIN-D'HÈRES / GRENOBLE</span>
               </span>
               <span aria-hidden="true" class="text-slate-600">|</span>
               <span class="inline-flex items-center gap-2">
                 <span class="bp-dot bp-dot--orange" aria-hidden="true"></span>
-                <span data-i18n="hero_meta_2">C BARE-METAL, STM32 &amp; INSTRUMENTATION</span>
+                <span data-i18n="hero_meta_2">EX-CPGE MPSI / MP</span>
               </span>
               <span aria-hidden="true" class="text-slate-600">|</span>
               <span class="inline-flex items-center gap-2">
                 <span class="bp-dot bp-dot--green" aria-hidden="true"></span>
-                <span data-i18n="hero_meta_3">DISPONIBLE MAI &amp; SEPT. 2027</span>
-                <span class="bp-dot bp-dot--green" aria-hidden="true"></span>
+                <span data-i18n="hero_meta_3">C BARE-METAL · STM32 · ÉLECTRONIQUE</span>
               </span>
             </div>
           </div>
@@ -1606,112 +1601,112 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 01 : MANIFESTE & CARTOGRAPHIE "DE LA PHYSIQUE AU SILICIUM"     -->
+    <!-- SECTION 01 : FAÇON DE TRAVAILLER & VUE D'ENSEMBLE DES 4 ÉTAPES         -->
     <!-- ===================================================================== -->
     <section id="demarche" class="scroll-mt-16 border-b border-line/80 py-20 sm:py-24">
       <div class="rd-container">
         <div class="rd-editorial-split">
-          <!-- Colonne de marge gauche (Rail éditorial sticky) -->
+          <!-- Colonne de marge gauche (Rail sticky sobre) -->
           <div class="reveal rd-rail-sticky">
-            <span class="rd-section-signet">§ 01 · ÉDITORIAL</span>
+            <span class="rd-section-signet" data-i18n="signet_01">01 · DÉMARCHE</span>
             <h2 class="mt-3 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-50" data-i18n="sec_approach_title">
-              Ma démarche d'ingénieur
+              Ma façon de travailler
             </h2>
             <p class="mt-3 text-sm leading-relaxed text-slate-400" data-i18n="sec_approach_rail">
-              Relier l'équation physique continue, le conditionnement analogique/RF, le registre microcontrôleur et la loi de commande au sein d'une même chaîne.
+              Ce que je garde de la prépa MPSI/MP et des séances de TP sur matériel : comprendre le montage avant d'écrire le programme.
             </p>
             <div class="rd-rail-rule font-mono text-[11px] text-slate-400 space-y-1.5">
-              <p data-i18n="sec_approach_index_1">I. Phénomène physique &amp; SI</p>
-              <p data-i18n="sec_approach_index_2">II. Silicium sans boîte noire</p>
-              <p data-i18n="sec_approach_index_3">III. Cap Instrumentation &amp; Fusion</p>
-              <p class="text-plasma pt-1" data-i18n="sec_approach_index_fig">→ FIG. 00 : Cartographie interactive</p>
+              <p data-i18n="sec_approach_index_1">1. Comprendre le montage</p>
+              <p data-i18n="sec_approach_index_2">2. Aller voir les registres</p>
+              <p data-i18n="sec_approach_index_3">3. Cap instrumentation &amp; fusion</p>
+              <p class="text-plasma pt-1" data-i18n="sec_approach_index_fig">→ Lien entre mes projets (4 étapes)</p>
             </div>
           </div>
 
-          <!-- Colonne principale droite : Manifeste + Planche interactive FIG. 00 -->
+          <!-- Colonne principale droite -->
           <div>
-            <!-- Citation-manifeste à la 1re personne -->
+            <!-- Citation directe, ton naturel d'élève-ingénieur -->
             <blockquote class="reveal rd-manifesto-quote">
-              <p class="font-display text-base sm:text-lg font-medium leading-relaxed text-slate-100" data-i18n="manifesto_quote">
-                « Je ne sépare jamais la ligne de C du phénomène physique qu'elle gouverne : avant le registre, le timer ou l'interruption, il y a une impédance, une constante de temps, un rapport signal-bruit et un budget d'incertitude. »
+              <p class="text-base sm:text-lg font-medium leading-relaxed text-slate-100" data-i18n="manifesto_quote">
+                « Avant de coder un timer ou une interruption en C, j'ai besoin de comprendre ce qui se passe physiquement sur le montage : quelle impédance, quelle constante de temps, quel bruit sur le signal et quelle marge d'erreur sur la mesure. »
               </p>
               <footer class="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-slate-400">
-                <span data-i18n="manifesto_author">— Bassirima Sanogo · Note d'intention d'ingénierie</span>
+                <span data-i18n="manifesto_author">— Du cours de physique à la carte STM32</span>
                 <span class="text-plasma">MPSI/MP → IESE3</span>
               </footer>
             </blockquote>
 
-            <!-- Les 3 convictions d'ingénierie -->
+            <!-- 3 repères concrets -->
             <div class="reveal rd-pillars-manifesto" data-reveal-delay="40">
               <article class="rd-principle-card">
                 <div>
-                  <span class="rd-amber-eyebrow">PRINCIPE 01</span>
+                  <span class="rd-amber-eyebrow">01</span>
                   <h3 class="mt-2 text-base font-semibold text-slate-50" data-i18n="manifesto_p1_title">
-                    La physique avant la ligne de code
+                    Comprendre le montage avant le code
                   </h3>
                   <p class="mt-2.5 text-[13.5px] leading-relaxed text-slate-300" data-i18n="manifesto_p1_body">
-                    Deux ans de prépa MPSI/MP m'ont donné le réflexe de poser le modèle continu avant de discrétiser : onde stationnaire à 434 MHz, constante mécanique τ = 0,18 s, vitesse du son c(T) ou surfaces de flux ψ(R,Z). Un code embarqué n'a de sens que s'il respecte la physique qu'il mesure.
+                    En MPSI/MP, j'ai pris l'habitude de poser le modèle physique et les ordres de grandeur avant de calculer. En TP comme sur mes projets, je garde ce réflexe : vérifier une fréquence de coupure, une adaptation d'impédance ou une dérive thermique avant de programmer.
                   </p>
                 </div>
                 <p class="mt-4 pt-3 border-t border-line/70 font-mono text-[11px] text-slate-400" data-i18n="manifesto_p1_foot">
-                  Ordres de grandeur · Unités SI · Hypothèses explicites
+                  Ordres de grandeur · Unités SI · Incertitudes
                 </p>
               </article>
 
               <article class="rd-principle-card">
                 <div>
-                  <span class="rd-amber-eyebrow">PRINCIPE 02</span>
+                  <span class="rd-amber-eyebrow">02</span>
                   <h3 class="mt-2 text-base font-semibold text-slate-50" data-i18n="manifesto_p2_title">
-                    La rigueur bare-metal sans boîte noire
+                    Programmer le STM32 sans boîte noire
                   </h3>
                   <p class="mt-2.5 text-[13.5px] leading-relaxed text-slate-300" data-i18n="manifesto_p2_body">
-                    Sur STM32, j'aime descendre au niveau des registres (TIM, ADC, DMA circulaire, NVIC) et de l'Assembleur ARM Cortex-M en C99/C11 strict. Comprendre quel bit commute, éviter les boucles bloquantes et maîtriser l'empreinte mémoire est pour moi la base du temps réel critique.
+                    Plutôt que d'appeler une fonction haut niveau sans savoir ce qu'elle bloque, je préfère configurer directement les registres (TIM, ADC, DMA circulaire, NVIC) en C99/C11 compilé avec -Wall -Wextra -Werror, et lire la documentation constructeur.
                   </p>
                 </div>
                 <p class="mt-4 pt-3 border-t border-line/70 font-mono text-[11px] text-slate-400" data-i18n="manifesto_p2_foot">
-                  Registres CMSIS · IRQ déterministes · -Wall -Wextra -Werror
+                  Registres directs · IRQ non bloquantes · C strict
                 </p>
               </article>
 
               <article class="rd-principle-card">
                 <div>
-                  <span class="rd-amber-eyebrow">PRINCIPE 03</span>
+                  <span class="rd-amber-eyebrow">03</span>
                   <h3 class="mt-2 text-base font-semibold text-slate-50" data-i18n="manifesto_p3_title">
-                    Cap vers l'instrumentation &amp; la fusion
+                    Viser l'instrumentation &amp; la fusion
                   </h3>
                   <p class="mt-2.5 text-[13.5px] leading-relaxed text-slate-300" data-i18n="manifesto_p3_body">
-                    De mon TIPE sur le confinement magnétique à mon solveur C de transport dans un tokamak, un fil directeur relie mes travaux : mettre l'électronique d'acquisition, le calcul embarqué et l'automatique au service des grands instruments scientifiques et de l'énergie de fusion.
+                    Ce qui m'attire pour mon stage et mon alternance, ce sont les systèmes embarqués proches de la mesure physique : acquisition capteur, contrôle temps réel et simulation scientifique, avec un intérêt particulier pour la fusion nucléaire depuis mon TIPE.
                   </p>
                 </div>
                 <p class="mt-4 pt-3 border-t border-line/70 font-mono text-[11px] text-plasma" data-i18n="manifesto_p3_foot">
-                  Diagnostic · Acquisition rapide · Contrôle plasma
+                  Acquisition · Temps réel · Physique des plasmas
                 </p>
               </article>
             </div>
 
-            <!-- PLANCHE INTERACTIVE FIG. 00 : CARTOGRAPHIE "DE LA PHYSIQUE AU SILICIUM" -->
+            <!-- VUE D'ENSEMBLE INTERACTIVE : LIEN ENTRE MES PROJETS -->
             <div class="reveal rd-chain-plate" data-reveal-delay="80">
               <div class="rd-chain-header">
                 <div class="flex flex-wrap items-center gap-2.5">
-                  <span class="rd-amber-eyebrow">FIG. 00</span>
+                  <span class="rd-amber-eyebrow" data-i18n="chain_badge">VUE D'ENSEMBLE</span>
                   <span class="font-mono text-xs font-semibold text-slate-100" data-i18n="chain_fig_title">
-                    Cartographie système — « De la physique au silicium »
+                    Comment mes projets se relient : de la mesure physique à la commande
                   </span>
                 </div>
                 <span class="font-mono text-[11px] text-slate-400" data-i18n="chain_fig_hint">
-                  Cliquer sur un maillon (I → IV) pour inspecter les équations &amp; projets liés
+                  Cliquez sur une étape (1 → 4) pour voir les notions et projets associés
                 </span>
               </div>
 
-              <!-- 4 Maillons interactifs (Tablist accessible clavier + clic) -->
+              <!-- 4 Étapes interactives (Tablist accessible clavier + clic) -->
               <div
                 id="signal-chain-tablist"
                 role="tablist"
-                aria-label="Les quatre piliers de la physique au silicium"
+                aria-label="Les quatre étapes de la mesure physique à la commande"
                 data-i18n-aria="chain_tablist_aria"
                 class="rd-chain-nodes"
               >
-                <!-- Pilier I : Physique & Plasmas -->
+                <!-- Étape 1 : Physique & Modèles -->
                 <button
                   type="button"
                   role="tab"
@@ -1719,22 +1714,21 @@
                   aria-controls="chain-inspector-panel"
                   aria-selected="true"
                   data-chain-node="physics"
-                  data-node-accent="amber"
                   class="rd-node-btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma"
                 >
                   <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
-                    <span class="rd-amber-eyebrow">I · PHYSIQUE</span>
-                    <span class="text-slate-400">ψ(R,Z) · E, B →</span>
+                    <span class="rd-amber-eyebrow" data-i18n="chain_n1_tag">1 · PHYSIQUE</span>
+                    <span class="text-slate-400">ψ(R,Z) · c(T) →</span>
                   </div>
-                  <p class="font-display mt-2 text-sm font-semibold text-slate-50" data-i18n="chain_n1_title">
-                    Plasmas &amp; Modélisation
+                  <p class="mt-2 text-sm font-semibold text-slate-50" data-i18n="chain_n1_title">
+                    Modèles &amp; Simulation
                   </p>
                   <p class="mt-1 font-mono text-[11px] text-slate-400 leading-snug" data-i18n="chain_n1_sub">
-                    Confinement magnétique, transport C, ondes &amp; bilans SI
+                    Transport tokamak en C, propagation UHF &amp; bilans
                   </p>
                 </button>
 
-                <!-- Pilier II : Analogique, RF & Puissance -->
+                <!-- Étape 2 : Électronique & PCB -->
                 <button
                   type="button"
                   role="tab"
@@ -1742,22 +1736,21 @@
                   aria-controls="chain-inspector-panel"
                   aria-selected="false"
                   data-chain-node="analog"
-                  data-node-accent="amber"
                   class="rd-node-btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma"
                 >
                   <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
-                    <span class="rd-amber-eyebrow">II · FRONT-END</span>
-                    <span class="text-slate-400">434 MHz · V(t) →</span>
+                    <span class="rd-amber-eyebrow" data-i18n="chain_n2_tag">2 · ÉLECTRONIQUE</span>
+                    <span class="text-slate-400">AOP · PCB →</span>
                   </div>
-                  <p class="font-display mt-2 text-sm font-semibold text-slate-50" data-i18n="chain_n2_title">
-                    Analogique, RF &amp; PCB
+                  <p class="mt-2 text-sm font-semibold text-slate-50" data-i18n="chain_n2_title">
+                    Analogique, Puissance &amp; PCB
                   </p>
                   <p class="mt-1 font-mono text-[11px] text-slate-400 leading-snug" data-i18n="chain_n2_sub">
-                    Ligne Lecher, NanoVNA, AOP/MOSFET, Boost MPPT, KiCad 10
+                    Conditionnement capteur, Boost MPPT, RF, KiCad 10
                   </p>
                 </button>
 
-                <!-- Pilier III : Bare-Metal STM32 -->
+                <!-- Étape 3 : STM32 Bare-Metal -->
                 <button
                   type="button"
                   role="tab"
@@ -1765,22 +1758,21 @@
                   aria-controls="chain-inspector-panel"
                   aria-selected="false"
                   data-chain-node="silicon"
-                  data-node-accent="plasma"
                   class="rd-node-btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma"
                 >
                   <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
-                    <span class="text-plasma font-semibold">III · SILICIUM</span>
+                    <span class="text-plasma font-semibold" data-i18n="chain_n3_tag">3 · STM32</span>
                     <span class="text-slate-400">ADC · DMA · IRQ →</span>
                   </div>
-                  <p class="font-display mt-2 text-sm font-semibold text-slate-50" data-i18n="chain_n3_title">
-                    Bare-Metal STM32 &amp; ARM
+                  <p class="mt-2 text-sm font-semibold text-slate-50" data-i18n="chain_n3_title">
+                    C Bare-Metal &amp; ARM
                   </p>
                   <p class="mt-1 font-mono text-[11px] text-slate-400 leading-snug" data-i18n="chain_n3_sub">
-                    C99/C11 registres, ASM Cortex-M, Timers PWM, I2C/UART
+                    Registres directs, ASM Cortex-M, Timers PWM, I2C
                   </p>
                 </button>
 
-                <!-- Pilier IV : Contrôle, Signal & IA -->
+                <!-- Étape 4 : Contrôle, Signal & IA -->
                 <button
                   type="button"
                   role="tab"
@@ -1788,18 +1780,17 @@
                   aria-controls="chain-inspector-panel"
                   aria-selected="false"
                   data-chain-node="control"
-                  data-node-accent="plasma"
                   class="rd-node-btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma"
                 >
                   <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
-                    <span class="text-plasma font-semibold">IV · COMMANDE</span>
-                    <span class="text-slate-400">u(t) · π*(s) ↺</span>
+                    <span class="text-plasma font-semibold" data-i18n="chain_n4_tag">4 · COMMANDE</span>
+                    <span class="text-slate-400">PID · FFT ↺</span>
                   </div>
-                  <p class="font-display mt-2 text-sm font-semibold text-slate-50" data-i18n="chain_n4_title">
-                    Automatique, DSP &amp; RL
+                  <p class="mt-2 text-sm font-semibold text-slate-50" data-i18n="chain_n4_title">
+                    Automatique, Signal &amp; RL
                   </p>
                   <p class="mt-1 font-mono text-[11px] text-slate-400 leading-snug" data-i18n="chain_n4_sub">
-                    Asservissement PID, FFT/IIR Tustin, S7-1500, Double DQN
+                    Asservissement MCC, filtre IIR, S7-1500, Double DQN
                   </p>
                 </button>
               </div>
@@ -1807,14 +1798,14 @@
               <!-- Boucle de rétroaction physique globale -->
               <div class="rd-feedback-bar font-mono text-[11px]">
                 <span class="text-slate-300" data-i18n="chain_loop_forward">
-                  Chaîne directe : Grandeur physique → Capteur &amp; Adaptation RF/AOP → Échantillonnage ADC/DMA → Calcul temps réel
+                  Acquisition : Phénomène physique → Capteur &amp; conditionnement → ADC / DMA sur STM32 → Traitement
                 </span>
                 <span class="text-plasma shrink-0" data-i18n="chain_loop_feedback">
-                  ↺ Rétroaction : Loi de commande u(t) / PWM → Actionneur
+                  ↺ Action : Commande PWM / API → Système réel
                 </span>
               </div>
 
-              <!-- Panneau d'inspection dynamique du maillon sélectionné -->
+              <!-- Panneau d'inspection dynamique de l'étape sélectionnée -->
               <div
                 id="chain-inspector-panel"
                 role="tabpanel"
@@ -1824,21 +1815,21 @@
                 <div class="rd-inspector-grid">
                   <div>
                     <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs">
-                      <span id="chain-detail-step" class="text-plasma font-semibold tabular-nums">MAILLON I / IV</span>
+                      <span id="chain-detail-step" class="text-plasma font-semibold tabular-nums">ÉTAPE 1 / 4</span>
                       <span aria-hidden="true" class="text-slate-600">·</span>
                       <span id="chain-detail-io" class="text-slate-400"></span>
                     </div>
                     <h3 id="chain-detail-title" class="mt-2 text-lg sm:text-xl font-semibold text-slate-50"></h3>
                     <p id="chain-detail-desc" class="mt-2.5 text-sm leading-relaxed text-slate-300"></p>
 
-                    <!-- Équations / repères quantitatifs du maillon -->
+                    <!-- Repères techniques de l'étape -->
                     <div id="chain-detail-metrics" class="mt-4 flex flex-wrap gap-2"></div>
                   </div>
 
                   <div class="flex flex-col justify-between border-t border-line pt-4 md:border-t-0 md:border-l md:pl-6 md:pt-0">
                     <div>
                       <span class="block font-mono text-[11px] uppercase tracking-wider text-slate-400" data-i18n="chain_linked_heading">
-                        Travaux &amp; prototypes rattachés à ce maillon
+                        Projets &amp; TP correspondants
                       </span>
                       <div id="chain-detail-projects" class="mt-3 flex flex-col gap-2"></div>
                     </div>
@@ -1849,7 +1840,7 @@
                         type="button"
                         class="inline-flex min-h-[38px] w-full items-center justify-between rounded border border-plasma/40 bg-plasma/10 px-3.5 py-2 font-mono text-xs font-medium text-plasma transition-colors duration-150 hover:bg-plasma hover:text-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma"
                       >
-                        <span id="chain-filter-jump-label">Filtrer ces réalisations dans le catalogue</span>
+                        <span id="chain-filter-jump-label">Voir cette catégorie dans les projets</span>
                         <span aria-hidden="true">↓</span>
                       </button>
                     </div>
@@ -1863,22 +1854,22 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 02 : PROJETS & PROTOTYPES (Mise en scène éditoriale R&D)       -->
+    <!-- SECTION 02 : PROJETS & TRAVAUX PRATIQUES                               -->
     <!-- ===================================================================== -->
     <section id="projets" class="scroll-mt-16 border-b border-line/80 py-20 sm:py-24">
       <div class="rd-container">
         <div class="reveal flex flex-col gap-3 md:flex-row md:items-end md:justify-between border-b border-line pb-6">
           <div>
-            <span class="rd-section-signet">§ 02 · TRAVAUX &amp; PROTOTYPES</span>
+            <span class="rd-section-signet" data-i18n="signet_02">02 · PROJETS</span>
             <h2 class="mt-3 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-50" data-i18n="sec_projects_title">
-              Projets &amp; Études expérimentales
+              Projets &amp; travaux pratiques
             </h2>
             <p class="mt-2.5 max-w-2xl text-sm sm:text-[15px] leading-relaxed text-slate-400" data-i18n="sec_projects_desc">
-              Sélection de 11 réalisations documentées — du solveur C de transport en tokamak aux prototypes STM32 bare-metal, cartes PCB KiCad, bancs RF 434 MHz et boucles d'asservissement.
+              11 réalisations personnelles et académiques — chaque carte précise le cadre du travail (projet personnel, équipe ou TP), les mesures obtenues et l'accès au code lorsqu'un dépôt public existe.
             </p>
           </div>
           <p class="font-mono text-xs text-slate-400 shrink-0" data-i18n="sec_projects_meta">
-            Embarqué &amp; PCB · RF &amp; Puissance · Automatique · Simulation &amp; IA
+            Embarqué &amp; PCB · Électronique · Automatique · Simulation &amp; IA
           </p>
         </div>
 
@@ -1943,13 +1934,13 @@
           </p>
         </div>
 
-        <!-- Niveau 1 : Projets Phares (Mise en page éditoriale asymétrique : 1 Planche Panoramique + 3 colonnes) -->
+        <!-- Niveau 1 : Projets principaux -->
         <div id="projets-featured-wrap" class="reveal mt-9" data-reveal-delay="30">
           <div class="flex items-baseline justify-between gap-3 border-b border-line/80 pb-3">
             <div class="flex items-baseline gap-2.5">
               <span class="font-mono text-xs font-medium text-plasma tabular-nums">02A</span>
               <h3 class="text-base font-semibold tracking-tight text-slate-100" data-i18n="projects_featured_heading">
-                Dossiers Phares
+                Projets principaux
               </h3>
             </div>
             <span id="projets-featured-count" class="font-mono text-[11px] text-slate-400 tabular-nums">
@@ -1959,13 +1950,13 @@
           <div id="projets-featured-container" class="rd-featured-editorial-grid has-four-featured mt-6"></div>
         </div>
 
-        <!-- Niveau 2 : Autres Projets & Travaux Techniques (grille 3 colonnes) -->
+        <!-- Niveau 2 : Autres projets, TP & bureaux d'études -->
         <div id="projets-other-wrap" class="reveal mt-12" data-reveal-delay="60">
           <div class="flex items-baseline justify-between gap-3 border-b border-line/80 pb-3">
             <div class="flex items-baseline gap-2.5">
               <span class="font-mono text-xs font-medium text-slate-400 tabular-nums">02B</span>
               <h3 class="text-base font-semibold tracking-tight text-slate-100" data-i18n="projects_other_heading">
-                Autres Prototypes, Bancs d'Essai &amp; Logiciels
+                Autres projets, TP &amp; bureaux d'études
               </h3>
             </div>
             <span id="projets-other-count" class="font-mono text-[11px] text-slate-400 tabular-nums">
@@ -1978,26 +1969,26 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 03 : COMPÉTENCES (Mise en page asymétrique Rail + Grille 2×2)  -->
+    <!-- SECTION 03 : COMPÉTENCES (Mots-clés courts et lisibles)                -->
     <!-- ===================================================================== -->
     <section id="competences" class="scroll-mt-16 border-b border-line/80 py-20 sm:py-24">
       <div class="rd-container">
         <div class="rd-editorial-split">
-          <!-- Rail éditorial gauche -->
+          <!-- Rail gauche -->
           <div class="reveal rd-rail-sticky">
-            <span class="rd-section-signet">§ 03 · MATRICE</span>
+            <span class="rd-section-signet" data-i18n="signet_03">03 · COMPÉTENCES</span>
             <h2 class="mt-3 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-50" data-i18n="sec_skills_title">
               Compétences
             </h2>
             <p class="mt-3 text-sm leading-relaxed text-slate-400" data-i18n="sec_skills_desc">
-              Socle technique structuré en quatre domaines d'ingénierie, sans jauges arbitraires : langages, matériels, protocoles et instruments de laboratoire.
+              Outils, langages et équipements réellement pratiqués en projet personnel ou en salle de TP.
             </p>
             <p class="rd-rail-rule font-mono text-[11px] text-slate-400 leading-relaxed" data-i18n="sec_skills_meta">
-              Embarqué · Électronique, RF &amp; Puissance · Automatique · Logiciel &amp; IA
+              Embarqué · Électronique &amp; PCB · Automatique · Logiciel
             </p>
           </div>
 
-          <!-- Grille 2×2 droite -->
+          <!-- Grille 2×2 droite : tags courts et directs -->
           <div id="competences-container" class="grid grid-cols-1 gap-6 md:grid-cols-2">
             <!-- Carte 01 : Systèmes Embarqués -->
             <div class="reveal flex flex-col rounded border border-line bg-surface p-6" data-reveal-delay="0">
@@ -2005,71 +1996,74 @@
                 <h3 class="text-base font-semibold tracking-tight text-slate-50" data-i18n="skill_col_1_title">
                   Systèmes Embarqués
                 </h3>
-                <span class="font-mono text-[11px] text-plasma tabular-nums">03.1</span>
+                <span class="font-mono text-[11px] text-plasma tabular-nums">01</span>
               </div>
               <p class="mt-1.5 font-mono text-[11px] text-slate-400" data-i18n="skill_col_1_sub">
-                Microcontrôleurs · Registres bas niveau · Temps réel
+                Microcontrôleurs · Registres · Temps réel
               </p>
               <div class="mt-5 flex flex-wrap gap-2 border-t border-line/80 pt-5">
                 <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
-                  STM32 (NUCLEO-F446RE)
-                </span>
-                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
-                  Arduino Uno
+                  STM32 (F446RE)
                 </span>
                 <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_c_baremetal">
-                  C Bare-Metal (registres directs, GPIO, ADC, Timers, PWM, Interruptions)
+                  C Bare-Metal (registres)
                 </span>
                 <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_arm_asm">
                   Assembleur ARM Cortex-M
                 </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_timers_irq">
+                  Timers, PWM &amp; Interruptions
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_adc_dma">
+                  ADC &amp; DMA circulaire
+                </span>
                 <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
                   I2C &amp; UART
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
+                  Arduino Uno
                 </span>
               </div>
             </div>
 
-            <!-- Carte 02 : Électronique, RF & Puissance -->
+            <!-- Carte 02 : Électronique & CAO PCB -->
             <div class="reveal flex flex-col rounded border border-line bg-surface p-6" data-reveal-delay="50">
               <div class="flex items-baseline justify-between gap-3">
                 <h3 class="text-base font-semibold tracking-tight text-slate-50" data-i18n="skill_col_2_title">
-                  Électronique, RF &amp; Puissance
+                  Électronique &amp; CAO PCB
                 </h3>
-                <span class="font-mono text-[11px] text-plasma tabular-nums">03.2</span>
+                <span class="font-mono text-[11px] text-plasma tabular-nums">02</span>
               </div>
               <p class="mt-1.5 font-mono text-[11px] text-slate-400" data-i18n="skill_col_2_sub">
-                CAO PCB · RF 434 MHz · Conversion DC-DC · Analogique &amp; Mesures
+                Analogique · Puissance · PCB · Mesures labo
               </p>
               <div class="mt-5 flex flex-wrap gap-2 border-t border-line/80 pt-5">
                 <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_kicad">
-                  CAO PCB KiCad 10 (schéma, routage 2 couches, plan de masse, ERC/DRC, GerbView, Gerber/Excellon, BOM)
-                </span>
-                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_rf_uhf">
-                  RF / UHF 434 MHz (ligne de Lecher, adaptation 1:9, TX-SAW 433, Schottky)
-                </span>
-                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_rf_instruments">
-                  NanoVNA &amp; RTL-SDR (R820T2)
-                </span>
-                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_boost_mppt">
-                  DC-DC Boost &amp; MPPT solaire (IRF1104, FR105, adaptation Re(D))
-                </span>
-                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_mosfet">
-                  Amplificateurs MOSFET (BS170/BS250, source/drain commun, push-pull 1N4148)
+                  KiCad 10 (PCB 2 couches)
                 </span>
                 <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_opamp">
-                  AOP (LM358, LF356 35 dB / 20 kHz, filtrage actif, Schmitt)
+                  AOP (LM358, LF356)
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_mosfet">
+                  MOSFET &amp; Push-Pull
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_boost_mppt">
+                  Hacheur Boost &amp; MPPT
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_rf_uhf">
+                  Mesures RF 434 MHz (NanoVNA, RTL-SDR)
                 </span>
                 <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_sensors">
-                  Capteurs (LM335, LDR, micro électret, DHT11, optiques/inductifs)
+                  Capteurs analogiques
                 </span>
                 <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
                   LTspice
                 </span>
                 <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_prototyping">
-                  Soudure PCB &amp; Prototypage Breadboard
+                  Soudure &amp; Breadboard
                 </span>
                 <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_oscilloscope">
-                  Oscilloscope &amp; Calculs d'incertitudes
+                  Oscilloscope &amp; Incertitudes
                 </span>
               </div>
             </div>
@@ -2080,71 +2074,68 @@
                 <h3 class="text-base font-semibold tracking-tight text-slate-50" data-i18n="skill_col_3_title">
                   Automatique &amp; API
                 </h3>
-                <span class="font-mono text-[11px] text-plasma tabular-nums">03.3</span>
+                <span class="font-mono text-[11px] text-plasma tabular-nums">03</span>
               </div>
               <p class="mt-1.5 font-mono text-[11px] text-slate-400" data-i18n="skill_col_3_sub">
-                Asservissement · Régulation PID · Automatisme industriel
+                Asservissement · Régulation PID · Automatisme
               </p>
               <div class="mt-5 flex flex-wrap gap-2 border-t border-line/80 pt-5">
                 <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_dc_servo">
-                  Asservissement moteur CC (τ = 0,18 s, marge 45°, boucle tachymétrique)
-                </span>
-                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_pendulum">
-                  Stabilisation pendule inversé (avance de phase)
+                  Asservissement vitesse &amp; position
                 </span>
                 <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_pid_thermal">
-                  Régulation thermique PID (Ziegler-Nichols, Nyquist)
+                  Correcteurs PID &amp; Avance de phase
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_pendulum">
+                  Identification &amp; Bode
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
+                  Siemens S7-1500
                 </span>
                 <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_siemens_plc">
-                  API Siemens S7-1500 (TIA Portal, GRAFCET parallèle, Ladder, 12 E / 11 S)
+                  TIA Portal (GRAFCET / Ladder)
                 </span>
               </div>
             </div>
 
-            <!-- Carte 04 : Logiciel, IA & Outils -->
+            <!-- Carte 04 : Logiciel, Simulation & Outils -->
             <div class="reveal flex flex-col rounded border border-line bg-surface p-6" data-reveal-delay="120">
               <div class="flex items-baseline justify-between gap-3">
                 <h3 class="text-base font-semibold tracking-tight text-slate-50" data-i18n="skill_col_4_title">
-                  Logiciel, IA &amp; Outils
+                  Logiciel, Simulation &amp; Outils
                 </h3>
-                <span class="font-mono text-[11px] text-plasma tabular-nums">03.4</span>
+                <span class="font-mono text-[11px] text-plasma tabular-nums">04</span>
               </div>
               <p class="mt-1.5 font-mono text-[11px] text-slate-400" data-i18n="skill_col_4_sub">
-                Simulation · Deep RL · CI/CD &amp; Environnements de dev
+                C · Python · Calcul scientifique · Dev
               </p>
               <div class="mt-5 flex flex-wrap gap-2 border-t border-line/80 pt-5">
                 <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_c_lang">
-                  C (embarqué, SDL2, allocation dynamique, Makefile)
+                  C (C99/C11, SDL2, Makefile)
                 </span>
                 <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
-                  Python (PyTorch, NumPy, Matplotlib, Pygame, Pytest)
+                  Python (NumPy, Matplotlib, Pytest)
                 </span>
                 <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
-                  Deep RL (DQN / Double DQN)
+                  PyTorch (DQN / Double DQN)
                 </span>
                 <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
-                  GNU Octave / MATLAB (rltool, FFT, IIR, Bode)
+                  MATLAB / GNU Octave (FFT, IIR)
                 </span>
                 <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
                   Linux (Ubuntu, WSL)
                 </span>
                 <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
-                  Git (GitHub/GitLab, GitHub Actions CI)
+                  Git &amp; GitHub Actions
                 </span>
                 <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
                   STM32CubeIDE
                 </span>
                 <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_arduino_ide">
-                  Arduino IDE (support STM32)
+                  Arduino IDE (STM32)
                 </span>
                 <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
-                  TIA Portal
-                </span>
-                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
-                  VS Code
-                </span>
-                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
-                  LaTeX
+                  VS Code &amp; LaTeX
                 </span>
               </div>
             </div>
@@ -2159,9 +2150,9 @@
     <section id="parcours" class="scroll-mt-16 border-b border-line/80 py-20 sm:py-24">
       <div class="rd-container">
         <div class="rd-editorial-split">
-          <!-- Rail éditorial gauche -->
+          <!-- Rail gauche -->
           <div class="reveal rd-rail-sticky">
-            <span class="rd-section-signet">§ 04 · TRAJECTOIRE</span>
+            <span class="rd-section-signet" data-i18n="signet_04">04 · PARCOURS</span>
             <h2 class="mt-3 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-50" data-i18n="sec_background_title">
               Parcours &amp; Expériences
             </h2>
@@ -2437,7 +2428,7 @@
         <div class="rd-editorial-split">
           <!-- Rail éditorial gauche -->
           <div class="reveal rd-rail-sticky">
-            <span class="rd-section-signet">§ 05 · CORRESPONDANCE</span>
+            <span class="rd-section-signet" data-i18n="signet_05">05 · CONTACT</span>
             <h2 class="mt-3 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-50" data-i18n="sec_contact_title">
               Contact
             </h2>
@@ -2873,17 +2864,16 @@
           nav_background: 'FORMATION',
           nav_contact: 'STAGE & CONTACT',
           nav_cv_pill: 'TÉLÉCHARGER CV [PDF]',
-          hero_pill_1: 'ÉLÈVE INGÉNIEUR IESE',
-          hero_pill_2: 'STAGE (3 MOIS) & ALTERNANCE 2027',
-          hero_pill_3: 'C BARE-METAL, STM32 & FUSION',
+          hero_pill_1: 'POLYTECH GRENOBLE · IESE3',
+          hero_pill_2: 'STAGE (MAI/JUIN 2027) & ALTERNANCE (SEPT. 2027)',
           hero_hello_prefix: 'BONJOUR, JE SUIS ',
           hero_hello_accent: 'BASSIRIMA SANOGO',
           hero_headline_1: 'INFORMATIQUE',
           hero_headline_2: 'ET ÉLECTRONIQUE DES',
           hero_headline_3: 'SYSTÈMES EMBARQUÉS',
-          hero_meta_1: 'POLYTECH GRENOBLE (INP - UGA)',
-          hero_meta_2: 'C BARE-METAL, STM32 & INSTRUMENTATION',
-          hero_meta_3: 'DISPONIBLE MAI & SEPT. 2027',
+          hero_meta_1: "SAINT-MARTIN-D'HÈRES / GRENOBLE",
+          hero_meta_2: 'EX-CPGE MPSI / MP',
+          hero_meta_3: 'C BARE-METAL · STM32 · ÉLECTRONIQUE',
           hero_portrait_alt:
             'Portrait de Bassirima Sanogo — Élève-ingénieur en Informatique et Électronique des Systèmes Embarqués à Polytech Grenoble',
           hero_keys_heading: 'PROJETS CLÉS & ACADÉMIQUES',
@@ -2893,79 +2883,74 @@
           hero_key2_sub: 'CAO PCB KiCad 10, Analogique & Asservissement',
           hero_key3_title: 'SIMULATION TOKAMAK & DEEP RL',
           hero_key3_sub: 'Transport plasma en C & Agent Double DQN (98,5 %)',
-          hero_dossier_tag: "CAHIER D'INGÉNIERIE & R&D · ÉD. 2026–2027",
+          signet_01: '01 · DÉMARCHE',
+          signet_02: '02 · PROJETS',
+          signet_03: '03 · COMPÉTENCES',
+          signet_04: '04 · PARCOURS',
+          signet_05: '05 · CONTACT',
           hero_affiliation: 'IESE3 — Polytech Grenoble',
           hero_location: "Saint-Martin-d'Hères / Grenoble, France",
           hero_role: 'Élève-ingénieur en Informatique et Électronique des Systèmes Embarqués',
           hero_bio:
-            "De la prépa MPSI/MP à l'embarqué bas niveau : j'écris du C bare-metal et de l'Assembleur ARM sur STM32, et je conçois aussi bien des circuits analogiques/RF (434 MHz, NanoVNA, RTL-SDR) que des simulations numériques ou des agents RL sous PyTorch (avec un pied dans l'automatique industrielle, Siemens S7-1500). Je vise les systèmes temps réel et l'instrumentation scientifique, en particulier pour la recherche sur la fusion nucléaire.",
+            "De la prépa MPSI/MP à l'embarqué bas niveau : j'écris du C bare-metal et de l'Assembleur ARM sur STM32, et je conçois aussi bien des circuits analogiques/PCB que des simulations numériques en C ou des agents RL sous PyTorch (avec de la pratique en automatique et sur API Siemens S7-1500). Je vise les systèmes temps réel et l'instrumentation scientifique, en particulier autour de la fusion nucléaire.",
           hero_status_label: 'Disponibilité 2027',
           hero_status_body:
             'Recherche un stage ingénieur de 3 mois (mai/juin 2027) et une alternance (septembre 2027).',
           cta_projects: 'Voir mes projets techniques',
           cta_cv: 'Télécharger mon CV',
           cta_contact: 'Me contacter',
-          cta_manifesto: 'Lire ma démarche',
           cta_cv_aria: 'Télécharger mon CV en français (PDF)',
           cv_badge: 'PDF · FR',
           cv_href: 'assets/CV_Bassirima_Sanogo_FR.pdf',
           cv_filename: 'CV_Bassirima_Sanogo_FR.pdf',
-          hero_abstract_aria: 'Fiche de synthèse R&D',
-          hero_abstract_tag: 'ABSTRACT // PROFIL R&D',
-          hero_spec_1_k: "Spectre d'intervention",
-          hero_spec_1_v:
-            'Physique continue & RF (434 MHz) → Silicium STM32 Bare-Metal → Boucles d’asservissement & RL',
-          hero_spec_2_k: 'Discipline de conception',
-          hero_spec_2_v:
-            "C99/C11 strict (-Wall -Wextra -Werror) · Registres directs sans HAL opaque · Unités SI & budgets d'incertitudes",
-          hero_spec_3_k: 'Horizon scientifique',
-          hero_spec_3_v:
-            'Instrumentation temps réel, diagnostic plasma & contrôle pour la fusion nucléaire (Tokamak)',
-          hero_spec_4_k: 'Trajectoire',
-          hero_spec_4_v:
-            'CPGE MPSI/MP (Casablanca) → Grenoble INP · Polytech IESE · 11 prototypes & études documentés',
-          sec_approach_title: "Ma démarche d'ingénieur",
+          sec_approach_title: 'Ma façon de travailler',
           sec_approach_rail:
-            "Relier l'équation physique continue, le conditionnement analogique/RF, le registre microcontrôleur et la loi de commande au sein d'une même chaîne.",
-          sec_approach_index_1: 'I. Phénomène physique & SI',
-          sec_approach_index_2: 'II. Silicium sans boîte noire',
-          sec_approach_index_3: 'III. Cap Instrumentation & Fusion',
-          sec_approach_index_fig: '→ FIG. 00 : Cartographie interactive',
+            "Ce que je garde de la prépa MPSI/MP et des séances de TP sur matériel : comprendre le montage avant d'écrire le programme.",
+          sec_approach_index_1: '1. Comprendre le montage',
+          sec_approach_index_2: '2. Aller voir les registres',
+          sec_approach_index_3: '3. Cap instrumentation & fusion',
+          sec_approach_index_fig: '→ Lien entre mes projets (4 étapes)',
           manifesto_quote:
-            "« Je ne sépare jamais la ligne de C du phénomène physique qu'elle gouverne : avant le registre, le timer ou l'interruption, il y a une impédance, une constante de temps, un rapport signal-bruit et un budget d'incertitude. »",
-          manifesto_author: "— Bassirima Sanogo · Note d'intention d'ingénierie",
-          manifesto_p1_title: 'La physique avant la ligne de code',
+            "« Avant de coder un timer ou une interruption en C, j'ai besoin de comprendre ce qui se passe physiquement sur le montage : quelle impédance, quelle constante de temps, quel bruit sur le signal et quelle marge d'erreur sur la mesure. »",
+          manifesto_author: '— Du cours de physique à la carte STM32',
+          manifesto_p1_title: 'Comprendre le montage avant le code',
           manifesto_p1_body:
-            "Deux ans de prépa MPSI/MP m'ont donné le réflexe de poser le modèle continu avant de discrétiser : onde stationnaire à 434 MHz, constante mécanique τ = 0,18 s, vitesse du son c(T) ou surfaces de flux ψ(R,Z). Un code embarqué n'a de sens que s'il respecte la physique qu'il mesure.",
-          manifesto_p1_foot: 'Ordres de grandeur · Unités SI · Hypothèses explicites',
-          manifesto_p2_title: 'La rigueur bare-metal sans boîte noire',
+            "En MPSI/MP, j'ai pris l'habitude de poser le modèle physique et les ordres de grandeur avant de calculer. En TP comme sur mes projets, je garde ce réflexe : vérifier une fréquence de coupure, une adaptation d'impédance ou une dérive thermique avant de programmer.",
+          manifesto_p1_foot: 'Ordres de grandeur · Unités SI · Incertitudes',
+          manifesto_p2_title: 'Programmer le STM32 sans boîte noire',
           manifesto_p2_body:
-            "Sur STM32, j'aime descendre au niveau des registres (TIM, ADC, DMA circulaire, NVIC) et de l'Assembleur ARM Cortex-M en C99/C11 strict. Comprendre quel bit commute, éviter les boucles bloquantes et maîtriser l'empreinte mémoire est pour moi la base du temps réel critique.",
-          manifesto_p2_foot: 'Registres CMSIS · IRQ déterministes · -Wall -Wextra -Werror',
-          manifesto_p3_title: "Cap vers l'instrumentation & la fusion",
+            "Plutôt que d'appeler une fonction haut niveau sans savoir ce qu'elle bloque, je préfère configurer directement les registres (TIM, ADC, DMA circulaire, NVIC) en C99/C11 compilé avec -Wall -Wextra -Werror, et lire la documentation constructeur.",
+          manifesto_p2_foot: 'Registres directs · IRQ non bloquantes · C strict',
+          manifesto_p3_title: "Viser l'instrumentation & la fusion",
           manifesto_p3_body:
-            "De mon TIPE sur le confinement magnétique à mon solveur C de transport dans un tokamak, un fil directeur relie mes travaux : mettre l'électronique d'acquisition, le calcul embarqué et l'automatique au service des grands instruments scientifiques et de l'énergie de fusion.",
-          manifesto_p3_foot: 'Diagnostic · Acquisition rapide · Contrôle plasma',
-          chain_fig_title: 'Cartographie système — « De la physique au silicium »',
+            "Ce qui m'attire pour mon stage et mon alternance, ce sont les systèmes embarqués proches de la mesure physique : acquisition capteur, contrôle temps réel et simulation scientifique, avec un intérêt particulier pour la fusion nucléaire depuis mon TIPE.",
+          manifesto_p3_foot: 'Acquisition · Temps réel · Physique des plasmas',
+          chain_badge: "VUE D'ENSEMBLE",
+          chain_fig_title:
+            'Comment mes projets se relient : de la mesure physique à la commande',
           chain_fig_hint:
-            'Cliquer sur un maillon (I → IV) pour inspecter les équations & projets liés',
-          chain_tablist_aria: 'Les quatre piliers de la physique au silicium',
-          chain_n1_title: 'Plasmas & Modélisation',
-          chain_n1_sub: 'Confinement magnétique, transport C, ondes & bilans SI',
-          chain_n2_title: 'Analogique, RF & PCB',
-          chain_n2_sub: 'Ligne Lecher, NanoVNA, AOP/MOSFET, Boost MPPT, KiCad 10',
-          chain_n3_title: 'Bare-Metal STM32 & ARM',
-          chain_n3_sub: 'C99/C11 registres, ASM Cortex-M, Timers PWM, I2C/UART',
-          chain_n4_title: 'Automatique, DSP & RL',
-          chain_n4_sub: 'Asservissement PID, FFT/IIR Tustin, S7-1500, Double DQN',
+            'Cliquez sur une étape (1 → 4) pour voir les notions et projets associés',
+          chain_tablist_aria: 'Les quatre étapes de la mesure physique à la commande',
+          chain_n1_tag: '1 · PHYSIQUE',
+          chain_n1_title: 'Modèles & Simulation',
+          chain_n1_sub: 'Transport tokamak en C, propagation UHF & bilans',
+          chain_n2_tag: '2 · ÉLECTRONIQUE',
+          chain_n2_title: 'Analogique, Puissance & PCB',
+          chain_n2_sub: 'Conditionnement capteur, Boost MPPT, RF, KiCad 10',
+          chain_n3_tag: '3 · STM32',
+          chain_n3_title: 'C Bare-Metal & ARM',
+          chain_n3_sub: 'Registres directs, ASM Cortex-M, Timers PWM, I2C',
+          chain_n4_tag: '4 · COMMANDE',
+          chain_n4_title: 'Automatique, Signal & RL',
+          chain_n4_sub: 'Asservissement MCC, filtre IIR, S7-1500, Double DQN',
           chain_loop_forward:
-            'Chaîne directe : Grandeur physique → Capteur & Adaptation RF/AOP → Échantillonnage ADC/DMA → Calcul temps réel',
-          chain_loop_feedback: '↺ Rétroaction : Loi de commande u(t) / PWM → Actionneur',
-          chain_linked_heading: 'Travaux & prototypes rattachés à ce maillon',
-          sec_projects_title: 'Projets & Études expérimentales',
-          sec_projects_meta: 'Embarqué & PCB · RF & Puissance · Automatique · Simulation & IA',
+            'Acquisition : Phénomène physique → Capteur & conditionnement → ADC / DMA sur STM32 → Traitement',
+          chain_loop_feedback: '↺ Action : Commande PWM / API → Système réel',
+          chain_linked_heading: 'Projets & TP correspondants',
+          sec_projects_title: 'Projets & travaux pratiques',
+          sec_projects_meta: 'Embarqué & PCB · Électronique · Automatique · Simulation & IA',
           sec_projects_desc:
-            "Sélection de 11 réalisations documentées — du solveur C de transport en tokamak aux prototypes STM32 bare-metal, cartes PCB KiCad, bancs RF 434 MHz et boucles d'asservissement.",
+            "11 réalisations personnelles et académiques — chaque carte précise le cadre du travail (projet personnel, équipe ou TP), les mesures obtenues et l'accès au code lorsqu'un dépôt public existe.",
           filter_group_aria: 'Filtrer les projets par catégorie',
           filter_all: 'Tous',
           filter_embedded_pcb: 'Embarqué & PCB',
@@ -2974,9 +2959,9 @@
           filter_sim_ai_soft: 'Simulation, IA & Logiciel',
           projects_count_singular: 'projet',
           projects_count_plural: 'projets',
-          projects_featured_heading: 'Dossiers Phares',
-          projects_other_heading: "Autres Prototypes, Bancs d'Essai & Logiciels",
-          lead_feature_eyebrow: 'DOSSIER PHARE // PLANCHE R&D',
+          projects_featured_heading: 'Projets principaux',
+          projects_other_heading: "Autres projets, TP & bureaux d'études",
+          lead_feature_eyebrow: 'PROJET PRINCIPAL',
           diagram_tokamak_label: 'Maillage R×Z & surfaces de flux ψ',
           diagram_rf_lecher_label: 'TX-SAW 434 MHz → Transfo 1:9 → Ligne de Lecher (Zc ≈ 390 Ω)',
           diagram_boost_mppt_label: 'PV 5 W → Hacheur Boost CCM (10 mH, IRF1104) & courbe MPPT',
@@ -3001,34 +2986,35 @@
           modal_stack_title: 'Technologies & outils',
           modal_close_btn: 'Fermer',
           sec_skills_title: 'Compétences',
-          sec_skills_meta: 'Embarqué · Électronique, RF & Puissance · Automatique · Logiciel & IA',
+          sec_skills_meta: 'Embarqué · Électronique & PCB · Automatique · Logiciel',
           sec_skills_desc:
-            "Socle technique structuré en quatre domaines d'ingénierie, sans jauges arbitraires : langages, matériels, protocoles et outils de laboratoire.",
+            'Outils, langages et équipements réellement pratiqués en projet personnel ou en salle de TP.',
           skill_col_1_title: 'Systèmes Embarqués',
-          skill_col_1_sub: 'Microcontrôleurs · Registres bas niveau · Temps réel',
-          tag_c_baremetal: 'C Bare-Metal (registres directs, GPIO, ADC, Timers, PWM, Interruptions)',
+          skill_col_1_sub: 'Microcontrôleurs · Registres · Temps réel',
+          tag_c_baremetal: 'C Bare-Metal (registres)',
           tag_arm_asm: 'Assembleur ARM Cortex-M',
-          skill_col_2_title: 'Électronique, RF & Puissance',
-          skill_col_2_sub: 'CAO PCB · RF 434 MHz · Conversion DC-DC · Analogique & Mesures',
-          tag_kicad: 'CAO PCB KiCad 10 (schéma, routage 2 couches, plan de masse, ERC/DRC, GerbView, Gerber/Excellon, BOM)',
-          tag_rf_uhf: 'RF / UHF 434 MHz (ligne de Lecher, adaptation 1:9, TX-SAW 433, Schottky)',
-          tag_rf_instruments: 'NanoVNA & RTL-SDR (R820T2)',
-          tag_boost_mppt: 'DC-DC Boost & MPPT solaire (IRF1104, FR105, adaptation Re(D))',
-          tag_mosfet: 'Amplificateurs MOSFET (BS170/BS250, source/drain commun, push-pull 1N4148)',
-          tag_opamp: 'AOP (LM358, LF356 35 dB / 20 kHz, filtrage actif, Schmitt)',
-          tag_sensors: 'Capteurs (LM335, LDR, micro électret, DHT11, optiques/inductifs)',
-          tag_prototyping: 'Soudure PCB & Prototypage Breadboard',
-          tag_oscilloscope: "Oscilloscope & Calculs d'incertitudes",
+          tag_timers_irq: 'Timers, PWM & Interruptions',
+          tag_adc_dma: 'ADC & DMA circulaire',
+          skill_col_2_title: 'Électronique & CAO PCB',
+          skill_col_2_sub: 'Analogique · Puissance · PCB · Mesures labo',
+          tag_kicad: 'KiCad 10 (PCB 2 couches)',
+          tag_rf_uhf: 'Mesures RF 434 MHz (NanoVNA, RTL-SDR)',
+          tag_boost_mppt: 'Hacheur Boost & MPPT',
+          tag_mosfet: 'MOSFET & Push-Pull',
+          tag_opamp: 'AOP (LM358, LF356)',
+          tag_sensors: 'Capteurs analogiques',
+          tag_prototyping: 'Soudure & Breadboard',
+          tag_oscilloscope: 'Oscilloscope & Incertitudes',
           skill_col_3_title: 'Automatique & API',
-          skill_col_3_sub: 'Asservissement · Régulation PID · Automatisme industriel',
-          tag_dc_servo: 'Asservissement moteur CC (τ = 0,18 s, marge 45°, boucle tachymétrique)',
-          tag_pendulum: 'Stabilisation pendule inversé (avance de phase)',
-          tag_pid_thermal: 'Régulation thermique PID (Ziegler-Nichols, Nyquist)',
-          tag_siemens_plc: 'API Siemens S7-1500 (TIA Portal, GRAFCET parallèle, Ladder, 12 E / 11 S)',
-          skill_col_4_title: 'Logiciel, IA & Outils',
-          skill_col_4_sub: 'Simulation · Deep RL · CI/CD & Environnements de dev',
-          tag_c_lang: 'C (embarqué, SDL2, allocation dynamique, Makefile)',
-          tag_arduino_ide: 'Arduino IDE (support STM32)',
+          skill_col_3_sub: 'Asservissement · Régulation PID · Automatisme',
+          tag_dc_servo: 'Asservissement vitesse & position',
+          tag_pendulum: 'Identification & Bode',
+          tag_pid_thermal: 'Correcteurs PID & Avance de phase',
+          tag_siemens_plc: 'TIA Portal (GRAFCET / Ladder)',
+          skill_col_4_title: 'Logiciel, Simulation & Outils',
+          skill_col_4_sub: 'C · Python · Calcul scientifique · Dev',
+          tag_c_lang: 'C (C99/C11, SDL2, Makefile)',
+          tag_arduino_ide: 'Arduino IDE (STM32)',
           sec_background_title: 'Parcours & Expériences',
           sec_background_meta: 'Formation & Recherche · Expériences & Engagements',
           sec_background_desc:
@@ -3122,17 +3108,16 @@
           nav_background: 'EDUCATION',
           nav_contact: 'INTERNSHIP & CONTACT',
           nav_cv_pill: 'DOWNLOAD RESUME [PDF]',
-          hero_pill_1: 'IESE ENGINEERING STUDENT',
-          hero_pill_2: 'INTERNSHIP (3 MO) & APPRENTICESHIP 2027',
-          hero_pill_3: 'BARE-METAL C, STM32 & FUSION',
+          hero_pill_1: 'POLYTECH GRENOBLE · IESE3',
+          hero_pill_2: 'INTERNSHIP (MAY/JUNE 2027) & APPRENTICESHIP (SEPT. 2027)',
           hero_hello_prefix: 'HELLO, I AM ',
           hero_hello_accent: 'BASSIRIMA SANOGO',
           hero_headline_1: 'COMPUTER SCIENCE',
           hero_headline_2: 'AND ELECTRONICS FOR',
           hero_headline_3: 'EMBEDDED SYSTEMS',
-          hero_meta_1: 'POLYTECH GRENOBLE (INP - UGA)',
-          hero_meta_2: 'BARE-METAL C, STM32 & INSTRUMENTATION',
-          hero_meta_3: 'AVAILABLE MAY & SEPT. 2027',
+          hero_meta_1: "SAINT-MARTIN-D'HÈRES / GRENOBLE",
+          hero_meta_2: 'FORMER MPSI / MP PREP SCHOOL',
+          hero_meta_3: 'BARE-METAL C · STM32 · ELECTRONICS',
           hero_portrait_alt:
             'Portrait of Bassirima Sanogo — Computer Science & Embedded Systems Electronics Student at Polytech Grenoble',
           hero_keys_heading: 'KEY & ACADEMIC PROJECTS',
@@ -3142,79 +3127,74 @@
           hero_key2_sub: 'KiCad 10 PCB CAD, Analog & Servo Control',
           hero_key3_title: 'TOKAMAK SIMULATION & DEEP RL',
           hero_key3_sub: 'C Plasma Transport Solver & Double DQN (98.5%)',
-          hero_dossier_tag: 'ENGINEERING & R&D MONOGRAPH · ED. 2026–2027',
+          signet_01: '01 · APPROACH',
+          signet_02: '02 · PROJECTS',
+          signet_03: '03 · SKILLS',
+          signet_04: '04 · BACKGROUND',
+          signet_05: '05 · CONTACT',
           hero_affiliation: 'IESE3 — Polytech Grenoble',
           hero_location: "Saint-Martin-d'Hères / Grenoble, France",
           hero_role: 'Computer Science & Embedded Electronics Engineering Student',
           hero_bio:
-            'From intensive MPSI/MP preparatory classes to low-level embedded engineering: I write register-level bare-metal C and ARM Assembly on STM32, and design analog/RF circuits (434 MHz, NanoVNA, RTL-SDR) alongside numerical solvers and PyTorch RL agents (with hands-on industrial PLC experience on Siemens S7-1500). My focus is real-time systems and scientific instrumentation, particularly for nuclear fusion research.',
+            'From MPSI/MP preparatory classes to low-level embedded engineering: I write register-level bare-metal C and ARM Assembly on STM32, and build analog/PCB circuits alongside C numerical simulations and PyTorch RL agents (with lab practice in control loops and Siemens S7-1500 PLCs). I aim to work on real-time systems and scientific instrumentation, especially around nuclear fusion.',
           hero_status_label: '2027 Availability',
           hero_status_body:
             'Seeking a 3-month engineering internship (May/June 2027) and an apprenticeship (September 2027).',
           cta_projects: 'View technical projects',
           cta_cv: 'Download Resume',
           cta_contact: 'Contact me',
-          cta_manifesto: 'Read my approach',
           cta_cv_aria: 'Download Resume in English (PDF)',
           cv_badge: 'PDF · EN',
           cv_href: 'assets/CV_Bassirima_Sanogo_EN.pdf',
           cv_filename: 'CV_Bassirima_Sanogo_EN.pdf',
-          hero_abstract_aria: 'R&D Profile Abstract',
-          hero_abstract_tag: 'ABSTRACT // R&D PROFILE',
-          hero_spec_1_k: 'Engineering Span',
-          hero_spec_1_v:
-            'Continuous Physics & 434 MHz RF → Bare-Metal STM32 Silicon → Closed-Loop Control & RL',
-          hero_spec_2_k: 'Design Discipline',
-          hero_spec_2_v:
-            'Strict C99/C11 (-Wall -Wextra -Werror) · Direct registers without opaque HALs · SI units & uncertainty budgets',
-          hero_spec_3_k: 'Scientific Horizon',
-          hero_spec_3_v:
-            'Real-time instrumentation, plasma diagnostics & control for nuclear fusion (Tokamak)',
-          hero_spec_4_k: 'Trajectory',
-          hero_spec_4_v:
-            'CPGE MPSI/MP (Casablanca) → Grenoble INP · Polytech IESE · 11 documented prototypes & studies',
-          sec_approach_title: 'Engineering Philosophy',
+          sec_approach_title: 'How I work',
           sec_approach_rail:
-            'Bridging continuous physical equations, analog/RF conditioning, microcontroller registers, and control laws as one unified chain.',
-          sec_approach_index_1: 'I. Physical model & SI units',
-          sec_approach_index_2: 'II. Black-box-free silicon',
-          sec_approach_index_3: 'III. Instrumentation & Fusion',
-          sec_approach_index_fig: '→ FIG. 00: Interactive system map',
+            'What I carry over from MPSI/MP prep school and hardware lab sessions: understand the circuit before writing the code.',
+          sec_approach_index_1: '1. Understand the hardware',
+          sec_approach_index_2: '2. Read the registers',
+          sec_approach_index_3: '3. Instrumentation & fusion',
+          sec_approach_index_fig: '→ How my projects connect (4 steps)',
           manifesto_quote:
-            '"I never separate a line of C code from the physical phenomenon it governs: before any register, timer, or interrupt, there is an impedance, a time constant, a signal-to-noise ratio, and an uncertainty budget."',
-          manifesto_author: '— Bassirima Sanogo · Engineering Statement',
-          manifesto_p1_title: 'Physics before the first line of code',
+            '"Before coding a timer or an interrupt in C, I want to understand what physically happens on the bench: impedance, time constant, signal noise, and measurement error bounds."',
+          manifesto_author: '— From physics lectures to the STM32 bench',
+          manifesto_p1_title: 'Understand the circuit before coding',
           manifesto_p1_body:
-            'Two years of MPSI/MP preparatory classes trained me to write the continuous model before discretizing: 434 MHz standing waves, mechanical time constant τ = 0.18 s, speed of sound c(T), or magnetic flux surfaces ψ(R,Z). Firmware is only valid if it honors the physics it measures.',
-          manifesto_p1_foot: 'Orders of magnitude · SI units · Explicit assumptions',
-          manifesto_p2_title: 'Bare-metal rigor without black boxes',
+            'MPSI/MP prep classes gave me the habit of writing down the physical model and orders of magnitude first. In labs and personal projects alike, I check cutoff frequencies, impedance matching, or thermal drift before writing firmware.',
+          manifesto_p1_foot: 'Orders of magnitude · SI units · Uncertainties',
+          manifesto_p2_title: 'Program the STM32 without black boxes',
           manifesto_p2_body:
-            'On STM32, I work directly at the register level (TIM, ADC, circular DMA, NVIC) and ARM Cortex-M Assembly in strict C99/C11. Knowing exactly which bit toggles, avoiding blocking loops, and controlling memory layout is the foundation of dependable real-time systems.',
-          manifesto_p2_foot: 'CMSIS registers · Deterministic IRQs · -Wall -Wextra -Werror',
-          manifesto_p3_title: 'Aiming for instrumentation & fusion',
+            'Rather than calling a high-level wrapper without knowing what it blocks, I prefer configuring peripherals directly through registers (TIM, ADC, circular DMA, NVIC) in strict C99/C11 (-Wall -Wextra -Werror) with the reference manual open.',
+          manifesto_p2_foot: 'Direct registers · Non-blocking IRQs · Strict C',
+          manifesto_p3_title: 'Focus on instrumentation & fusion',
           manifesto_p3_body:
-            'From my TIPE research on magnetic confinement to my C tokamak transport solver, one thread connects my work: putting front-end electronics, deterministic embedded computing, and control theory to work for scientific instruments and fusion energy.',
-          manifesto_p3_foot: 'Diagnostics · Fast acquisition · Plasma control',
-          chain_fig_title: 'System Map — "From Physics to Silicon"',
+            'For my upcoming internship and apprenticeship, I am drawn to embedded systems close to experimental physics: sensor acquisition, real-time control, and scientific computing, with a particular interest in nuclear fusion since my TIPE project.',
+          manifesto_p3_foot: 'Acquisition · Real-time · Plasma physics',
+          chain_badge: 'OVERVIEW',
+          chain_fig_title:
+            'How my projects connect: from physical measurement to control',
           chain_fig_hint:
-            'Select any stage (I → IV) to inspect key equations & linked prototypes',
-          chain_tablist_aria: 'The four stages from physics to silicon',
-          chain_n1_title: 'Plasmas & Modeling',
-          chain_n1_sub: 'Magnetic confinement, C transport, waves & SI balances',
-          chain_n2_title: 'Analog, RF & PCB',
-          chain_n2_sub: 'Lecher line, NanoVNA, Op-Amp/MOSFET, Boost MPPT, KiCad 10',
-          chain_n3_title: 'Bare-Metal STM32 & ARM',
-          chain_n3_sub: 'Register C99/C11, Cortex-M ASM, PWM Timers, I2C/UART',
-          chain_n4_title: 'Control, DSP & RL',
-          chain_n4_sub: 'PID servo loops, FFT/IIR Tustin, S7-1500, Double DQN',
+            'Click a step (1 → 4) to view related concepts and projects',
+          chain_tablist_aria: 'The four steps from physical measurement to control',
+          chain_n1_tag: '1 · PHYSICS',
+          chain_n1_title: 'Models & Simulation',
+          chain_n1_sub: 'C tokamak transport, UHF propagation & balances',
+          chain_n2_tag: '2 · ELECTRONICS',
+          chain_n2_title: 'Analog, Power & PCB',
+          chain_n2_sub: 'Sensor conditioning, Boost MPPT, RF, KiCad 10',
+          chain_n3_tag: '3 · STM32',
+          chain_n3_title: 'Bare-Metal C & ARM',
+          chain_n3_sub: 'Direct registers, Cortex-M ASM, PWM Timers, I2C',
+          chain_n4_tag: '4 · CONTROL',
+          chain_n4_title: 'Control, Signal & RL',
+          chain_n4_sub: 'DC motor servo, IIR filter, S7-1500, Double DQN',
           chain_loop_forward:
-            'Forward path: Physical quantity → Sensor & RF/Op-Amp front-end → ADC/DMA sampling → Real-time compute',
-          chain_loop_feedback: '↺ Feedback: Control law u(t) / PWM → Actuator',
-          chain_linked_heading: 'Prototypes & studies anchored at this stage',
-          sec_projects_title: 'Projects & Experimental Studies',
-          sec_projects_meta: 'Embedded & PCB · RF & Power · Control · Simulation & AI',
+            'Sensing path: Physical quantity → Sensor & conditioning → STM32 ADC / DMA → Processing',
+          chain_loop_feedback: '↺ Action: PWM / PLC command → Physical plant',
+          chain_linked_heading: 'Related projects & lab work',
+          sec_projects_title: 'Projects & Lab Work',
+          sec_projects_meta: 'Embedded & PCB · Electronics · Control · Simulation & AI',
           sec_projects_desc:
-            '11 documented engineering works—from a C tokamak transport solver to bare-metal STM32 instruments, 2-layer KiCad PCBs, 434 MHz RF benches, and closed-loop control systems.',
+            '11 personal and academic works—each card states the exact setting (personal project, team project, or lab study), measured results, and source repository when public.',
           filter_group_aria: 'Filter projects by category',
           filter_all: 'All',
           filter_embedded_pcb: 'Embedded & PCB',
@@ -3223,9 +3203,9 @@
           filter_sim_ai_soft: 'Simulation, AI & Software',
           projects_count_singular: 'project',
           projects_count_plural: 'projects',
-          projects_featured_heading: 'Lead Dossiers',
-          projects_other_heading: 'Additional Prototypes, Bench Studies & Software',
-          lead_feature_eyebrow: 'LEAD DOSSIER // R&D PLATE',
+          projects_featured_heading: 'Main Projects',
+          projects_other_heading: 'Other Projects & Lab Studies',
+          lead_feature_eyebrow: 'MAIN PROJECT',
           diagram_tokamak_label: 'R×Z mesh mask & ψ magnetic flux surfaces',
           diagram_rf_lecher_label: '434 MHz TX-SAW → 1:9 Xfmr → Lecher Line (Zc ≈ 390 Ω)',
           diagram_boost_mppt_label: '5 W PV → CCM Boost (10 mH, IRF1104) & MPPT P-V curve',
@@ -3250,34 +3230,35 @@
           modal_stack_title: 'Technologies & Tools',
           modal_close_btn: 'Close',
           sec_skills_title: 'Skills',
-          sec_skills_meta: 'Embedded · Electronics, RF & Power · Control · Software & AI',
+          sec_skills_meta: 'Embedded · Electronics & PCB · Control · Software',
           sec_skills_desc:
-            'Technical foundation organized across four engineering domains—without arbitrary progress bars—covering languages, hardware, protocols, and laboratory tools.',
+            'Tools, languages, and lab instruments practiced across personal projects and hands-on lab sessions.',
           skill_col_1_title: 'Embedded Systems',
-          skill_col_1_sub: 'Microcontrollers · Register-Level · Real-Time',
-          tag_c_baremetal: 'Bare-Metal C (direct registers, GPIO, ADC, Timers, PWM, Interrupts)',
+          skill_col_1_sub: 'Microcontrollers · Registers · Real-Time',
+          tag_c_baremetal: 'Bare-Metal C (registers)',
           tag_arm_asm: 'ARM Cortex-M Assembly',
-          skill_col_2_title: 'Electronics, RF & Power',
-          skill_col_2_sub: 'PCB CAD · 434 MHz RF · DC-DC Conversion · Analog & Measurement',
-          tag_kicad: 'KiCad 10 PCB CAD (schematic, 2-layer routing, ground plane, ERC/DRC, GerbView, Gerber/Excellon, BOM)',
-          tag_rf_uhf: 'RF / UHF 434 MHz (Lecher line, 1:9 matching, TX-SAW 433, Schottky)',
-          tag_rf_instruments: 'NanoVNA & RTL-SDR (R820T2)',
-          tag_boost_mppt: 'DC-DC Boost & Solar MPPT (IRF1104, FR105, Re(D) matching)',
-          tag_mosfet: 'MOSFET Amplifiers (BS170/BS250, CS/CD, 1N4148 push-pull)',
-          tag_opamp: 'Op-Amps (LM358, LF356 35 dB / 20 kHz, active filtering, Schmitt)',
-          tag_sensors: 'Sensors (LM335, LDR, electret mic, DHT11, optical/inductive)',
-          tag_prototyping: 'PCB Soldering & Breadboard Prototyping',
-          tag_oscilloscope: 'Oscilloscope & Uncertainty Analysis',
+          tag_timers_irq: 'Timers, PWM & Interrupts',
+          tag_adc_dma: 'ADC & Circular DMA',
+          skill_col_2_title: 'Electronics & PCB CAD',
+          skill_col_2_sub: 'Analog · Power · PCB · Bench Measurements',
+          tag_kicad: 'KiCad 10 (2-Layer PCB)',
+          tag_rf_uhf: '434 MHz RF (NanoVNA, RTL-SDR)',
+          tag_boost_mppt: 'DC-DC Boost & MPPT',
+          tag_mosfet: 'MOSFET & Push-Pull',
+          tag_opamp: 'Op-Amps (LM358, LF356)',
+          tag_sensors: 'Analog Sensors',
+          tag_prototyping: 'Soldering & Breadboard',
+          tag_oscilloscope: 'Oscilloscope & Uncertainties',
           skill_col_3_title: 'Control Systems & PLCs',
-          skill_col_3_sub: 'Servo Loops · PID Tuning · Industrial Automation',
-          tag_dc_servo: 'DC Motor Servo Control (τ = 0.18 s, 45° margin, tachometer loop)',
-          tag_pendulum: 'Inverted Pendulum Stabilization (lead compensator)',
-          tag_pid_thermal: 'Thermal PID Control (Ziegler-Nichols, Nyquist)',
-          tag_siemens_plc: 'Siemens S7-1500 PLC (TIA Portal, parallel GRAFCET, Ladder, 12 I / 11 O)',
-          skill_col_4_title: 'Software, AI & Tools',
-          skill_col_4_sub: 'Simulation · Deep RL · CI/CD & Toolchains',
-          tag_c_lang: 'C (embedded, SDL2, dynamic memory, Makefile)',
-          tag_arduino_ide: 'Arduino IDE (STM32 core)',
+          skill_col_3_sub: 'Servo Loops · PID Tuning · Automation',
+          tag_dc_servo: 'Velocity & Position Servo Control',
+          tag_pendulum: 'Plant Identification & Bode',
+          tag_pid_thermal: 'PID & Lead Compensators',
+          tag_siemens_plc: 'TIA Portal (GRAFCET / Ladder)',
+          skill_col_4_title: 'Software, Simulation & Tools',
+          skill_col_4_sub: 'C · Python · Scientific Computing · Dev',
+          tag_c_lang: 'C (C99/C11, SDL2, Makefile)',
+          tag_arduino_ide: 'Arduino IDE (STM32)',
           sec_background_title: 'Background & Experience',
           sec_background_meta: 'Education & Research · Experience & Involvement',
           sec_background_desc:
@@ -3608,14 +3589,18 @@
           diagramType: 'tokamak',
           imageAlt: null,
           gallery: [],
+          scopeBadge: {
+            fr: 'Projet perso · En cours',
+            en: 'Personal project · Ongoing',
+          },
           qualityBadge: {
             fr: 'GitHub Actions CI',
             en: 'GitHub Actions CI',
           },
           categories: ['sim-ai-soft'],
           period: {
-            fr: 'En cours — 2026–Présent',
-            en: 'Ongoing — 2026–Present',
+            fr: '2026–Présent',
+            en: '2026–Present',
           },
           repoUrl: 'https://github.com/thestf/transport-dans-un-tokamak',
           repoLabel: {
@@ -3625,16 +3610,16 @@
           repoHost: 'github',
           metric: null,
           stack: {
-            fr: ['C', 'Makefile', 'Python', 'Tests unitaires C', 'GitHub Actions (CI)'],
-            en: ['C', 'Makefile', 'Python', 'C Unit Tests', 'GitHub Actions (CI)'],
+            fr: ['C', 'Makefile', 'Python', 'Tests unitaires C', 'GitHub Actions'],
+            en: ['C', 'Makefile', 'Python', 'C Unit Tests', 'GitHub Actions'],
           },
           title: {
             fr: 'Simulation numérique de transport dans un Tokamak',
             en: 'Numerical Transport Simulation in a Tokamak',
           },
           summary: {
-            fr: 'Cœur logiciel modulaire en C avec CLI, tests unitaires, CI GitHub Actions et visualisation Python pour modéliser le transport dans un tokamak.',
-            en: 'Modular C solver core with CLI, unit tests, GitHub Actions CI, and Python geometric mask visualization modeling transport in a tokamak.',
+            fr: 'Solveur modulaire en C modélisant le transport dans un tokamak, avec interface CLI, tests unitaires automatisés et tracé des masques géométriques sous Python.',
+            en: 'Modular C solver modeling transport in a tokamak, featuring a CLI, automated C unit tests, and Python geometric mask plots.',
           },
           caseStudy: {
             fr: {
@@ -3708,6 +3693,10 @@
               },
             },
           ],
+          scopeBadge: {
+            fr: 'Projet perso',
+            en: 'Personal project',
+          },
           qualityBadge: {
             fr: '8 tests Pytest • MIT',
             en: '8 Pytest Tests • MIT',
@@ -3732,12 +3721,12 @@
             en: ['Python', 'PyTorch', 'Pygame', 'NumPy', 'Matplotlib', 'Pytest'],
           },
           title: {
-            fr: 'Agent de navigation autonome par Deep Reinforcement Learning (Double DQN)',
-            en: 'Autonomous Navigation Agent via Deep Reinforcement Learning (Double DQN)',
+            fr: 'Agent de navigation autonome en Deep RL (Double DQN)',
+            en: 'Autonomous Navigation Agent via Deep RL (Double DQN)',
           },
           summary: {
-            fr: 'Architecture Double DQN développée from scratch sous PyTorch, couplée à une arène 2D Pygame découplée (10×10, 14 capteurs) avec tests pytest et export GIF.',
-            en: 'From-scratch PyTorch Double DQN architecture coupled with a decoupled 10×10 Pygame 2D arena (14 sensors), pytest unit tests, and automated GIF export.',
+            fr: 'Agent Double DQN codé de zéro sous PyTorch pour naviguer sans collision dans une arène 2D Pygame (14 capteurs), avec tests unitaires pytest.',
+            en: 'From-scratch PyTorch Double DQN agent navigating a 2D Pygame arena (14 sensors) collision-free, backed by pytest unit tests.',
           },
           caseStudy: {
             fr: {
@@ -3811,30 +3800,34 @@
               },
             },
           ],
+          scopeBadge: {
+            fr: 'Projet binôme · Polytech',
+            en: 'Pair project · Polytech',
+          },
           qualityBadge: null,
           categories: ['embedded-pcb', 'electronics-power'],
           period: {
-            fr: '2026 — Polytech Grenoble',
-            en: '2026 — Polytech Grenoble',
+            fr: '2026',
+            en: '2026',
           },
           repoUrl: null,
           repoLabel: null,
           repoHost: null,
           metric: {
-            fr: 'ADC 12 bits · Préampli LM358 G = 101 (40 dB) · Persistance sonore 200 ms & distance compensée c(T)',
-            en: '12-bit ADC · LM358 Preamp G = 101 (40 dB) · 200 ms Thunder Filter & Compensated c(T)',
+            fr: 'ADC 12 bits · Préampli LM358 G = 101 (40 dB) · Distance compensée c(T)',
+            en: '12-bit ADC · LM358 Preamp G = 101 (40 dB) · Temp-compensated c(T)',
           },
           stack: {
-            fr: ['STM32 NUCLEO-F446RE', 'C/C++ (Arduino IDE / STM32duino)', 'AOP LM358', 'LTspice', 'LCD I2C 16×2', 'Micro électret · LDR · LM335'],
-            en: ['STM32 NUCLEO-F446RE', 'C/C++ (Arduino IDE / STM32duino)', 'LM358 Op-Amp', 'LTspice', '16×2 I2C LCD', 'Electret Mic · LDR · LM335'],
+            fr: ['STM32 (F446RE)', 'C/C++ (STM32duino)', 'AOP LM358', 'LTspice', 'LCD I2C 16×2', 'Micro · LDR · LM335'],
+            en: ['STM32 (F446RE)', 'C/C++ (STM32duino)', 'LM358 Op-Amp', 'LTspice', '16×2 I2C LCD', 'Mic · LDR · LM335'],
           },
           title: {
             fr: "Détecteur d'orage embarqué autonome (STM32)",
             en: 'Standalone Embedded Storm Detector (STM32)',
           },
           summary: {
-            fr: 'Système multi-capteurs autonome (micro électret, LDR, LM335) avec conditionnement analogique double AOP LM358 (préampli S1 à gain G = 101 & suiveur S2) validé sous LTspice, machine à états C/C++ sur STM32 et distance d’impact compensée en température sur LCD I2C.',
-            en: 'Standalone multi-sensor detector (electret mic, LDR, LM335) with LTspice-validated dual LM358 analog front-end (high-gain G = 101 preamp S1 & buffer S2), STM32 C/C++ state machine, and temperature-compensated storm distance on an I2C LCD.',
+            fr: "Prototype sur batterie estimant la distance d'un orage : conditionnement analogique LM358 sur breadboard (micro électret, LDR, sonde thermique LM335) et machine à états sur STM32.",
+            en: 'Battery-powered storm distance estimator combining a breadboard LM358 analog front-end (electret mic, LDR, LM335 sensor) with an STM32 state machine and I2C LCD.',
           },
           caseStudy: {
             fr: {
@@ -3908,11 +3901,15 @@
               },
             },
           ],
+          scopeBadge: {
+            fr: 'Projet perso',
+            en: 'Personal project',
+          },
           qualityBadge: null,
           categories: ['control-signal'],
           period: {
-            fr: 'Déc. 2026',
-            en: 'Dec. 2026',
+            fr: '2026',
+            en: '2026',
           },
           repoUrl: 'https://github.com/thestf/octave-signal-filter-analyzer',
           repoLabel: {
@@ -3925,16 +3922,16 @@
             en: 'SNR gain +16.28 dB (3.36 → 19.63 dB) & 50 Hz: -21.70 dB',
           },
           stack: {
-            fr: ['GNU Octave / MATLAB', 'FFT', 'Filtres IIR', 'Diagrammes de Bode'],
-            en: ['GNU Octave / MATLAB', 'FFT', 'IIR Filters', 'Bode Plots'],
+            fr: ['GNU Octave / MATLAB', 'FFT', 'Filtre IIR Butterworth', 'Bode'],
+            en: ['GNU Octave / MATLAB', 'FFT', 'Butterworth IIR', 'Bode'],
           },
           title: {
-            fr: "Analyse spectrale (FFT) et filtrage numérique d'un signal capteur",
-            en: 'Spectral Analysis (FFT) & Digital Filtering of a Sensor Signal',
+            fr: "Analyse FFT et filtrage numérique d'un signal capteur",
+            en: 'FFT Analysis & Digital Filtering of a Sensor Signal',
           },
           summary: {
-            fr: 'Chaîne modulaire GNU Octave (FFT + filtre numérique Butterworth ordre 2 via Tustin) éliminant le bruit secteur 50 Hz sur un signal capteur 5 Hz.',
-            en: 'Modular GNU Octave DSP pipeline (FFT + 2nd-order digital Butterworth filter via Tustin transform) suppressing 50 Hz mains noise on a 5 Hz sensor signal.',
+            fr: 'Scripts GNU Octave d’analyse spectrale et de filtrage passe-bas Butterworth (ordre 2, discrétisation de Tustin) pour supprimer un parasite secteur 50 Hz.',
+            en: 'GNU Octave spectral analysis and 2nd-order Butterworth IIR filtering (Tustin discretization) removing 50 Hz mains hum from a 5 Hz sensor signal.',
           },
           caseStudy: {
             fr: {
@@ -4013,6 +4010,10 @@
               },
             },
           ],
+          scopeBadge: {
+            fr: 'Projet perso',
+            en: 'Personal project',
+          },
           qualityBadge: {
             fr: '0 ERC / 0 DRC',
             en: '0 ERC / 0 DRC',
@@ -4033,16 +4034,16 @@
             en: '0 ERC & 0 DRC errors (53.5 × 40 mm PCB)',
           },
           stack: {
-            fr: ['KiCad 10', 'GerbView', 'CAO PCB 2 couches', 'Gerber/Excellon', 'BOM'],
-            en: ['KiCad 10', 'GerbView', '2-Layer PCB CAD', 'Gerber/Excellon', 'BOM'],
+            fr: ['KiCad 10', 'PCB 2 couches', 'Gerber / Excellon', 'BOM'],
+            en: ['KiCad 10', '2-Layer PCB', 'Gerber / Excellon', 'BOM'],
           },
           title: {
-            fr: 'Conception PCB 2 couches — Oscillateur astable NE555',
-            en: '2-Layer PCB Design — NE555 Astable Oscillator',
+            fr: 'Routage PCB 2 couches — Oscillateur NE555',
+            en: '2-Layer PCB Layout — NE555 Oscillator',
           },
           summary: {
-            fr: 'Conception complète sous KiCad 10 (schéma, routage 2 couches, plan de masse B.Cu, Gerber/Excellon, BOM et vérification GerbView) d’un oscillateur NE555P 5 V.',
-            en: 'End-to-end KiCad 10 design (schematic, 2-layer routing, B.Cu ground plane, Gerber/Excellon, BOM, and GerbView check) of a 5 V NE555P astable oscillator.',
+            fr: 'Schéma électrique, routage double face avec plan de masse et génération du dossier de fabrication complet (Gerber, perçage, BOM) sous KiCad 10.',
+            en: 'Schematic capture, 2-layer copper routing with ground plane, and full fabrication outputs (Gerber, drill, BOM) in KiCad 10.',
           },
           caseStudy: {
             fr: {
@@ -4104,14 +4105,18 @@
               },
             },
           ],
+          scopeBadge: {
+            fr: "Projet d'équipe (3) · Polytech",
+            en: 'Team project (3) · Polytech',
+          },
           qualityBadge: {
             fr: 'GitHub Actions CI',
             en: 'GitHub Actions CI',
           },
           categories: ['sim-ai-soft'],
           period: {
-            fr: '2026 — Polytech Grenoble',
-            en: '2026 — Polytech Grenoble',
+            fr: '2026',
+            en: '2026',
           },
           repoUrl: 'https://github.com/thestf/petits-chevaux-sdl2',
           repoLabel: {
@@ -4121,16 +4126,16 @@
           repoHost: 'github',
           metric: null,
           stack: {
-            fr: ['C (C11)', 'SDL2 (rendu procédural)', 'IA heuristique', 'Makefile', 'GitHub Actions (CI)'],
-            en: ['C (C11)', 'SDL2 (procedural 2D)', 'Heuristic AI', 'Makefile', 'GitHub Actions (CI)'],
+            fr: ['C (C11)', 'SDL2', 'IA heuristique', 'Makefile', 'GitHub Actions'],
+            en: ['C (C11)', 'SDL2', 'Heuristic AI', 'Makefile', 'GitHub Actions'],
           },
           title: {
-            fr: 'Jeu de Ludo (Petits Chevaux) graphique avec IA',
-            en: 'Graphical Ludo (Petits Chevaux) Game with AI',
+            fr: 'Jeu des Petits Chevaux (Ludo) en C11 & SDL2',
+            en: 'Ludo (Petits Chevaux) Game in C11 & SDL2',
           },
           summary: {
-            fr: 'Co-développement d’un jeu de plateau 2D modulaire en C11/SDL2 à rendu vectoriel procédural, machine à états, surbrillance des coups légaux et IA heuristique.',
-            en: 'Collaborative modular 2D board game in C11/SDL2 featuring procedural vector rendering, turn state machine, legal-move highlighting, and heuristic AI.',
+            fr: "Jeu 2D développé à 3 en C11/SDL2 sans textures externes : j'ai pris en charge les cases immunisées, le tirage du dé et l'IA heuristique.",
+            en: '3-student C11/SDL2 board game rendered procedurally without external assets; I implemented safe squares, dice RNG, and the heuristic AI.',
           },
           caseStudy: {
             fr: {
@@ -4163,30 +4168,34 @@
           imageFit: null,
           diagramType: 'rf_lecher',
           imageAlt: null,
+          scopeBadge: {
+            fr: "Bureau d'études (binôme)",
+            en: 'Lab design study (pair)',
+          },
           qualityBadge: null,
           categories: ['electronics-power'],
           period: {
-            fr: '2026 — Polytech Grenoble',
-            en: '2026 — Polytech Grenoble',
+            fr: '2026',
+            en: '2026',
           },
           repoUrl: null,
           repoLabel: null,
           repoHost: null,
           metric: {
-            fr: "NanoVNA : Zc ≈ 390 Ω (transfo 1:9) · L' à 6,4 % · Spectre 434 MHz RTL-SDR",
-            en: "NanoVNA: Zc ≈ 390 Ω (1:9 xfmr) · L' within 6.4% · 434 MHz RTL-SDR",
+            fr: "NanoVNA : Zc ≈ 390 Ω (transfo 1:9) · L' à 6,4 % · Spectre RTL-SDR",
+            en: "NanoVNA: Zc ≈ 390 Ω (1:9 xfmr) · L' within 6.4% · RTL-SDR check",
           },
           stack: {
-            fr: ['RF / UHF 434 MHz', 'NanoVNA', 'RTL-SDR (R820T2)', 'LTspice (TLine)', 'TX-SAW 433', 'WBC9-1L (1:9)', 'Diode Schottky'],
-            en: ['RF / UHF 434 MHz', 'NanoVNA', 'RTL-SDR (R820T2)', 'LTspice (TLine)', 'TX-SAW 433', 'WBC9-1L (1:9)', 'Schottky Diode'],
+            fr: ['RF 434 MHz', 'NanoVNA', 'RTL-SDR', 'LTspice', 'Soudure PCB'],
+            en: ['434 MHz RF', 'NanoVNA', 'RTL-SDR', 'LTspice', 'PCB Soldering'],
           },
           title: {
-            fr: "Bureau d'Études RF — Ligne bifilaire (Lecher) & Émetteur 434 MHz",
-            en: 'RF Design Study — Lecher Transmission Line & 434 MHz Transmitter',
+            fr: 'Ligne bifilaire de Lecher & Émetteur RF 434 MHz',
+            en: 'Lecher Transmission Line & 434 MHz RF Transmitter',
           },
           summary: {
-            fr: "Dimensionnement et calibration NanoVNA d'une ligne de Lecher (1,5 m, extraction de L' et C'), émetteur 434 MHz soudé sur PCB (TX-SAW 433 + transfo WBC9-1L 1:9), spectre RTL-SDR et détecteur UHF Schottky.",
-            en: 'Sizing and NanoVNA calibration of a 1.5 m Lecher line (L\' and C\' extraction), PCB-soldered 434 MHz transmitter (TX-SAW 433 + 1:9 WBC9-1L transformer), RTL-SDR spectrum check, and UHF Schottky envelope detector.',
+            fr: "Fabrication et caractérisation au NanoVNA d'une ligne de Lecher de 1,5 m, câblage d'un émetteur SAW 434 MHz adapté en 1:9 et relevé d'ondes stationnaires.",
+            en: 'Construction and NanoVNA characterization of a 1.5 m Lecher line, paired with a PCB-soldered 434 MHz SAW transmitter (1:9 matching) and standing-wave measurements.',
           },
           caseStudy: {
             fr: {
@@ -4308,30 +4317,34 @@
               },
             },
           ],
+          scopeBadge: {
+            fr: 'Série de TP (binôme) · Polytech',
+            en: 'Lab series (pair) · Polytech',
+          },
           qualityBadge: null,
           categories: ['control-signal'],
           period: {
-            fr: '2025–2026 — Polytech Grenoble',
-            en: '2025–2026 — Polytech Grenoble',
+            fr: '2025–2026',
+            en: '2025–2026',
           },
           repoUrl: null,
           repoLabel: null,
           repoHost: null,
           metric: {
-            fr: 'MCC : tr ≈ 85 ms & chute 940 → 340 mV · Siemens S7-1500 : 12 E / 11 S parallèles',
-            en: 'DC servo: tr ≈ 85 ms & drop 940 → 340 mV · Siemens PLC: 12 I / 11 O parallel',
+            fr: 'MCC : tr ≈ 85 ms & chute 940 → 340 mV · Siemens S7-1500 : 12 E / 11 S',
+            en: 'DC servo: tr ≈ 85 ms & drop 940 → 340 mV · Siemens PLC: 12 I / 11 O',
           },
           stack: {
-            fr: ['MATLAB (rltool, Bode)', 'API Siemens S7-1500 (TIA Portal)', 'GRAFCET parallèle', 'Ladder (CMP>T)', 'PID (Ziegler-Nichols)'],
-            en: ['MATLAB (rltool, Bode)', 'Siemens S7-1500 PLC (TIA Portal)', 'Parallel GRAFCET', 'Ladder (CMP>T)', 'PID (Ziegler-Nichols)'],
+            fr: ['MATLAB (Bode, rltool)', 'Siemens S7-1500', 'TIA Portal', 'GRAFCET / Ladder', 'PID'],
+            en: ['MATLAB (Bode, rltool)', 'Siemens S7-1500', 'TIA Portal', 'GRAFCET / Ladder', 'PID'],
           },
           title: {
-            fr: 'Automatique avancée & Automatisme industriel',
-            en: 'Advanced Control Systems & Industrial Automation',
+            fr: 'Asservissement moteur CC, PID & API Siemens S7-1500',
+            en: 'DC Motor Servo, PID Control & Siemens S7-1500 PLC',
           },
           summary: {
-            fr: "Asservissement MCC (τ ≈ 0,18 s, marge 45° à Kp = 1,06, rejet perturbation 940 → 340 mV), pendule inversé Bytronic (MATLAB rltool), PID thermique PT326 et API Siemens S7-1500 (12 E / 11 S en GRAFCET parallèle).",
-            en: 'DC motor servo (τ ≈ 0.18 s, 45° phase margin at Kp = 1.06, 940 → 340 mV disturbance drop), Bytronic inverted pendulum (MATLAB rltool), PT326 thermal PID, and Siemens S7-1500 PLC (12 I / 11 O parallel GRAFCET).',
+            fr: "Travaux pratiques d'automatique sur bancs réels : identification et asservissement d'un moteur CC, pendule inversé, régulation thermique PID et ligne de tri sur automate S7-1500.",
+            en: 'Hands-on control labs on physical benches: DC motor velocity/position loops, inverted pendulum, thermal PID tuning, and parallel sorting/assembly on a Siemens S7-1500 PLC.',
           },
           caseStudy: {
             fr: {
@@ -4393,30 +4406,34 @@
               },
             },
           ],
+          scopeBadge: {
+            fr: 'APP équipe (3) · Polytech',
+            en: 'Team project (3) · Polytech',
+          },
           qualityBadge: null,
           categories: ['embedded-pcb'],
           period: {
-            fr: '2025–2026 — Polytech Grenoble',
-            en: '2025–2026 — Polytech Grenoble',
+            fr: '2025–2026',
+            en: '2025–2026',
           },
           repoUrl: null,
           repoLabel: null,
           repoHost: null,
           metric: {
-            fr: 'C Bare-Metal (sans HAL) · TIM2 PWM + TIM7 IRQ + DMA2 circulaire · 1–5 kHz',
-            en: 'Bare-Metal C (no HAL) · TIM2 PWM + TIM7 IRQ + Circular DMA2 · 1–5 kHz',
+            fr: 'C Bare-Metal (sans HAL) · TIM2 PWM + TIM7 IRQ + DMA2 circulaire',
+            en: 'Bare-Metal C (no HAL) · TIM2 PWM + TIM7 IRQ + Circular DMA2',
           },
           stack: {
-            fr: ['STM32 NUCLEO-F446RE', 'C Bare-Metal', 'TIM2 PWM & TIM7 IRQ', 'ADC1 + DMA2 circulaire', 'EXTI (PB8 / DIP switchs)', 'Python (MIDI → C)'],
-            en: ['STM32 NUCLEO-F446RE', 'Bare-Metal C', 'TIM2 PWM & TIM7 IRQ', 'ADC1 + Circular DMA2', 'EXTI (PB8 / DIP switches)', 'Python (MIDI → C)'],
+            fr: ['STM32 (F446RE)', 'C Bare-Metal', 'Timers PWM & IRQ', 'ADC + DMA2', 'Python (MIDI → C)'],
+            en: ['STM32 (F446RE)', 'Bare-Metal C', 'PWM & IRQ Timers', 'ADC + DMA2', 'Python (MIDI → C)'],
           },
           title: {
             fr: 'Boîte à musique embarquée (STM32 Bare-Metal)',
             en: 'Embedded Music Box (Bare-Metal STM32)',
           },
           summary: {
-            fr: 'Synthétiseur audio en C Bare-Metal sur STM32F446RE (projet de groupe APP IESE3) : génération PWM matérielle (TIM2), séquenceur sous interruption (TIM7), acquisition potentiomètre via ADC1 + DMA2 circulaire, modes Volume/Pitch/Trémolo et import MIDI Python.',
-            en: 'Bare-metal C audio synthesizer on STM32F446RE (IESE3 team project): hardware PWM generation (TIM2), interrupt-driven sequencer (TIM7), circular ADC1 + DMA2 potentiometer sensing, Volume/Pitch/Tremolo modes, and Python MIDI-to-C import.',
+            fr: 'Synthétiseur audio sur STM32F446RE programmé uniquement par registres (sans HAL) : PWM sur TIM2, séquenceur 1 ms sur TIM7, lecture potentiomètre via DMA circulaire et script MIDI.',
+            en: 'Register-level audio synthesizer on STM32F446RE (zero HAL): TIM2 hardware PWM, 1 ms TIM7 interrupt sequencer, circular DMA potentiometer reading, and Python MIDI import.',
           },
           caseStudy: {
             fr: {
@@ -4449,30 +4466,34 @@
           imageFit: null,
           diagramType: 'boost_mppt',
           imageAlt: null,
+          scopeBadge: {
+            fr: 'TP Électronique de puissance',
+            en: 'Power electronics lab',
+          },
           qualityBadge: null,
           categories: ['electronics-power'],
           period: {
-            fr: '2026 — Polytech Grenoble',
-            en: '2026 — Polytech Grenoble',
+            fr: '2026',
+            en: '2026',
           },
           repoUrl: null,
           repoLabel: null,
           repoHost: null,
           metric: {
             fr: 'Panneau PV 5 W · Boost CCM (10 mH, IRF1104) · Adaptation Re(D) par PWM',
-            en: '5 W PV panel · CCM Boost (10 mH, IRF1104) · PWM Re(D) impedance matching',
+            en: '5 W PV panel · CCM Boost (10 mH, IRF1104) · PWM Re(D) matching',
           },
           stack: {
-            fr: ['Électronique de puissance', 'LTspice (SP lib)', 'NMOS IRF1104', 'Diode rapide FR105', 'Shunt courant', 'Microcontrôleur (PWM)'],
-            en: ['Power Electronics', 'LTspice (SP lib)', 'NMOS IRF1104', 'Fast-Recovery FR105', 'Current Shunt', 'Microcontroller (PWM)'],
+            fr: ['Hacheur Boost', 'LTspice', 'NMOS IRF1104', 'Diode FR105', 'PWM'],
+            en: ['Boost Converter', 'LTspice', 'IRF1104 NMOS', 'FR105 Diode', 'PWM'],
           },
           title: {
-            fr: 'Convertisseur DC-DC Boost & suivi MPPT pour panneau solaire',
-            en: 'DC-DC Boost Converter & MPPT Tracking for Solar Panel',
+            fr: 'Hacheur DC-DC Boost & suivi MPPT solaire',
+            en: 'DC-DC Boost Converter & Solar MPPT',
           },
           summary: {
-            fr: "Caractérisation I-V/P-V d'un panneau 5 W, modélisation LTspice de la résistance d'entrée Re(D) (D = 0,1 à 0,9) et câblage d'un hacheur Boost CCM (IRF1104, diode rapide FR105, shunt sur fil retour) piloté en PWM pour suivi MPPT.",
-            en: 'I-V/P-V characterization of a 5 W PV panel, LTspice modeling of input equivalent resistance Re(D) (D = 0.1–0.9), and CCM Boost converter (IRF1104, fast-recovery FR105, return-path shunt) with PWM MPPT tracking.',
+            fr: "Relevé des courbes I-V/P-V d'un panneau 5 W, simulation LTspice et câblage d'un convertisseur Boost piloté en PWM pour chercher le point de puissance maximale.",
+            en: 'I-V/P-V curve characterization of a 5 W solar panel, LTspice simulation, and bench wiring of a PWM-driven CCM Boost converter for MPPT tracking.',
           },
           caseStudy: {
             fr: {
@@ -4505,11 +4526,15 @@
           imageFit: null,
           diagramType: 'analog_mosfet',
           imageAlt: null,
+          scopeBadge: {
+            fr: 'TP Électronique analogique',
+            en: 'Analog electronics lab',
+          },
           qualityBadge: null,
           categories: ['electronics-power'],
           period: {
-            fr: '2025–2026 — Polytech Grenoble',
-            en: '2025–2026 — Polytech Grenoble',
+            fr: '2025–2026',
+            en: '2025–2026',
           },
           repoUrl: null,
           repoLabel: null,
@@ -4519,16 +4544,16 @@
             en: 'LF356 Op-Amp: 35 dB gain (fc = 20 kHz) · BS170/BS250 push-pull · Uncertainties',
           },
           stack: {
-            fr: ['MOSFET (BS170/BS250)', 'Diodes 1N4148', 'AOP LF356', 'Diagrammes de Bode', "Calculs d'incertitudes"],
-            en: ['MOSFET (BS170/BS250)', '1N4148 Diodes', 'LF356 Op-Amp', 'Bode Plots', 'Uncertainty Analysis'],
+            fr: ['MOSFET BS170/BS250', 'AOP LF356', 'Bode', "Calculs d'incertitudes"],
+            en: ['BS170/BS250 MOSFET', 'LF356 Op-Amp', 'Bode', 'Uncertainty Budgets'],
           },
           title: {
-            fr: 'Caractérisation & Conception de circuits analogiques MOSFET / AOP',
-            en: 'MOSFET & Op-Amp Analog Circuit Design & Characterization',
+            fr: 'Montages analogiques MOSFET & AOP LF356',
+            en: 'MOSFET & LF356 Op-Amp Analog Circuits',
           },
           summary: {
-            fr: "MOSFET BS170/BS250 (source commune découplée à 5 kHz, drain commun, push-pull corrigé par 1N4148/potentiomètres) et AOP LF356 (passe-bas 35 dB / 20 kHz, dérivateur 10 kHz, Schmitt) avec calculs différentiels d'incertitudes.",
-            en: 'BS170/BS250 MOSFET stages (5 kHz bypassed CS, CD, 1N4148/potentiometer-biased push-pull) and LF356 op-amp circuits (35 dB / 20 kHz low-pass, 10 kHz differentiator, Schmitt oscillator) with differential uncertainty budgets.',
+            fr: "Polarisation et mesures fréquentielles d'étages MOSFET (source/drain commun, push-pull sans distorsion de croisement) et de filtres actifs à AOP LF356.",
+            en: 'Biasing and frequency-response characterization of discrete MOSFET stages (CS/CD, crossover-free push-pull) and LF356 active op-amp filters.',
           },
           caseStudy: {
             fr: {
@@ -4619,6 +4644,14 @@
         }
         svg.appendChild(path);
         return svg;
+      }
+
+      function createScopeBadge(label) {
+        const badge = document.createElement('span');
+        badge.className =
+          'inline-flex items-center whitespace-nowrap rounded border border-line bg-canvas px-2 py-0.5 font-mono text-[11px] font-medium text-slate-300';
+        badge.textContent = label;
+        return badge;
       }
 
       function createQualityBadge(label) {
@@ -5003,13 +5036,17 @@
         titleEl.textContent = project.title[currentLang];
         bodyWrap.appendChild(titleEl);
 
-        // Micro-badges qualité + indicateur galerie (uniquement si aucun visuel d'en-tête n'affiche déjà le compteur)
+        // Badges de cadre (Projet perso / Équipe / TP) + qualité + galerie
+        const hasScopeBadge = Boolean(project.scopeBadge && project.scopeBadge[currentLang]);
         const hasQualityBadge = Boolean(project.qualityBadge && project.qualityBadge[currentLang]);
         const hasHeaderVisual = Boolean(project.image || project.diagramType);
         const hasCompactGallery = Boolean(!hasHeaderVisual && project.gallery && project.gallery.length > 0);
-        if (hasQualityBadge || hasCompactGallery) {
+        if (hasScopeBadge || hasQualityBadge || hasCompactGallery) {
           const badgeWrap = document.createElement('div');
           badgeWrap.className = 'mt-2.5 flex flex-wrap items-center gap-1.5';
+          if (hasScopeBadge) {
+            badgeWrap.appendChild(createScopeBadge(project.scopeBadge[currentLang]));
+          }
           if (hasQualityBadge) {
             badgeWrap.appendChild(createQualityBadge(project.qualityBadge[currentLang]));
           }
@@ -5167,143 +5204,143 @@
       ------------------------------------------------------------------- */
       const SIGNAL_CHAIN_NODES = {
         physics: {
-          step: { fr: 'MAILLON I / IV · MODÈLE PHYSIQUE', en: 'STAGE I / IV · PHYSICAL MODEL' },
+          step: { fr: 'ÉTAPE 1 / 4 · PHYSIQUE & MODÈLES', en: 'STEP 1 / 4 · PHYSICS & MODELS' },
           io: {
-            fr: 'Champs continus (ψ, E, B, T) → Équations & ordres de grandeur SI',
-            en: 'Continuous fields (ψ, E, B, T) → Equations & SI orders of magnitude',
+            fr: 'Phénomène réel → Équations, unités SI & ordres de grandeur',
+            en: 'Physical system → Equations, SI units & orders of magnitude',
           },
           title: {
-            fr: 'Physique des plasmas, Électromagnétisme & Modélisation continue',
-            en: 'Plasma Physics, Electromagnetism & Continuous Modeling',
+            fr: 'Modélisation physique & Simulation numérique',
+            en: 'Physical Modeling & Numerical Simulation',
           },
           desc: {
-            fr: "Tout système critique commence par l'équation du phénomène réel : géométrie des surfaces de flux magnétiques ψ(R,Z) d'un tokamak, propagation d'ondes stationnaires UHF (l ≈ 3λ/2 à 434 MHz) ou dépendance thermodynamique de la vitesse du son c(T). Je pose systématiquement les hypothèses physiques, le pas d'espace/temps et les unités SI avant de passer au matériel ou au solveur C.",
-            en: 'Every critical instrument starts with the governing physics: tokamak magnetic flux surfaces ψ(R,Z), UHF standing-wave propagation (l ≈ 3λ/2 at 434 MHz), or thermodynamic speed-of-sound compensation c(T). I explicitly state physical assumptions, discretization bounds, and SI units before writing C solvers or sizing hardware.',
+            fr: "Poser le problème physique avant d'écrire du code ou de câbler : maillage R×Z et surfaces de flux ψ(R,Z) d'un tokamak en C, longueur d'onde sur ligne bifilaire à 434 MHz, ou influence de la température sur la vitesse du son c(T) pour estimer une distance d'orage.",
+            en: 'Write down the physical model before coding or wiring: C R×Z mesh and magnetic flux surfaces ψ(R,Z) for a tokamak, 434 MHz standing-wave wavelength on a two-wire line, or temperature-compensated speed of sound c(T) for storm ranging.',
           },
           metrics: {
             fr: [
-              'Surfaces de flux ψ(R,Z) · Maillage R×Z en C',
-              'Onde UHF 434 MHz : λ/2 ≈ 0,346 m',
-              'Thermodynamique : c(T) = 331,3·√(1 + T/273,15)',
-              'TIPE : Bilan énergétique fusion contrôlée',
+              'Tokamak : maillage R×Z & surfaces ψ(R,Z)',
+              'Ligne 434 MHz : λ/2 ≈ 0,346 m',
+              'Acoustique : c(T) = 331,3·√(1 + T/273,15)',
+              'TIPE : Bilan énergétique fusion',
             ],
             en: [
-              'Flux surfaces ψ(R,Z) · C R×Z mesh core',
-              '434 MHz UHF wave: λ/2 ≈ 0.346 m',
-              'Thermodynamics: c(T) = 331.3·√(1 + T/273.15)',
-              'TIPE: Controlled fusion energy balance',
+              'Tokamak: R×Z mesh & ψ(R,Z) surfaces',
+              '434 MHz line: λ/2 ≈ 0.346 m',
+              'Acoustics: c(T) = 331.3·√(1 + T/273.15)',
+              'TIPE: Fusion energy balance',
             ],
           },
           projects: ['tokamak-transport', 'rf-lecher-line-434mhz', 'stf700-storm-detector'],
           targetFilter: 'sim-ai-soft',
           jumpLabel: {
-            fr: 'Filtrer le catalogue : Simulation & Modélisation',
-            en: 'Filter catalog: Simulation & Modeling',
+            fr: 'Filtrer : Simulation, IA & Logiciel',
+            en: 'Filter: Simulation, AI & Software',
           },
         },
         analog: {
-          step: { fr: 'MAILLON II / IV · FRONT-END MATÉRIEL', en: 'STAGE II / IV · HARDWARE FRONT-END' },
+          step: { fr: 'ÉTAPE 2 / 4 · ÉLECTRONIQUE & PCB', en: 'STEP 2 / 4 · ELECTRONICS & PCB' },
           io: {
-            fr: 'Capteurs & Ondes RF → Conditionnement, Adaptation & Routage PCB',
-            en: 'Sensors & RF waves → Conditioning, Matching & 2-Layer PCB Layout',
+            fr: 'Capteur / Signal brut → Amplification, filtrage & routage PCB',
+            en: 'Raw sensor signal → Amplification, filtering & PCB layout',
           },
           title: {
-            fr: 'Électronique Analogique, RF 434 MHz, Puissance & CAO PCB KiCad',
-            en: 'Analog Electronics, 434 MHz RF, Power Conversion & KiCad PCB CAD',
+            fr: 'Conditionnement analogique, Puissance, RF & KiCad',
+            en: 'Analog Conditioning, Power, RF & KiCad PCB',
           },
           desc: {
-            fr: "Avant d'atteindre une broche d'ADC, le signal doit être adapté, amplifié et filtré proprement : préamplificateur LM358 à gain G = 101 (40 dB), filtrage actif LF356 (35 dB, fc = 20 kHz), push-pull MOSFET polarisé sans distorsion de croisement, adaptation d'impédance RF 1:9 caractérisée au NanoVNA (Zc ≈ 390 Ω), hacheur Boost CCM MPPT et routage PCB 2 couches à 0 erreur ERC/DRC.",
-            en: 'Before reaching an ADC pin, signals require clean impedance matching, gain, and layout: G = 101 (40 dB) LM358 preamps, 35 dB / 20 kHz LF356 active filters, zero-crossover-distortion MOSFET push-pull stages, NanoVNA-calibrated 1:9 RF matching (Zc ≈ 390 Ω), CCM Boost MPPT converters, and 0-ERC/0-DRC 2-layer KiCad PCBs.',
+            fr: "Adapter le signal avant l'entrée du microcontrôleur : préampli micro LM358 (gain G = 101), filtres actifs LF356, étage push-pull MOSFET corrigé, hacheur Boost pour panneau solaire 5 W, mesures d'impédance au NanoVNA et routage PCB 2 couches sous KiCad 10.",
+            en: 'Prepare signals cleanly before the MCU pins: G = 101 LM358 mic preamp, LF356 active filters, crossover-compensated MOSFET push-pull, 5 W solar Boost converter, NanoVNA impedance measurements, and 2-layer KiCad 10 PCB layout.',
           },
           metrics: {
             fr: [
-              'NanoVNA : Zc ≈ 390 Ω (1:9) · L’ à 6,4 %',
-              'AOP LM358 : G = 101 (40 dB) · LF356 : 20 kHz',
-              'Boost CCM : 10 mH, IRF1104, FR105, Re(D)',
-              'KiCad 10 : 53,5 × 40 mm · 0 ERC / 0 DRC',
+              'AOP LM358 (G = 101) & LF356 (fc = 20 kHz)',
+              'KiCad 10 : 2 couches · 0 ERC / 0 DRC',
+              'Boost 10 mH (IRF1104, FR105)',
+              'NanoVNA : Zc ≈ 390 Ω (transfo 1:9)',
             ],
             en: [
-              "NanoVNA: Zc ≈ 390 Ω (1:9) · L' within 6.4%",
-              'LM358: G = 101 (40 dB) · LF356: 20 kHz',
-              'CCM Boost: 10 mH, IRF1104, FR105, Re(D)',
-              'KiCad 10: 53.5 × 40 mm · 0 ERC / 0 DRC',
+              'LM358 (G = 101) & LF356 (fc = 20 kHz)',
+              'KiCad 10: 2-layer · 0 ERC / 0 DRC',
+              '10 mH Boost (IRF1104, FR105)',
+              'NanoVNA: Zc ≈ 390 Ω (1:9 xfmr)',
             ],
           },
-          projects: ['rf-lecher-line-434mhz', 'boost-mppt-solar', 'analog-mosfet-opamp', 'ne555-pcb-2layers'],
+          projects: ['ne555-pcb-2layers', 'stf700-storm-detector', 'boost-mppt-solar', 'analog-mosfet-opamp', 'rf-lecher-line-434mhz'],
           targetFilter: 'electronics-power',
           jumpLabel: {
-            fr: 'Filtrer le catalogue : Électronique, RF & Puissance',
-            en: 'Filter catalog: Electronics, RF & Power',
+            fr: 'Filtrer : Électronique, RF & Puissance',
+            en: 'Filter: Electronics, RF & Power',
           },
         },
         silicon: {
-          step: { fr: 'MAILLON III / IV · TEMPS RÉEL BARE-METAL', en: 'STAGE III / IV · BARE-METAL REAL-TIME' },
+          step: { fr: 'ÉTAPE 3 / 4 · MICROCONTRÔLEUR STM32', en: 'STEP 3 / 4 · STM32 MICROCONTROLLER' },
           io: {
-            fr: 'Tension 0–3,3 V & Événements → Registres ADC/DMA, IRQ & PWM matériel',
-            en: '0–3.3 V Signals & Events → ADC/DMA Registers, IRQs & Hardware PWM',
+            fr: 'Tension 0–3,3 V → ADC, DMA circulaire, Timers PWM & Interruptions',
+            en: '0–3.3 V input → ADC, circular DMA, PWM Timers & Interrupts',
           },
           title: {
-            fr: 'Silicium STM32 en C Bare-Metal & Assembleur ARM Cortex-M',
-            en: 'STM32 Silicon in Bare-Metal C & ARM Cortex-M Assembly',
+            fr: 'Programmation C Bare-Metal & Assembleur ARM',
+            en: 'Bare-Metal C & ARM Assembly Programming',
           },
           desc: {
-            fr: "Au cœur du microcontrôleur (STM32F446RE), je configure directement les périphériques par leurs registres : transfert circulaire sans latence CPU via ADC1 + DMA2 Stream 0, cadencement déterministe 1 kHz sous interruption NVIC (TIM7), génération PWM matérielle 1 MHz (TIM2_CH2) et machines à états non bloquantes en C99/C11 strict.",
-            en: 'Inside the STM32F446RE, I program peripherals directly at the register level: zero-CPU-overhead circular acquisition via ADC1 + DMA2 Stream 0, deterministic 1 kHz NVIC interrupt sequencing (TIM7), 1 MHz hardware PWM generation (TIM2_CH2), and non-blocking C99/C11 state machines.',
+            fr: "Configurer les périphériques du STM32F446RE directement par leurs registres : lecture continue d'un potentiomètre via ADC1 + DMA2 circulaire sans bloquer le CPU, cadenceur 1 ms sous interruption TIM7, génération audio PWM sur TIM2 et affichage LCD sur bus I2C.",
+            en: 'Configure STM32F446RE peripherals directly at register level: non-blocking potentiometer acquisition via circular ADC1 + DMA2, 1 ms TIM7 interrupt sequencing, TIM2 hardware PWM synthesis, and I2C LCD interfacing.',
           },
           metrics: {
             fr: [
-              'STM32F446RE : TIM2 PWM 1 MHz + TIM7 IRQ 1 ms',
-              'Acquisition sans blocage : ADC1 12 bits + DMA2',
-              'C99/C11 strict · volatile · Assembleur ARM',
-              'Bus & Interfaces : I2C (LCD), UART, EXTI',
+              'STM32F446RE : TIM2 PWM + TIM7 IRQ 1 ms',
+              'ADC1 12 bits + DMA2 circulaire',
+              'C99/C11 (-Wall -Wextra -Werror) & ASM ARM',
+              'Interfaces : I2C, UART, EXTI',
             ],
             en: [
-              'STM32F446RE: 1 MHz TIM2 PWM + 1 ms TIM7 IRQ',
-              'Zero-stall sensing: 12-bit ADC1 + circular DMA2',
-              'Strict C99/C11 · volatile · ARM Assembly',
-              'Buses & I/O: I2C (LCD), UART, EXTI',
+              'STM32F446RE: TIM2 PWM + 1 ms TIM7 IRQ',
+              '12-bit ADC1 + circular DMA2',
+              'C99/C11 (-Wall -Wextra -Werror) & ARM ASM',
+              'Interfaces: I2C, UART, EXTI',
             ],
           },
-          projects: ['embedded-music-box', 'stf700-storm-detector', 'ne555-pcb-2layers', 'ludo-sdl2-ia'],
+          projects: ['embedded-music-box', 'stf700-storm-detector', 'ludo-sdl2-ia'],
           targetFilter: 'embedded-pcb',
           jumpLabel: {
-            fr: 'Filtrer le catalogue : Embarqué & PCB',
-            en: 'Filter catalog: Embedded & PCB',
+            fr: 'Filtrer : Embarqué & PCB',
+            en: 'Filter: Embedded & PCB',
           },
         },
         control: {
-          step: { fr: 'MAILLON IV / IV · DÉCISION & RÉTROACTION', en: 'STAGE IV / IV · DECISION & FEEDBACK' },
+          step: { fr: 'ÉTAPE 4 / 4 · CONTRÔLE, SIGNAL & IA', en: 'STEP 4 / 4 · CONTROL, SIGNAL & AI' },
           io: {
-            fr: 'Mesures filtrées / État x(t) → Loi de commande u(t), API & Politique RL',
-            en: 'Filtered state x(t) → Control law u(t), PLC sequence & RL policy',
+            fr: 'Mesures / État → Filtrage numérique, correcteur PID, API & RL',
+            en: 'Measurements / State → Digital filtering, PID loop, PLC & RL',
           },
           title: {
-            fr: 'Automatique, Filtrage Numérique (DSP), API S7-1500 & Deep RL',
-            en: 'Closed-Loop Control, Digital Filtering (DSP), S7-1500 PLC & Deep RL',
+            fr: 'Filtrage numérique, Asservissement, API S7-1500 & Deep RL',
+            en: 'Digital Filtering, Servo Loops, S7-1500 PLC & Deep RL',
           },
           desc: {
-            fr: "Dernier maillon qui referme la boucle sur le monde physique : réjection du bruit secteur 50 Hz par filtre Butterworth discrétisé via Tustin (+16,28 dB de SNR), synthèse fréquentielle garantissant 45° de marge de phase sur moteur CC (chute sous frein magnétique réduite de 940 à 340 mV), automatisme parallèle 12 E / 11 S sur Siemens S7-1500 et prise de décision autonome par Double DQN sous PyTorch.",
-            en: 'Closing the loop back onto the physical plant: 50 Hz mains rejection via Tustin-discretized Butterworth IIR filtering (+16.28 dB SNR), 45° phase-margin servo synthesis on a DC motor (disturbance drop cut from 940 to 340 mV), 12-I / 11-O parallel GRAFCET on Siemens S7-1500, and collision-free PyTorch Double DQN navigation.',
+            fr: "Exploiter les mesures pour filtrer ou commander un système : suppression d'un bruit 50 Hz par filtre Butterworth sous Octave (+16,3 dB de SNR), réglage d'une marge de phase de 45° sur moteur CC, séquence parallèle en GRAFCET/Ladder sur Siemens S7-1500 et navigation Double DQN sous PyTorch.",
+            en: 'Turn measurements into clean signals or control actions: 50 Hz hum rejection with an Octave Butterworth filter (+16.3 dB SNR), 45° phase-margin DC motor tuning, parallel GRAFCET/Ladder on Siemens S7-1500, and PyTorch Double DQN navigation.',
           },
           metrics: {
             fr: [
-              'Asservissement MCC : τ = 0,18 s · Mφ = 45° · tr ≈ 85 ms',
-              'DSP Octave : SNR +16,28 dB · 50 Hz à -21,7 dB',
-              'API Siemens S7-1500 : 12 E / 11 S GRAFCET parallèle',
-              'PyTorch Double DQN : 98,5 % succès (0 % piège)',
+              'Moteur CC : τ = 0,18 s · Marge 45° · tr ≈ 85 ms',
+              'Filtre Butterworth : SNR +16,28 dB',
+              'Siemens S7-1500 : 12 E / 11 S (TIA Portal)',
+              'Double DQN PyTorch : 98,5 % de réussite',
             ],
             en: [
-              'DC Servo: τ = 0.18 s · PM = 45° · tr ≈ 85 ms',
-              'Octave DSP: +16.28 dB SNR · -21.7 dB @ 50 Hz',
-              'Siemens S7-1500 PLC: 12 I / 11 O parallel GRAFCET',
-              'PyTorch Double DQN: 98.5% success (0% trap)',
+              'DC Motor: τ = 0.18 s · 45° margin · tr ≈ 85 ms',
+              'Butterworth filter: +16.28 dB SNR',
+              'Siemens S7-1500: 12 I / 11 O (TIA Portal)',
+              'PyTorch Double DQN: 98.5% success rate',
             ],
           },
           projects: ['control-automation-industrial', 'fft-signal-filter', 'double-dqn-arena'],
           targetFilter: 'control-signal',
           jumpLabel: {
-            fr: 'Filtrer le catalogue : Automatique & Signal',
-            en: 'Filter catalog: Control & Signal',
+            fr: 'Filtrer : Automatique & Signal',
+            en: 'Filter: Control & Signal',
           },
         },
       };
@@ -5361,7 +5398,7 @@
 
             const leftSpan = document.createElement('span');
             leftSpan.className = 'min-w-0 truncate text-xs font-medium text-slate-200 group-hover:text-plasma';
-            leftSpan.textContent = 'FIG.' + proj.index + ' — ' + proj.title[currentLang];
+            leftSpan.textContent = proj.index + ' — ' + proj.title[currentLang];
 
             const arrowSpan = document.createElement('span');
             arrowSpan.className = 'font-mono text-[11px] text-slate-400 group-hover:text-plasma shrink-0';
@@ -5579,9 +5616,12 @@
         if (modalPeriodEl) modalPeriodEl.textContent = project.period[currentLang];
         if (modalTitleEl) modalTitleEl.textContent = project.title[currentLang];
 
-        // Micro-badge qualité vert dans la modale si applicable
+        // Badges de cadre (Projet perso / Équipe / TP) et qualité dans la modale
         if (modalQualitySlotEl) {
           modalQualitySlotEl.textContent = '';
+          if (project.scopeBadge && project.scopeBadge[currentLang]) {
+            modalQualitySlotEl.appendChild(createScopeBadge(project.scopeBadge[currentLang]));
+          }
           if (project.qualityBadge && project.qualityBadge[currentLang]) {
             modalQualitySlotEl.appendChild(createQualityBadge(project.qualityBadge[currentLang]));
           }
