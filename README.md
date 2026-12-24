@@ -1,74 +1,80 @@
-# Bassirima Sanogo — Portfolio Ingénieur (Systèmes Embarqués & Instrumentation)
+# Bassirima Sanogo — Portfolio (Informatique et Électronique des Systèmes Embarqués)
 
-Portfolio bilingue (**FR / EN**) présentant mes **11 projets d'ingénierie**, mon socle technique et mon parcours à **Polytech Grenoble (Grenoble INP - UGA — filière IESE)**.
+Portfolio bilingue (**FR / EN**) présentant mes projets personnels, mes projets d'équipe et mes travaux pratiques à **Polytech Grenoble (Grenoble INP - UGA — filière IESE3)**, après deux ans de **CPGE MPSI / MP**.
 
 - **Site en ligne (FR)** : [https://thestf.github.io/portfolio/](https://thestf.github.io/portfolio/)
 - **Live Site (EN)** : [https://thestf.github.io/portfolio/?lang=en](https://thestf.github.io/portfolio/?lang=en)
 
-![Aperçu du portfolio](assets/og-preview.png)
+**Disponibilité 2027** : recherche un **stage ingénieur de 3 mois** (mai / juin 2027) et une **alternance** (septembre 2027).
 
-## Domaines couverts
+---
 
-- **Systèmes Embarqués & CAO PCB** : C Bare-Metal & Assembleur ARM Cortex-M sur STM32 (`NUCLEO-F446RE` : `TIM2` PWM, `TIM7` IRQ, `ADC1 + DMA2` circulaire, `EXTI`), développement embarqué C/C++ multi-capteurs autonome (`STF700` : ADC 12 bits, bus I2C, écran LCD 16×2), CAO PCB 2 couches sous KiCad 10 (`0 ERC / 0 DRC`, Gerber/Excellon, BOM, GerbView).
-- **Électronique Analogique, RF & Puissance** :
-  - **RF / UHF 434 MHz (Ligne de Lecher)** : dimensionnement d'une ligne bifilaire ($l = 1{,}5\text{ m}$, $Z_c$ cible $450\ \Omega$), calibration **NanoVNA** (30–50 MHz et 434 MHz, extraction $\dot{L} = 2{,}05\times 10^{-7}\text{ H/m}$ à 6,4 % et $\dot{C} = 4{,}31\times 10^{-11}\text{ F/m}$ à 14,8 %), émetteur **TX-SAW 433** soudé sur PCB avec adaptation par transformateur RF **WBC9-1L** (1:9, $Z_c^{\text{ligne}} \approx 390\ \Omega$), vérification spectrale **RTL-SDR R820T2**, simulation **LTspice (`TLine`)** et détecteur d'enveloppe UHF à diode Schottky ($\tau = 22\ \mu\text{s}$).
-  - **Analogique & Instrumentation** : conditionnement multi-capteurs (double AOP `LM358` : préampli $G = 101$ & suiveur, micro électret, LDR, `LM335`), étages MOSFET `BS170/BS250` (source commune découplée à $f_2 = 5\text{ kHz}$, drain commun, push-pull corrigé par diodes `1N4148` et potentiomètres), montages AOP `LF356` (passe-bas actif $35\text{ dB}$ / $20\text{ kHz}$, dérivateur $0\text{ dB}$ à $10\text{ kHz}$, intégrateur, oscillateur carré/triangulaire à Trigger de Schmitt) et calculs différentiels d'incertitudes.
-  - **Puissance** : hacheur DC-DC Boost en conduction continue (`IRF1104`, diode à recouvrement rapide `FR105`, $10\text{ mH}$, modélisation LTspice de la résistance équivalente d'entrée $R_e(D)$ pour $D \in [0{,}1 ; 0{,}9]$, mesure par shunt sur fil retour avec séparation de masse) et suivi MPPT photovoltaïque ($5\text{ W}$) par PWM.
-- **Automatique & Traitement du Signal** :
-  - Filtrage numérique IIR Butterworth d'ordre 2 & analyse spectrale FFT sous GNU Octave (`+16,28 dB` de gain SNR, réjection `-21,70 dB` du parasite 50 Hz).
-  - **Asservissement MCC** : identification expérimentale du 1er ordre ($\tau \approx 0{,}18\text{ s}$, $f_c \approx 0{,}9\text{ Hz}$, zone morte $\pm 0{,}7\text{ V}$), asservissement de vitesse ($t_r \approx 85\text{ ms}$ à $K_p = 5$, rejet de perturbation par frein magnétique réduisant la chute de `940 mV` à `340 mV`) et de position (marge de phase `45°` / Butterworth sous MATLAB pour $K_p = 1{,}06$, limite d'instabilité à $K_p = 6$).
-  - **Pendule inversé** (Bytronic, avance de phase sous MATLAB `rltool`) et **régulation thermique PID** (`PT326 Mk2`, Ziegler-Nichols, Nyquist).
-  - **Automatisme industriel** : API Siemens `S7-1500` (`CPU 1516-3 PN/DP`, `TIA Portal`) en GRAFCET (`GRAPH`) et Ladder (`12 entrées / 11 sorties`, blocs `OB1/FB/DB`, temporisations `CMP>T` 1,75 s, actions `Set/Reset`, compteurs `CTUD`, parallélisation par divergence ET découplant tri et assemblage).
-- **Simulation Scientifique, IA & Logiciel** : solveur modulaire en C de transport dans un Tokamak (CI GitHub Actions), agent autonome Double DQN from scratch sous PyTorch (`98,5 %` de succès déterministe, `pytest`), jeu de plateau C11 / SDL2 à rendu vectoriel procédural.
+## Contenu du portfolio
 
-## Projets présentés sur le portfolio (11 réalisations)
+Le site est organisé en 5 chapitres sobres :
 
-| # | Projet | Domaine | Résultat / Métrique clé |
-|---|--------|---------|-------------------------|
-| 01 | Simulation numérique de transport dans un Tokamak | Simulation & C | Cœur modulaire C, tests unitaires & CI GitHub Actions |
-| 02 | Agent autonome Deep RL (Double DQN) | IA & Python | Succès déterministe : `57 % → 98,5 %` (0 % collision pièges) |
-| 03 | STF700 — Détecteur d'orage embarqué autonome | Embarqué & Capteurs | Préampli `LM358` ($G = 101$), ADC 12 bits STM32 & LCD I2C |
-| 04 | Analyse spectrale (FFT) & filtrage numérique IIR | Signal (Octave) | Gain SNR `+16,28 dB` & réjection 50 Hz `-21,70 dB` |
-| 05 | Conception PCB 2 couches — Oscillateur NE555 | CAO PCB (KiCad 10) | `0 erreur ERC & 0 erreur DRC` (carte 53,5 × 40 mm) |
-| 06 | Jeu des Petits Chevaux (Ludo) graphique avec IA | Logiciel C11 / SDL2 | Rendu vectoriel 100 % procédural, IA heuristique & CI |
-| 07 | **Bureau d'Études RF — Ligne de Lecher & Émetteur 434 MHz** | **RF / UHF** | **NanoVNA : $Z_c \approx 390\ \Omega$ (transfo 1:9), $\dot{L}$ à 6,4 %, RTL-SDR** |
-| 08 | **Automatique avancée & Automatisme industriel** | **Automatique & API** | **MCC : chute `940 → 340 mV` ($t_r \approx 85\text{ ms}$) · Siemens `12 E / 11 S` (7 visuels labo)** |
-| 09 | Boîte à musique embarquée (STM32 Bare-Metal) | Embarqué Bare-Metal | Sans HAL : `TIM2` PWM + `TIM7` IRQ + `DMA2` circulaire |
-| 10 | **Convertisseur DC-DC Boost & suivi MPPT solaire** | **Puissance** | **Panneau PV 5 W · Boost CCM (`10 mH`, `IRF1104`) · Adaptation $R_e(D)$** |
-| 11 | **Caractérisation de circuits analogiques MOSFET / AOP** | **Analogique** | **AOP `LF356` (`35 dB`, $f_c = 20\text{ kHz}$) · Push-pull `BS170/BS250` · Incertitudes** |
+1. **`01 · Démarche` (*Ma façon de travailler*)** : lien entre modélisation physique (prépa MPSI/MP), programmation bas niveau par registres sur STM32 et intérêt pour l'instrumentation scientifique / la fusion nucléaire, accompagné d'une vue interactive reliant les réalisations en 4 étapes (*1. Physique & Modèles* → *2. Électronique & PCB* → *3. STM32 Bare-Metal* → *4. Contrôle, Signal & RL*).
+2. **`02 · Projets` (*Projets & travaux pratiques*)** : 11 réalisations filtrables par domaine, avec indication explicite du cadre (*projet personnel*, *équipe / binôme* ou *TP / bureau d'études*), photos de montages, relevés d'oscilloscope, études de cas et liens vers les dépôts publics.
+3. **`03 · Compétences`** : synthèse directe des outils, langages, microcontrôleurs et appareils de mesure pratiqués.
+4. **`04 · Parcours`** : formation (Polytech Grenoble IESE, CPGE MPSI/MP, TIPE sur la fusion nucléaire contrôlée), expériences et engagements.
+5. **`05 · Contact`** : coordonnées universitaires, téléchargement du CV PDF (`FR` / `EN`), GitHub et LinkedIn.
 
-## Architecture technique du site
+---
 
-Site statique **zéro dépendance runtime** conçu pour un déploiement direct sur **GitHub Pages** :
+## Réalisations présentées (11 projets & TP)
+
+| # | Réalisation | Cadre | Domaine | Résultat / Repère technique |
+| :---: | :--- | :--- | :--- | :--- |
+| `01` | [Simulation numérique de transport dans un Tokamak](https://github.com/thestf/transport-dans-un-tokamak) | Projet perso · En cours | Simulation C & Python | Solveur modulaire en C, CLI, tests unitaires & CI GitHub Actions |
+| `02` | [Agent de navigation autonome en Deep RL (Double DQN)](https://github.com/thestf/pytorch-double-dqn-arena) | Projet perso | Python & PyTorch | Succès déterministe `57 % → 98,5 %` (`0 %` collision pièges), 8 tests `pytest` |
+| `03` | Détecteur d'orage embarqué autonome (STM32) | Projet binôme · Polytech | Embarqué & Analogique | Préampli `LM358` ($G = 101$), ADC 12 bits `STM32F446RE`, LCD I2C & $c(T)$ |
+| `04` | [Analyse FFT et filtrage numérique d'un signal capteur](https://github.com/thestf/octave-signal-filter-analyzer) | Projet perso | Signal (GNU Octave) | Filtre IIR Butterworth (Tustin) : gain SNR `+16,28 dB`, 50 Hz à `-21,70 dB` |
+| `05` | [Routage PCB 2 couches — Oscillateur NE555](https://github.com/thestf/ne-555-led-blinder) | Projet perso | CAO PCB (KiCad 10) | Carte `53,5 × 40 mm`, plan de masse, `0 ERC / 0 DRC`, Gerber/Excellon & BOM |
+| `06` | [Jeu des Petits Chevaux (Ludo) en C11 & SDL2](https://github.com/thestf/petits-chevaux-sdl2) | Projet d'équipe (3) · Polytech | Logiciel C11 / SDL2 | Rendu vectoriel procédural, cases immunisées, dé aléatoire, IA heuristique & CI |
+| `07` | Ligne bifilaire de Lecher & Émetteur RF 434 MHz | Bureau d'études (binôme) | Électronique RF | Calibration NanoVNA ($Z_c \approx 390\ \Omega$, transfo 1:9, $L'$ à 6,4 %) & spectre RTL-SDR |
+| `08` | Asservissement moteur CC, PID & API Siemens S7-1500 | Série de TP (binôme) · Polytech | Automatique & API | MCC ($t_r \approx 85\text{ ms}$, chute `940 → 340 mV`, marge `45°`) & S7-1500 (`12 E / 11 S`) |
+| `09` | Boîte à musique embarquée (STM32 Bare-Metal) | APP équipe (3) · Polytech | Embarqué Bare-Metal | Registres directs (sans HAL) : `TIM2` PWM + `TIM7` IRQ 1 ms + `ADC1 / DMA2` circulaire |
+| `10` | Hacheur DC-DC Boost & suivi MPPT solaire | TP Électronique de puissance | Puissance | Panneau PV `5 W`, Boost CCM (`10 mH`, `IRF1104`, `FR105`), adaptation $R_e(D)$ par PWM |
+| `11` | Montages analogiques MOSFET & AOP LF356 | TP Électronique analogique | Analogique | Étages `BS170/BS250` (push-pull corrigé), filtre `LF356` (`35 dB`, $f_c = 20\text{ kHz}$) & incertitudes |
+
+---
+
+## Socle technique résumé
+
+- **Systèmes Embarqués** : `STM32 (NUCLEO-F446RE)`, `C Bare-Metal (registres)`, `Assembleur ARM Cortex-M`, `Timers, PWM & Interruptions`, `ADC & DMA circulaire`, `I2C & UART`, `Arduino Uno`.
+- **Électronique & CAO PCB** : `KiCad 10 (PCB 2 couches)`, `AOP (LM358, LF356)`, `MOSFET & Push-Pull`, `Hacheur Boost & MPPT`, `Mesures RF 434 MHz (NanoVNA, RTL-SDR)`, `LTspice`, `Oscilloscope & Soudure`.
+- **Automatique & API** : `Asservissement vitesse & position`, `Correcteurs PID & Avance de phase`, `Identification & Bode`, `Siemens S7-1500`, `TIA Portal (GRAFCET / Ladder)`.
+- **Logiciel, Simulation & Outils** : `C (C99/C11, SDL2, Makefile)`, `Python (NumPy, Matplotlib, Pytest)`, `PyTorch (DQN / Double DQN)`, `MATLAB / GNU Octave (FFT, IIR)`, `Linux (Ubuntu, WSL)`, `Git & GitHub Actions`, `STM32CubeIDE`, `LaTeX`.
+
+---
+
+## Structure technique du dépôt
+
+Site statique autonome (**HTML5 / CSS / JS Vanilla**, zéro dépendance runtime) hébergé sur **GitHub Pages** :
 
 ```text
 .
-├── index.html            # Application autonome bilingue FR/EN (HTML5 sémantique, ARIA, JS Vanilla)
+├── index.html                    # Page complète bilingue FR/EN (thème Blueprint clair, modale & filtres)
 ├── assets/
-│   ├── tailwind.css      # Feuille de style Tailwind CSS compilée et minifiée pour la production
-│   ├── og-preview.png    # Carte OpenGraph / LinkedIn (1200×630)
+│   ├── bassirima_portrait.jpg    # Photo portrait intégrée dans le Hero
 │   ├── CV_Bassirima_Sanogo_FR.pdf
 │   ├── CV_Bassirima_Sanogo_EN.pdf
-│   └── *.png / *.jpg / *.gif # Photos matérielles, tracés scientifiques et rendus 3D KiCad
-├── tailwind.config.js    # Configuration du thème sombre (#0B0F17 / #111827 / #06B6D4)
-├── tailwind.input.css    # Entrée source directives Tailwind (@tailwind base/components/utilities)
-└── .nojekyll             # Désactive le traitement Jekyll sur GitHub Pages
+│   ├── tailwind.css              # Base utilitaire CSS compilée et minifiée
+│   ├── og-preview.png            # Aperçu OpenGraph / LinkedIn (1200×630)
+│   └── *.png / *.jpg / *.gif     # Photos de maquettes, relevés d'oscilloscope, courbes & rendus KiCad
+├── tailwind.config.js            # Configuration source Tailwind
+├── tailwind.input.css            # Directives d'entrée Tailwind
+└── .nojekyll                     # Servi directement par GitHub Pages sans traitement Jekyll
 ```
 
-### Identité visuelle Blueprint & Fonctionnalités clés
-- **Esthétique Blueprint d'ingénierie claire** : papier technique pointillé (`#F6F8FC`), axes de construction croisés, accent bleu cobalt (`#2563EB`), typographie industrielle **`Barlow Condensed`** (titres & navigation), **`IBM Plex Sans`** et **`IBM Plex Mono`**.
-- **Hero personnalisé avec portrait biseauté & schémas vectoriels** : photo portrait intégrée dans un cadre octogonal biseauté, entourée de dessins techniques SVG sur mesure (carte isométrique STM32/PCB, bobines de confinement Tokamak $\psi(R,Z)$, maillage 3D & onde RF 434 MHz, syntaxe registres C), accompagnée de 3 cartes d'accès rapide **Projets clés & académiques** et d'un ruban technologique.
-- **Manifeste « Ma démarche d'ingénieur » (`§ 01`) & Cartographie interactive « De la physique au silicium » (`FIG. 00`)** : exploration interactive des 4 maillons couplés (*I. Plasmas & Modélisation* → *II. Analogique, RF & PCB* → *III. Silicium Bare-Metal STM32* → *IV. Automatique, DSP & RL*).
-- **Bilingue FR / EN instantané** (`179` clés traduites) avec détection `?lang=en` / `?lang=fr`, préférence `localStorage` et bouton pilule **`TÉLÉCHARGER CV [PDF]`** synchronisé (`FR` ↔ `EN`).
-- **Études de cas interactives & mini-galeries** accessibles au clavier (`Tab`, `←`/`→`, `Échap`, `inert` sur l'arrière-plan) et partageables par lien direct (`#projet=<id>`).
-- **Canvas HTML5 interactif 60 fps** (surfaces de flux magnétiques) respectant `prefers-reduced-motion`.
-
-## Aperçu local
+### Aperçu en local
 
 ```bash
 python3 -m http.server 8000
 # Ouvrir http://localhost:8000
 ```
+
+---
 
 ## Contact
 
