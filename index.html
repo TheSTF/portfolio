@@ -88,11 +88,11 @@
     }
   </script>
 
-  <!-- Google Fonts : Inter (texte) & JetBrains Mono (repères techniques et métriques) -->
+  <!-- Google Fonts : Space Grotesk (titres éditoriaux R&D), IBM Plex Sans (corps scientifique) & IBM Plex Mono (cotes, unités SI, registres) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
 
@@ -102,6 +102,15 @@
   <style>
     :root {
       color-scheme: dark;
+      --rd-bg: #070A0F;
+      --rd-paper: #0D121A;
+      --rd-elevated: #111823;
+      --rd-rule: #1D2838;
+      --rd-rule-strong: #2A394F;
+      --rd-plasma: #06B6D4;
+      --rd-plasma-bright: #22D3EE;
+      --rd-amber: #F59E0B;
+      --rd-amber-soft: rgba(245, 158, 11, 0.14);
     }
 
     [hidden] {
@@ -109,17 +118,319 @@
     }
 
     body {
-      background-color: #0B0F17;
+      background-color: var(--rd-bg);
+      background-image:
+        radial-gradient(circle at 14% 8%, rgba(6, 182, 212, 0.055), transparent 36%),
+        radial-gradient(circle at 86% 18%, rgba(245, 158, 11, 0.035), transparent 34%);
       color: #F8FAFC;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      letter-spacing: 0.005em;
+      letter-spacing: 0.004em;
       overflow-x: clip;
     }
 
-    /* Élévation subtile et contour focus clavier sur les cartes projets */
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      letter-spacing: -0.022em;
+    }
+
+    .font-mono, code, kbd, pre {
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace !important;
+    }
+
+    /* Conteneur éditorial R&D élargi pour permettre les marges d'indexation asymétriques */
+    .rd-container {
+      width: 100%;
+      max-width: 72rem;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+
+    /* Bandeau d'en-tête type publication scientifique (Masthead) */
+    .rd-masthead-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding-bottom: 1.15rem;
+      margin-bottom: 2.25rem;
+      border-bottom: 1px solid var(--rd-rule);
+    }
+
+    /* Grille asymétrique du Hero (7/12 éditorial gauche + 5/12 fiche R&D droite) */
+    .rd-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    @media (min-width: 960px) {
+      .rd-hero-grid {
+        grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.88fr);
+        gap: 3rem;
+        align-items: end;
+      }
+    }
+
+    /* Grille asymétrique de chapitre façon revue de recherche (Rail indexé gauche + Colonne contenu droite) */
+    .rd-editorial-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    @media (min-width: 960px) {
+      .rd-editorial-split {
+        grid-template-columns: 248px minmax(0, 1fr);
+        gap: 3.25rem;
+      }
+      .rd-rail-sticky {
+        position: sticky;
+        top: 5.75rem;
+      }
+    }
+
+    .rd-section-signet {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--rd-amber);
+    }
+    .rd-section-signet::before {
+      content: '';
+      display: inline-block;
+      width: 18px;
+      height: 1.5px;
+      background-color: var(--rd-amber);
+    }
+
+    .rd-rail-rule {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--rd-rule);
+    }
+
+    /* Fiche de synthèse / Cartouche R&D avec repères d'angles réticulaires */
+    .rd-abstract-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(17, 24, 35, 0.94) 0%, rgba(11, 16, 24, 0.96) 100%);
+      border: 1px solid var(--rd-rule-strong);
+      border-radius: 6px;
+      padding: 1.35rem 1.4rem;
+      box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.75);
+    }
+    .rd-abstract-card::before,
+    .rd-abstract-card::after {
+      content: '';
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-color: var(--rd-amber);
+      pointer-events: none;
+    }
+    .rd-abstract-card::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid var(--rd-amber);
+      border-left: 2px solid var(--rd-amber);
+    }
+    .rd-abstract-card::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid var(--rd-plasma);
+      border-right: 2px solid var(--rd-plasma);
+    }
+
+    .rd-spec-list {
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+    .rd-spec-row {
+      padding-top: 0.8rem;
+      border-top: 1px dashed rgba(42, 57, 79, 0.8);
+    }
+
+    /* Bloc citation du Manifeste d'ingénieur */
+    .rd-manifesto-quote {
+      position: relative;
+      padding: 1.25rem 1.35rem 1.25rem 1.5rem;
+      background-color: rgba(13, 18, 26, 0.9);
+      border: 1px solid var(--rd-rule);
+      border-left: 3px solid var(--rd-amber);
+      border-radius: 4px;
+    }
+
+    .rd-pillars-manifesto {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    @media (min-width: 720px) {
+      .rd-pillars-manifesto {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .rd-principle-card {
+      background-color: var(--rd-paper);
+      border: 1px solid var(--rd-rule);
+      border-radius: 6px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 180ms ease;
+    }
+    .rd-principle-card:hover {
+      border-color: var(--rd-rule-strong);
+    }
+
+    /* Planche interactive FIG. 00 : Cartographie "De la physique au silicium" */
+    .rd-chain-plate {
+      margin-top: 2rem;
+      background-color: var(--rd-paper);
+      border: 1px solid var(--rd-rule-strong);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .rd-chain-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      padding: 0.85rem 1.25rem;
+      background-color: rgba(7, 10, 15, 0.72);
+      border-bottom: 1px solid var(--rd-rule);
+    }
+    .rd-chain-nodes {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      padding: 1.25rem;
+      background-image:
+        linear-gradient(to right, rgba(29, 40, 56, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(29, 40, 56, 0.35) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+    @media (min-width: 640px) {
+      .rd-chain-nodes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1024px) {
+      .rd-chain-nodes {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.85rem;
+      }
+    }
+
+    .rd-node-btn {
+      position: relative;
+      text-align: left;
+      padding: 0.95rem 1rem;
+      border-radius: 5px;
+      border: 1px solid var(--rd-rule);
+      background-color: rgba(13, 18, 26, 0.94);
+      transition:
+        border-color 160ms ease,
+        background-color 160ms ease,
+        transform 160ms ease,
+        box-shadow 160ms ease;
+      cursor: pointer;
+    }
+    .rd-node-btn:hover {
+      border-color: rgba(6, 182, 212, 0.55);
+      transform: translateY(-1px);
+    }
+    .rd-node-btn[aria-selected="true"] {
+      border-color: var(--rd-plasma);
+      background: linear-gradient(180deg, rgba(6, 182, 212, 0.12) 0%, rgba(13, 18, 26, 0.96) 100%);
+      box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.35), 0 10px 24px -14px rgba(6, 182, 212, 0.4);
+    }
+    .rd-node-btn[data-node-accent="amber"][aria-selected="true"] {
+      border-color: var(--rd-amber);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.13) 0%, rgba(13, 18, 26, 0.96) 100%);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35), 0 10px 24px -14px rgba(245, 158, 11, 0.38);
+    }
+
+    .rd-feedback-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      margin: 0 1.25rem 1.15rem;
+      padding: 0.55rem 0.9rem;
+      border: 1px dashed var(--rd-rule-strong);
+      border-radius: 4px;
+      background-color: rgba(7, 10, 15, 0.65);
+    }
+
+    .rd-inspector-panel {
+      border-top: 1px solid var(--rd-rule);
+      padding: 1.35rem 1.25rem 1.4rem;
+      background-color: var(--rd-elevated);
+    }
+    .rd-inspector-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    @media (min-width: 820px) {
+      .rd-inspector-grid {
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+        gap: 1.75rem;
+      }
+    }
+
+    /* Mise en scène asymétrique des Projets Phares : 1er projet en Planche Panoramique + grille 3 colonnes */
+    .rd-featured-editorial-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .rd-featured-editorial-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1040px) {
+      .rd-featured-editorial-grid.has-four-featured {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 860px) {
+      .project-card.is-lead-feature {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+      }
+      .project-card.is-lead-feature > .rd-card-media {
+        border-bottom: none !important;
+        border-right: 1px solid var(--rd-rule);
+        aspect-ratio: auto !important;
+        min-height: 310px;
+        height: 100%;
+      }
+    }
+
+    /* Élévation subtile et style architectural des cartes projets */
     .project-card {
+      background-color: var(--rd-paper);
+      border-color: var(--rd-rule);
+      border-radius: 6px !important;
       transition:
         border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
         transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
@@ -127,11 +438,54 @@
     }
     .project-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 28px -16px rgba(6, 182, 212, 0.22);
+      border-color: rgba(6, 182, 212, 0.55);
+      box-shadow: 0 14px 30px -18px rgba(6, 182, 212, 0.25);
     }
     .project-card:has([data-details-btn]:focus-visible) {
       border-color: rgba(6, 182, 212, 0.75);
       box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.45);
+    }
+
+    .rd-amber-eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--rd-amber);
+    }
+
+    /* Compléments d'utilitaires compilés pour les nouvelles sections éditoriales */
+    .font-bold { font-weight: 700; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .leading-\[1\.04\] { line-height: 1.04; }
+    .text-left { text-align: left; }
+    .text-\[13\.5px\] { font-size: 13.5px; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-28 { padding-top: 7rem; }
+    .pb-6 { padding-bottom: 1.5rem; }
+    .pb-20 { padding-bottom: 5rem; }
+    .bg-surface\/90 { background-color: rgba(17, 24, 39, 0.9); }
+    .border-line\/70 { border-color: rgba(31, 41, 55, 0.7); }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    @media (min-width: 640px) {
+      .sm\:pt-32 { padding-top: 8rem; }
+      .sm\:pb-28 { padding-bottom: 7rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+      .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    }
+    @media (min-width: 768px) {
+      .md\:border-t-0 { border-top-width: 0px; }
+      .md\:border-l { border-left-width: 1px; }
+      .md\:pl-6 { padding-left: 1.5rem; }
+      .md\:pt-0 { padding-top: 0px; }
+      .md\:items-end { align-items: flex-end; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:pt-36 { padding-top: 9rem; }
+      .lg\:pb-32 { padding-bottom: 8rem; }
+      .lg\:text-\[3\.85rem\] { font-size: 3.85rem; }
     }
 
     /* Animation d'ouverture fluide de la modale (panneau 100% opaque dès la 1re frame) */
@@ -259,23 +613,32 @@
   </a>
 
   <!-- ===================================================================== -->
-  <!-- NAVBAR FIXE (Contrat 3 zones : Signature · 4 ancres · Langue / Mobile) -->
+  <!-- NAVBAR FIXE (Monographie R&D : Signature · 5 ancres · Langue / Mobile) -->
   <!-- ===================================================================== -->
   <header
     id="site-header"
     class="fixed inset-x-0 top-0 z-40 h-16 border-b border-line/90 bg-canvas/85 backdrop-blur-md transition-all duration-200"
   >
-    <div class="mx-auto flex h-full max-w-5xl items-center justify-between gap-3 px-4 sm:gap-8 sm:px-6">
-      <!-- Zone 1 : Signature textuelle unique -->
+    <div class="rd-container flex h-full items-center justify-between gap-3 sm:gap-8">
+      <!-- Zone 1 : Signature éditoriale R&D -->
       <a
         href="#top"
-        class="whitespace-nowrap shrink-0 text-base font-semibold tracking-tight text-slate-50 transition-colors duration-150 hover:text-plasma focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas rounded"
+        class="inline-flex items-baseline gap-2.5 whitespace-nowrap shrink-0 text-base font-semibold tracking-tight text-slate-50 transition-colors duration-150 hover:text-plasma focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas rounded"
       >
-        Bassirima Sanogo
+        <span class="font-display">Bassirima Sanogo</span>
+        <span class="hidden sm:inline font-mono text-[11px] font-medium tracking-wider text-slate-400">// R&amp;D</span>
       </a>
 
-      <!-- Zone 2 : Navigation par ancres (desktop) -->
-      <nav aria-label="Navigation principale" data-i18n-aria="nav_aria" class="hidden md:flex items-center gap-7">
+      <!-- Zone 2 : Navigation par chapitres (desktop) -->
+      <nav aria-label="Navigation principale" data-i18n-aria="nav_aria" class="hidden md:flex items-center gap-6">
+        <a
+          href="#demarche"
+          data-nav-link="demarche"
+          data-i18n="nav_approach"
+          class="nav-link whitespace-nowrap shrink-0 text-sm font-medium text-slate-400 transition-colors duration-150 hover:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas rounded"
+        >
+          Démarche
+        </a>
         <a
           href="#projets"
           data-nav-link="projets"
@@ -364,7 +727,16 @@
       hidden
       class="md:hidden border-b border-line bg-canvas shadow-xl shadow-black/40"
     >
-      <nav aria-label="Navigation mobile" data-i18n-aria="nav_mobile_aria" class="mx-auto flex max-w-5xl flex-col px-4 py-4 sm:px-6">
+      <nav aria-label="Navigation mobile" data-i18n-aria="nav_mobile_aria" class="rd-container flex flex-col py-4">
+        <a
+          href="#demarche"
+          data-mobile-link
+          data-nav-link="demarche"
+          data-i18n="nav_approach"
+          class="flex min-h-[44px] items-center justify-between border-b border-line/60 px-1 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:text-plasma focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma rounded"
+        >
+          Démarche
+        </a>
         <a
           href="#projets"
           data-mobile-link
@@ -407,133 +779,445 @@
 
   <main id="contenu-principal">
     <!-- ===================================================================== -->
-    <!-- HERO SECTION : Typographique pur, aligné à gauche, grille technique    -->
+    <!-- HERO SECTION : Mise en page asymétrique façon Monographie R&D          -->
     <!-- ===================================================================== -->
     <section
       id="top"
-      class="relative overflow-hidden border-b border-line/80 pt-32 pb-24 sm:pt-40 sm:pb-32 lg:pt-44 lg:pb-36"
+      class="relative overflow-hidden border-b border-line/80 pt-28 pb-20 sm:pt-32 sm:pb-28 lg:pt-36 lg:pb-32"
     >
       <!-- Grille technique de repli (prefers-reduced-motion / avant initialisation Canvas) -->
       <div id="hero-static-grid" class="hero-tech-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
       <!-- Canvas HTML5 interactif discret : lignes de flux & particules façon confinement magnétique -->
       <canvas id="hero-flux-canvas" class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
 
-      <div class="relative mx-auto max-w-5xl px-6">
-        <div class="max-w-3xl">
-          <!-- Repère académique et localisation en JetBrains Mono (zéro pill) -->
-          <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs sm:text-sm">
-            <span class="font-medium tracking-wide text-plasma" data-i18n="hero_affiliation">
+      <div class="rd-container relative">
+        <!-- Masthead éditorial type publication de recherche -->
+        <div class="rd-masthead-bar font-mono text-xs">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span class="rd-amber-eyebrow" data-i18n="hero_dossier_tag">
+              CAHIER D'INGÉNIERIE &amp; R&amp;D · ÉD. 2026–2027
+            </span>
+            <span aria-hidden="true" class="text-slate-600">/</span>
+            <span class="font-medium text-plasma" data-i18n="hero_affiliation">
               IESE3 — Polytech Grenoble
             </span>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-slate-400">
+            <span data-i18n="hero_location">Saint-Martin-d'Hères / Grenoble, France</span>
             <span aria-hidden="true" class="text-slate-600">·</span>
-            <span class="text-slate-400" data-i18n="hero_location">
-              Saint-Martin-d'Hères / Grenoble, France
-            </span>
+            <span class="text-slate-300 tabular-nums">45.1885° N, 5.7245° E</span>
           </div>
+        </div>
 
-          <!-- Identité principale -->
-          <h1 class="mt-4 text-balance text-4xl sm:text-5xl lg:text-[3.75rem] font-semibold tracking-tight text-slate-50 leading-[1.08]">
-            Bassirima Sanogo
-          </h1>
+        <!-- Grille asymétrique : Colonne éditoriale (gauche) + Fiche Chercheur/Ingénieur (droite) -->
+        <div class="rd-hero-grid">
+          <div>
+            <!-- Identité principale en Space Grotesk -->
+            <h1 class="font-display text-balance text-4xl sm:text-5xl lg:text-[3.85rem] font-bold tracking-tight text-slate-50 leading-[1.04]">
+              Bassirima Sanogo
+            </h1>
 
-          <!-- Titre ingénieur -->
-          <p
-            data-i18n="hero_role"
-            class="mt-4 text-balance text-xl sm:text-2xl font-normal tracking-tight text-slate-300 leading-snug"
-          >
-            Élève-ingénieur en Informatique et Electronique des Systèmes Embarqués
-          </p>
-
-          <!-- Accroche technique complète -->
-          <p
-            data-i18n="hero_bio"
-            class="mt-6 max-w-2xl text-sm sm:text-base leading-relaxed text-slate-400"
-          >
-            De la prépa MPSI/MP à l'embarqué bas niveau : j'écris du C bare-metal et de l'Assembleur ARM sur STM32, et je conçois aussi bien des circuits analogiques/RF (434 MHz, NanoVNA, RTL-SDR) que des simulations numériques ou des agents RL sous PyTorch (avec un pied dans l'automatique industrielle, Siemens S7-1500). Je vise les systèmes temps réel et l'instrumentation scientifique, en particulier pour la recherche sur la fusion nucléaire.
-          </p>
-
-          <!-- Statut affiché discret (surface plane #111827, bordure 1px #1F2937) -->
-          <div class="mt-7 inline-flex max-w-2xl flex-wrap items-baseline gap-x-3 gap-y-1 rounded-lg border border-line bg-surface/85 px-4 py-3">
-            <span class="font-mono text-xs font-medium text-plasma shrink-0" data-i18n="hero_status_label">
-              Disponibilité 2027
-            </span>
-            <span aria-hidden="true" class="hidden sm:inline font-mono text-xs text-slate-600">·</span>
-            <span class="font-mono text-xs sm:text-[13px] text-slate-200 tabular-nums" data-i18n="hero_status_body">
-              Recherche un stage ingénieur de 3 mois (mai/juin 2027) et une alternance (septembre 2027).
-            </span>
-          </div>
-
-          <!-- Appels à l'action (CTAs) -->
-          <div class="mt-9 flex flex-wrap items-center gap-4">
-            <a
-              href="#projets"
-              class="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-lg bg-plasma px-6 py-3 text-sm font-semibold text-canvas transition-colors duration-150 hover:bg-plasma-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+            <!-- Titre ingénieur -->
+            <p
+              data-i18n="hero_role"
+              class="font-display mt-4 text-balance text-xl sm:text-2xl font-medium tracking-tight text-slate-200 leading-snug"
             >
-              <span data-i18n="cta_projects">Voir mes projets</span>
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 5v14" />
-                <path d="m19 12-7 7-7-7" />
-              </svg>
-            </a>
+              Élève-ingénieur en Informatique et Électronique des Systèmes Embarqués
+            </p>
 
-            <a
-              id="cv-download-btn"
-              href="assets/CV_Bassirima_Sanogo_FR.pdf"
-              download="CV_Bassirima_Sanogo_FR.pdf"
-              aria-label="Télécharger mon CV en français (PDF)"
-              data-i18n-aria="cta_cv_aria"
-              class="inline-flex min-h-[44px] items-center justify-center gap-2.5 whitespace-nowrap shrink-0 rounded-lg border border-line bg-surface px-5 py-3 text-sm font-medium text-slate-100 transition-all duration-150 hover:border-plasma/60 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+            <!-- Accroche technique incarnée (1re personne) -->
+            <p
+              data-i18n="hero_bio"
+              class="mt-6 max-w-2xl text-sm sm:text-base leading-relaxed text-slate-300"
             >
-              <svg class="h-4 w-4 shrink-0 text-plasma" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-              <span data-i18n="cta_cv">Télécharger mon CV</span>
-              <span
-                id="cv-lang-badge"
-                data-i18n="cv_badge"
-                class="rounded border border-plasma/35 bg-canvas/85 px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wide text-plasma"
-              >
-                PDF · FR
+              De la prépa MPSI/MP à l'embarqué bas niveau : j'écris du C bare-metal et de l'Assembleur ARM sur STM32, et je conçois aussi bien des circuits analogiques/RF (434 MHz, NanoVNA, RTL-SDR) que des simulations numériques ou des agents RL sous PyTorch (avec un pied dans l'automatique industrielle, Siemens S7-1500). Je vise les systèmes temps réel et l'instrumentation scientifique, en particulier pour la recherche sur la fusion nucléaire.
+            </p>
+
+            <!-- Statut affiché façon encart éditorial -->
+            <div class="mt-7 inline-flex max-w-2xl flex-wrap items-baseline gap-x-3 gap-y-1 rounded border border-line bg-surface/90 px-4 py-3">
+              <span class="font-mono text-xs font-semibold text-plasma shrink-0" data-i18n="hero_status_label">
+                Disponibilité 2027
               </span>
-            </a>
+              <span aria-hidden="true" class="hidden sm:inline font-mono text-xs text-slate-600">·</span>
+              <span class="font-mono text-xs sm:text-[13px] text-slate-200 tabular-nums" data-i18n="hero_status_body">
+                Recherche un stage ingénieur de 3 mois (mai/juin 2027) et une alternance (septembre 2027).
+              </span>
+            </div>
 
-            <a
-              href="#contact"
-              class="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-lg border border-transparent px-4 py-3 text-sm font-medium text-slate-300 transition-colors duration-150 hover:border-line hover:bg-surface/70 hover:text-plasma focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
-            >
-              <span data-i18n="cta_contact">Me contacter</span>
-              <span aria-hidden="true" class="font-mono text-xs">→</span>
-            </a>
+            <!-- Appels à l'action (CTAs) -->
+            <div class="mt-8 flex flex-wrap items-center gap-3.5">
+              <a
+                href="#projets"
+                class="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded bg-plasma px-6 py-3 text-sm font-semibold text-canvas transition-colors duration-150 hover:bg-plasma-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+              >
+                <span data-i18n="cta_projects">Explorer mes travaux</span>
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14" />
+                  <path d="m19 12-7 7-7-7" />
+                </svg>
+              </a>
+
+              <a
+                id="cv-download-btn"
+                href="assets/CV_Bassirima_Sanogo_FR.pdf"
+                download="CV_Bassirima_Sanogo_FR.pdf"
+                aria-label="Télécharger mon CV en français (PDF)"
+                data-i18n-aria="cta_cv_aria"
+                class="inline-flex min-h-[44px] items-center justify-center gap-2.5 whitespace-nowrap shrink-0 rounded border border-line bg-surface px-5 py-3 text-sm font-medium text-slate-100 transition-all duration-150 hover:border-plasma/60 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+              >
+                <svg class="h-4 w-4 shrink-0 text-plasma" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span data-i18n="cta_cv">Télécharger mon CV</span>
+                <span
+                  id="cv-lang-badge"
+                  data-i18n="cv_badge"
+                  class="rounded border border-plasma/35 bg-canvas/85 px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wide text-plasma"
+                >
+                  PDF · FR
+                </span>
+              </a>
+
+              <a
+                href="#demarche"
+                class="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded border border-transparent px-3.5 py-3 font-mono text-xs font-medium text-slate-300 transition-colors duration-150 hover:border-line hover:bg-surface/70 hover:text-plasma focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma"
+              >
+                <span data-i18n="cta_manifesto">Lire ma démarche</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Colonne droite asymétrique : Cartouche ABSTRACT // FICHE INGÉNIEUR -->
+          <aside class="rd-abstract-card" aria-label="Fiche de synthèse R&amp;D" data-i18n-aria="hero_abstract_aria">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rd-amber-eyebrow" data-i18n="hero_abstract_tag">ABSTRACT // PROFIL R&amp;D</span>
+              <span class="font-mono text-[11px] text-slate-400 tabular-nums">REF · BS-IESE3</span>
+            </div>
+
+            <div class="rd-spec-list">
+              <div class="rd-spec-row">
+                <span class="block font-mono text-[10px] uppercase tracking-wider text-slate-400" data-i18n="hero_spec_1_k">
+                  Spectre d'intervention
+                </span>
+                <p class="mt-1 font-mono text-xs text-slate-100 leading-relaxed" data-i18n="hero_spec_1_v">
+                  Physique continue &amp; RF (434 MHz) → Silicium STM32 Bare-Metal → Boucles d'asservissement &amp; RL
+                </p>
+              </div>
+
+              <div class="rd-spec-row">
+                <span class="block font-mono text-[10px] uppercase tracking-wider text-slate-400" data-i18n="hero_spec_2_k">
+                  Discipline de conception
+                </span>
+                <p class="mt-1 font-mono text-xs text-slate-200 leading-relaxed" data-i18n="hero_spec_2_v">
+                  C99/C11 strict (-Wall -Wextra -Werror) · Registres directs sans HAL opaque · Unités SI &amp; budgets d'incertitudes
+                </p>
+              </div>
+
+              <div class="rd-spec-row">
+                <span class="block font-mono text-[10px] uppercase tracking-wider text-slate-400" data-i18n="hero_spec_3_k">
+                  Horizon scientifique
+                </span>
+                <p class="mt-1 font-mono text-xs text-plasma leading-relaxed" data-i18n="hero_spec_3_v">
+                  Instrumentation temps réel, diagnostic plasma &amp; contrôle pour la fusion nucléaire (Tokamak)
+                </p>
+              </div>
+
+              <div class="rd-spec-row">
+                <span class="block font-mono text-[10px] uppercase tracking-wider text-slate-400" data-i18n="hero_spec_4_k">
+                  Trajectoire
+                </span>
+                <p class="mt-1 font-mono text-xs text-slate-300 leading-relaxed" data-i18n="hero_spec_4_v">
+                  CPGE MPSI/MP (Casablanca) → Grenoble INP · Polytech IESE · 11 prototypes &amp; études documentés
+                </p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 01 : MANIFESTE & CARTOGRAPHIE "DE LA PHYSIQUE AU SILICIUM"     -->
+    <!-- ===================================================================== -->
+    <section id="demarche" class="scroll-mt-16 border-b border-line/80 py-20 sm:py-24">
+      <div class="rd-container">
+        <div class="rd-editorial-split">
+          <!-- Colonne de marge gauche (Rail éditorial sticky) -->
+          <div class="reveal rd-rail-sticky">
+            <span class="rd-section-signet">§ 01 · ÉDITORIAL</span>
+            <h2 class="mt-3 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-50" data-i18n="sec_approach_title">
+              Ma démarche d'ingénieur
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-slate-400" data-i18n="sec_approach_rail">
+              Relier l'équation physique continue, le conditionnement analogique/RF, le registre microcontrôleur et la loi de commande au sein d'une même chaîne.
+            </p>
+            <div class="rd-rail-rule font-mono text-[11px] text-slate-400 space-y-1.5">
+              <p data-i18n="sec_approach_index_1">I. Phénomène physique &amp; SI</p>
+              <p data-i18n="sec_approach_index_2">II. Silicium sans boîte noire</p>
+              <p data-i18n="sec_approach_index_3">III. Cap Instrumentation &amp; Fusion</p>
+              <p class="text-plasma pt-1" data-i18n="sec_approach_index_fig">→ FIG. 00 : Cartographie interactive</p>
+            </div>
+          </div>
+
+          <!-- Colonne principale droite : Manifeste + Planche interactive FIG. 00 -->
+          <div>
+            <!-- Citation-manifeste à la 1re personne -->
+            <blockquote class="reveal rd-manifesto-quote">
+              <p class="font-display text-base sm:text-lg font-medium leading-relaxed text-slate-100" data-i18n="manifesto_quote">
+                « Je ne sépare jamais la ligne de C du phénomène physique qu'elle gouverne : avant le registre, le timer ou l'interruption, il y a une impédance, une constante de temps, un rapport signal-bruit et un budget d'incertitude. »
+              </p>
+              <footer class="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-slate-400">
+                <span data-i18n="manifesto_author">— Bassirima Sanogo · Note d'intention d'ingénierie</span>
+                <span class="text-plasma">MPSI/MP → IESE3</span>
+              </footer>
+            </blockquote>
+
+            <!-- Les 3 convictions d'ingénierie -->
+            <div class="reveal rd-pillars-manifesto" data-reveal-delay="40">
+              <article class="rd-principle-card">
+                <div>
+                  <span class="rd-amber-eyebrow">PRINCIPE 01</span>
+                  <h3 class="mt-2 text-base font-semibold text-slate-50" data-i18n="manifesto_p1_title">
+                    La physique avant la ligne de code
+                  </h3>
+                  <p class="mt-2.5 text-[13.5px] leading-relaxed text-slate-300" data-i18n="manifesto_p1_body">
+                    Deux ans de prépa MPSI/MP m'ont donné le réflexe de poser le modèle continu avant de discrétiser : onde stationnaire à 434 MHz, constante mécanique τ = 0,18 s, vitesse du son c(T) ou surfaces de flux ψ(R,Z). Un code embarqué n'a de sens que s'il respecte la physique qu'il mesure.
+                  </p>
+                </div>
+                <p class="mt-4 pt-3 border-t border-line/70 font-mono text-[11px] text-slate-400" data-i18n="manifesto_p1_foot">
+                  Ordres de grandeur · Unités SI · Hypothèses explicites
+                </p>
+              </article>
+
+              <article class="rd-principle-card">
+                <div>
+                  <span class="rd-amber-eyebrow">PRINCIPE 02</span>
+                  <h3 class="mt-2 text-base font-semibold text-slate-50" data-i18n="manifesto_p2_title">
+                    La rigueur bare-metal sans boîte noire
+                  </h3>
+                  <p class="mt-2.5 text-[13.5px] leading-relaxed text-slate-300" data-i18n="manifesto_p2_body">
+                    Sur STM32, j'aime descendre au niveau des registres (TIM, ADC, DMA circulaire, NVIC) et de l'Assembleur ARM Cortex-M en C99/C11 strict. Comprendre quel bit commute, éviter les boucles bloquantes et maîtriser l'empreinte mémoire est pour moi la base du temps réel critique.
+                  </p>
+                </div>
+                <p class="mt-4 pt-3 border-t border-line/70 font-mono text-[11px] text-slate-400" data-i18n="manifesto_p2_foot">
+                  Registres CMSIS · IRQ déterministes · -Wall -Wextra -Werror
+                </p>
+              </article>
+
+              <article class="rd-principle-card">
+                <div>
+                  <span class="rd-amber-eyebrow">PRINCIPE 03</span>
+                  <h3 class="mt-2 text-base font-semibold text-slate-50" data-i18n="manifesto_p3_title">
+                    Cap vers l'instrumentation &amp; la fusion
+                  </h3>
+                  <p class="mt-2.5 text-[13.5px] leading-relaxed text-slate-300" data-i18n="manifesto_p3_body">
+                    De mon TIPE sur le confinement magnétique à mon solveur C de transport dans un tokamak, un fil directeur relie mes travaux : mettre l'électronique d'acquisition, le calcul embarqué et l'automatique au service des grands instruments scientifiques et de l'énergie de fusion.
+                  </p>
+                </div>
+                <p class="mt-4 pt-3 border-t border-line/70 font-mono text-[11px] text-plasma" data-i18n="manifesto_p3_foot">
+                  Diagnostic · Acquisition rapide · Contrôle plasma
+                </p>
+              </article>
+            </div>
+
+            <!-- PLANCHE INTERACTIVE FIG. 00 : CARTOGRAPHIE "DE LA PHYSIQUE AU SILICIUM" -->
+            <div class="reveal rd-chain-plate" data-reveal-delay="80">
+              <div class="rd-chain-header">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="rd-amber-eyebrow">FIG. 00</span>
+                  <span class="font-mono text-xs font-semibold text-slate-100" data-i18n="chain_fig_title">
+                    Cartographie système — « De la physique au silicium »
+                  </span>
+                </div>
+                <span class="font-mono text-[11px] text-slate-400" data-i18n="chain_fig_hint">
+                  Cliquer sur un maillon (I → IV) pour inspecter les équations &amp; projets liés
+                </span>
+              </div>
+
+              <!-- 4 Maillons interactifs (Tablist accessible clavier + clic) -->
+              <div
+                id="signal-chain-tablist"
+                role="tablist"
+                aria-label="Les quatre piliers de la physique au silicium"
+                data-i18n-aria="chain_tablist_aria"
+                class="rd-chain-nodes"
+              >
+                <!-- Pilier I : Physique & Plasmas -->
+                <button
+                  type="button"
+                  role="tab"
+                  id="chain-tab-physics"
+                  aria-controls="chain-inspector-panel"
+                  aria-selected="true"
+                  data-chain-node="physics"
+                  data-node-accent="amber"
+                  class="rd-node-btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma"
+                >
+                  <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
+                    <span class="rd-amber-eyebrow">I · PHYSIQUE</span>
+                    <span class="text-slate-400">ψ(R,Z) · E, B →</span>
+                  </div>
+                  <p class="font-display mt-2 text-sm font-semibold text-slate-50" data-i18n="chain_n1_title">
+                    Plasmas &amp; Modélisation
+                  </p>
+                  <p class="mt-1 font-mono text-[11px] text-slate-400 leading-snug" data-i18n="chain_n1_sub">
+                    Confinement magnétique, transport C, ondes &amp; bilans SI
+                  </p>
+                </button>
+
+                <!-- Pilier II : Analogique, RF & Puissance -->
+                <button
+                  type="button"
+                  role="tab"
+                  id="chain-tab-analog"
+                  aria-controls="chain-inspector-panel"
+                  aria-selected="false"
+                  data-chain-node="analog"
+                  data-node-accent="amber"
+                  class="rd-node-btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma"
+                >
+                  <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
+                    <span class="rd-amber-eyebrow">II · FRONT-END</span>
+                    <span class="text-slate-400">434 MHz · V(t) →</span>
+                  </div>
+                  <p class="font-display mt-2 text-sm font-semibold text-slate-50" data-i18n="chain_n2_title">
+                    Analogique, RF &amp; PCB
+                  </p>
+                  <p class="mt-1 font-mono text-[11px] text-slate-400 leading-snug" data-i18n="chain_n2_sub">
+                    Ligne Lecher, NanoVNA, AOP/MOSFET, Boost MPPT, KiCad 10
+                  </p>
+                </button>
+
+                <!-- Pilier III : Bare-Metal STM32 -->
+                <button
+                  type="button"
+                  role="tab"
+                  id="chain-tab-silicon"
+                  aria-controls="chain-inspector-panel"
+                  aria-selected="false"
+                  data-chain-node="silicon"
+                  data-node-accent="plasma"
+                  class="rd-node-btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma"
+                >
+                  <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
+                    <span class="text-plasma font-semibold">III · SILICIUM</span>
+                    <span class="text-slate-400">ADC · DMA · IRQ →</span>
+                  </div>
+                  <p class="font-display mt-2 text-sm font-semibold text-slate-50" data-i18n="chain_n3_title">
+                    Bare-Metal STM32 &amp; ARM
+                  </p>
+                  <p class="mt-1 font-mono text-[11px] text-slate-400 leading-snug" data-i18n="chain_n3_sub">
+                    C99/C11 registres, ASM Cortex-M, Timers PWM, I2C/UART
+                  </p>
+                </button>
+
+                <!-- Pilier IV : Contrôle, Signal & IA -->
+                <button
+                  type="button"
+                  role="tab"
+                  id="chain-tab-control"
+                  aria-controls="chain-inspector-panel"
+                  aria-selected="false"
+                  data-chain-node="control"
+                  data-node-accent="plasma"
+                  class="rd-node-btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma"
+                >
+                  <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
+                    <span class="text-plasma font-semibold">IV · COMMANDE</span>
+                    <span class="text-slate-400">u(t) · π*(s) ↺</span>
+                  </div>
+                  <p class="font-display mt-2 text-sm font-semibold text-slate-50" data-i18n="chain_n4_title">
+                    Automatique, DSP &amp; RL
+                  </p>
+                  <p class="mt-1 font-mono text-[11px] text-slate-400 leading-snug" data-i18n="chain_n4_sub">
+                    Asservissement PID, FFT/IIR Tustin, S7-1500, Double DQN
+                  </p>
+                </button>
+              </div>
+
+              <!-- Boucle de rétroaction physique globale -->
+              <div class="rd-feedback-bar font-mono text-[11px]">
+                <span class="text-slate-300" data-i18n="chain_loop_forward">
+                  Chaîne directe : Grandeur physique → Capteur &amp; Adaptation RF/AOP → Échantillonnage ADC/DMA → Calcul temps réel
+                </span>
+                <span class="text-plasma shrink-0" data-i18n="chain_loop_feedback">
+                  ↺ Rétroaction : Loi de commande u(t) / PWM → Actionneur
+                </span>
+              </div>
+
+              <!-- Panneau d'inspection dynamique du maillon sélectionné -->
+              <div
+                id="chain-inspector-panel"
+                role="tabpanel"
+                aria-labelledby="chain-tab-physics"
+                class="rd-inspector-panel"
+              >
+                <div class="rd-inspector-grid">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs">
+                      <span id="chain-detail-step" class="text-plasma font-semibold tabular-nums">MAILLON I / IV</span>
+                      <span aria-hidden="true" class="text-slate-600">·</span>
+                      <span id="chain-detail-io" class="text-slate-400"></span>
+                    </div>
+                    <h3 id="chain-detail-title" class="mt-2 text-lg sm:text-xl font-semibold text-slate-50"></h3>
+                    <p id="chain-detail-desc" class="mt-2.5 text-sm leading-relaxed text-slate-300"></p>
+
+                    <!-- Équations / repères quantitatifs du maillon -->
+                    <div id="chain-detail-metrics" class="mt-4 flex flex-wrap gap-2"></div>
+                  </div>
+
+                  <div class="flex flex-col justify-between border-t border-line pt-4 md:border-t-0 md:border-l md:pl-6 md:pt-0">
+                    <div>
+                      <span class="block font-mono text-[11px] uppercase tracking-wider text-slate-400" data-i18n="chain_linked_heading">
+                        Travaux &amp; prototypes rattachés à ce maillon
+                      </span>
+                      <div id="chain-detail-projects" class="mt-3 flex flex-col gap-2"></div>
+                    </div>
+
+                    <div class="mt-5 pt-3 border-t border-line/70">
+                      <button
+                        id="chain-filter-jump-btn"
+                        type="button"
+                        class="inline-flex min-h-[38px] w-full items-center justify-between rounded border border-plasma/40 bg-plasma/10 px-3.5 py-2 font-mono text-xs font-medium text-plasma transition-colors duration-150 hover:bg-plasma hover:text-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma"
+                      >
+                        <span id="chain-filter-jump-label">Filtrer ces réalisations dans le catalogue</span>
+                        <span aria-hidden="true">↓</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 01 : PROJETS (11 réalisations, 5 filtres, règle repoUrl)       -->
+    <!-- SECTION 02 : PROJETS & PROTOTYPES (Mise en scène éditoriale R&D)       -->
     <!-- ===================================================================== -->
     <section id="projets" class="scroll-mt-16 border-b border-line/80 py-20 sm:py-24">
-      <div class="mx-auto max-w-5xl px-6">
-        <div class="reveal flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-          <div class="flex items-baseline gap-3">
-            <span class="font-mono text-sm font-medium text-plasma tabular-nums">01.</span>
-            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-50" data-i18n="sec_projects_title">
-              Projets
+      <div class="rd-container">
+        <div class="reveal flex flex-col gap-3 md:flex-row md:items-end md:justify-between border-b border-line pb-6">
+          <div>
+            <span class="rd-section-signet">§ 02 · TRAVAUX &amp; PROTOTYPES</span>
+            <h2 class="mt-3 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-50" data-i18n="sec_projects_title">
+              Projets &amp; Études expérimentales
             </h2>
+            <p class="mt-2.5 max-w-2xl text-sm sm:text-[15px] leading-relaxed text-slate-400" data-i18n="sec_projects_desc">
+              Sélection de 11 réalisations documentées — du solveur C de transport en tokamak aux prototypes STM32 bare-metal, cartes PCB KiCad, bancs RF 434 MHz et boucles d'asservissement.
+            </p>
           </div>
-          <p class="font-mono text-xs text-slate-400" data-i18n="sec_projects_meta">
+          <p class="font-mono text-xs text-slate-400 shrink-0" data-i18n="sec_projects_meta">
             Embarqué &amp; PCB · RF &amp; Puissance · Automatique · Simulation &amp; IA
           </p>
         </div>
 
-        <p class="mt-3 max-w-2xl text-sm sm:text-[15px] leading-relaxed text-slate-400" data-i18n="sec_projects_desc">
-          Sélection de 11 réalisations techniques couvrant l'embarqué bare-metal, la CAO PCB, l'électronique RF et de puissance, l'automatique industrielle et la simulation numérique.
-        </p>
-
         <!-- Barre de filtres interactifs (5 catégories) + compteur -->
-        <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div
             id="projets-filters"
             role="group"
@@ -546,7 +1230,7 @@
               data-filter-btn="all"
               aria-pressed="true"
               data-i18n="filter_all"
-              class="min-h-[38px] whitespace-nowrap shrink-0 rounded-lg border px-3.5 py-2 font-mono text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+              class="min-h-[38px] whitespace-nowrap shrink-0 rounded border px-3.5 py-2 font-mono text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
             >
               Tous
             </button>
@@ -555,7 +1239,7 @@
               data-filter-btn="embedded-pcb"
               aria-pressed="false"
               data-i18n="filter_embedded_pcb"
-              class="min-h-[38px] whitespace-nowrap shrink-0 rounded-lg border px-3.5 py-2 font-mono text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+              class="min-h-[38px] whitespace-nowrap shrink-0 rounded border px-3.5 py-2 font-mono text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
             >
               Embarqué &amp; PCB
             </button>
@@ -564,7 +1248,7 @@
               data-filter-btn="electronics-power"
               aria-pressed="false"
               data-i18n="filter_electronics_power"
-              class="min-h-[38px] whitespace-nowrap shrink-0 rounded-lg border px-3.5 py-2 font-mono text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+              class="min-h-[38px] whitespace-nowrap shrink-0 rounded border px-3.5 py-2 font-mono text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
             >
               Électronique, RF &amp; Puissance
             </button>
@@ -573,7 +1257,7 @@
               data-filter-btn="control-signal"
               aria-pressed="false"
               data-i18n="filter_control_signal"
-              class="min-h-[38px] whitespace-nowrap shrink-0 rounded-lg border px-3.5 py-2 font-mono text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+              class="min-h-[38px] whitespace-nowrap shrink-0 rounded border px-3.5 py-2 font-mono text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
             >
               Automatique &amp; Signal
             </button>
@@ -582,7 +1266,7 @@
               data-filter-btn="sim-ai-soft"
               aria-pressed="false"
               data-i18n="filter_sim_ai_soft"
-              class="min-h-[38px] whitespace-nowrap shrink-0 rounded-lg border px-3.5 py-2 font-mono text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+              class="min-h-[38px] whitespace-nowrap shrink-0 rounded border px-3.5 py-2 font-mono text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
             >
               Simulation, IA &amp; Logiciel
             </button>
@@ -593,29 +1277,29 @@
           </p>
         </div>
 
-        <!-- Niveau 1 : Projets Phares (4 grandes cartes 2×2 avec zone visuelle 16:9) -->
+        <!-- Niveau 1 : Projets Phares (Mise en page éditoriale asymétrique : 1 Planche Panoramique + 3 colonnes) -->
         <div id="projets-featured-wrap" class="reveal mt-9" data-reveal-delay="30">
           <div class="flex items-baseline justify-between gap-3 border-b border-line/80 pb-3">
             <div class="flex items-baseline gap-2.5">
-              <span class="font-mono text-xs font-medium text-plasma tabular-nums">01A</span>
+              <span class="font-mono text-xs font-medium text-plasma tabular-nums">02A</span>
               <h3 class="text-base font-semibold tracking-tight text-slate-100" data-i18n="projects_featured_heading">
-                Projets Phares
+                Dossiers Phares
               </h3>
             </div>
             <span id="projets-featured-count" class="font-mono text-[11px] text-slate-400 tabular-nums">
               4 / 4
             </span>
           </div>
-          <div id="projets-featured-container" class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2"></div>
+          <div id="projets-featured-container" class="rd-featured-editorial-grid has-four-featured mt-6"></div>
         </div>
 
-        <!-- Niveau 2 : Autres Projets & Travaux Techniques (grille compacte 3 colonnes) -->
+        <!-- Niveau 2 : Autres Projets & Travaux Techniques (grille 3 colonnes) -->
         <div id="projets-other-wrap" class="reveal mt-12" data-reveal-delay="60">
           <div class="flex items-baseline justify-between gap-3 border-b border-line/80 pb-3">
             <div class="flex items-baseline gap-2.5">
-              <span class="font-mono text-xs font-medium text-slate-400 tabular-nums">01B</span>
+              <span class="font-mono text-xs font-medium text-slate-400 tabular-nums">02B</span>
               <h3 class="text-base font-semibold tracking-tight text-slate-100" data-i18n="projects_other_heading">
-                Autres Projets &amp; Travaux Techniques
+                Autres Prototypes, Bancs d'Essai &amp; Logiciels
               </h3>
             </div>
             <span id="projets-other-count" class="font-mono text-[11px] text-slate-400 tabular-nums">
@@ -628,174 +1312,175 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 02 : COMPÉTENCES (Grille 2×2, tags monospace propres)          -->
+    <!-- SECTION 03 : COMPÉTENCES (Mise en page asymétrique Rail + Grille 2×2)  -->
     <!-- ===================================================================== -->
     <section id="competences" class="scroll-mt-16 border-b border-line/80 py-20 sm:py-24">
-      <div class="mx-auto max-w-5xl px-6">
-        <div class="reveal flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-          <div class="flex items-baseline gap-3">
-            <span class="font-mono text-sm font-medium text-plasma tabular-nums">02.</span>
-            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-50" data-i18n="sec_skills_title">
+      <div class="rd-container">
+        <div class="rd-editorial-split">
+          <!-- Rail éditorial gauche -->
+          <div class="reveal rd-rail-sticky">
+            <span class="rd-section-signet">§ 03 · MATRICE</span>
+            <h2 class="mt-3 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-50" data-i18n="sec_skills_title">
               Compétences
             </h2>
-          </div>
-          <p class="font-mono text-xs text-slate-400" data-i18n="sec_skills_meta">
-            Embarqué · Électronique, RF &amp; Puissance · Automatique · Logiciel &amp; IA
-          </p>
-        </div>
-
-        <p class="mt-3 max-w-2xl text-sm sm:text-[15px] leading-relaxed text-slate-400" data-i18n="sec_skills_desc">
-          Socle technique structuré en quatre domaines d'ingénierie, sans jauges arbitraires : langages, matériels, protocoles et outils de laboratoire.
-        </p>
-
-        <div id="competences-container" class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-          <!-- Carte 01 : Systèmes Embarqués -->
-          <div class="reveal flex flex-col rounded-xl border border-line bg-surface p-6" data-reveal-delay="0">
-            <div class="flex items-baseline justify-between gap-3">
-              <h3 class="text-base font-semibold tracking-tight text-slate-50" data-i18n="skill_col_1_title">
-                Systèmes Embarqués
-              </h3>
-              <span class="font-mono text-[11px] text-plasma tabular-nums">01</span>
-            </div>
-            <p class="mt-1.5 font-mono text-[11px] text-slate-400" data-i18n="skill_col_1_sub">
-              Microcontrôleurs · Registres bas niveau · Temps réel
+            <p class="mt-3 text-sm leading-relaxed text-slate-400" data-i18n="sec_skills_desc">
+              Socle technique structuré en quatre domaines d'ingénierie, sans jauges arbitraires : langages, matériels, protocoles et instruments de laboratoire.
             </p>
-            <div class="mt-5 flex flex-wrap gap-2 border-t border-line/80 pt-5">
-              <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
-                STM32 (NUCLEO-F446RE)
-              </span>
-              <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
-                Arduino Uno
-              </span>
-              <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_c_baremetal">
-                C Bare-Metal (registres directs, GPIO, ADC, Timers, PWM, Interruptions)
-              </span>
-              <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_arm_asm">
-                Assembleur ARM Cortex-M
-              </span>
-              <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
-                I2C &amp; UART
-              </span>
-            </div>
+            <p class="rd-rail-rule font-mono text-[11px] text-slate-400 leading-relaxed" data-i18n="sec_skills_meta">
+              Embarqué · Électronique, RF &amp; Puissance · Automatique · Logiciel &amp; IA
+            </p>
           </div>
 
-          <!-- Carte 02 : Électronique, RF & Puissance -->
-          <div class="reveal flex flex-col rounded-xl border border-line bg-surface p-6" data-reveal-delay="50">
-            <div class="flex items-baseline justify-between gap-3">
-              <h3 class="text-base font-semibold tracking-tight text-slate-50" data-i18n="skill_col_2_title">
-                Électronique, RF &amp; Puissance
-              </h3>
-              <span class="font-mono text-[11px] text-plasma tabular-nums">02</span>
+          <!-- Grille 2×2 droite -->
+          <div id="competences-container" class="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <!-- Carte 01 : Systèmes Embarqués -->
+            <div class="reveal flex flex-col rounded border border-line bg-surface p-6" data-reveal-delay="0">
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="text-base font-semibold tracking-tight text-slate-50" data-i18n="skill_col_1_title">
+                  Systèmes Embarqués
+                </h3>
+                <span class="font-mono text-[11px] text-plasma tabular-nums">03.1</span>
+              </div>
+              <p class="mt-1.5 font-mono text-[11px] text-slate-400" data-i18n="skill_col_1_sub">
+                Microcontrôleurs · Registres bas niveau · Temps réel
+              </p>
+              <div class="mt-5 flex flex-wrap gap-2 border-t border-line/80 pt-5">
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
+                  STM32 (NUCLEO-F446RE)
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
+                  Arduino Uno
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_c_baremetal">
+                  C Bare-Metal (registres directs, GPIO, ADC, Timers, PWM, Interruptions)
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_arm_asm">
+                  Assembleur ARM Cortex-M
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
+                  I2C &amp; UART
+                </span>
+              </div>
             </div>
-            <p class="mt-1.5 font-mono text-[11px] text-slate-400" data-i18n="skill_col_2_sub">
-              CAO PCB · RF 434 MHz · Conversion DC-DC · Analogique &amp; Mesures
-            </p>
-            <div class="mt-5 flex flex-wrap gap-2 border-t border-line/80 pt-5">
-              <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_kicad">
-                CAO PCB KiCad 10 (schéma, routage 2 couches, plan de masse, ERC/DRC, GerbView, Gerber/Excellon, BOM)
-              </span>
-              <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_rf_uhf">
-                RF / UHF 434 MHz (ligne de Lecher, adaptation 1:9, TX-SAW 433, Schottky)
-              </span>
-              <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_rf_instruments">
-                NanoVNA &amp; RTL-SDR (R820T2)
-              </span>
-              <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_boost_mppt">
-                DC-DC Boost &amp; MPPT solaire (IRF1104, FR105, adaptation Re(D))
-              </span>
-              <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_mosfet">
-                Amplificateurs MOSFET (BS170/BS250, source/drain commun, push-pull 1N4148)
-              </span>
-              <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_opamp">
-                AOP (LM358, LF356 35 dB / 20 kHz, filtrage actif, Schmitt)
-              </span>
-              <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_sensors">
-                Capteurs (LM335, LDR, micro électret, DHT11, optiques/inductifs)
-              </span>
-              <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
-                LTspice
-              </span>
-              <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_prototyping">
-                Soudure PCB &amp; Prototypage Breadboard
-              </span>
-              <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_oscilloscope">
-                Oscilloscope &amp; Calculs d'incertitudes
-              </span>
-            </div>
-          </div>
 
-          <!-- Carte 03 : Automatique & API -->
-          <div class="reveal flex flex-col rounded-xl border border-line bg-surface p-6" data-reveal-delay="80">
-            <div class="flex items-baseline justify-between gap-3">
-              <h3 class="text-base font-semibold tracking-tight text-slate-50" data-i18n="skill_col_3_title">
-                Automatique &amp; API
-              </h3>
-              <span class="font-mono text-[11px] text-plasma tabular-nums">03</span>
+            <!-- Carte 02 : Électronique, RF & Puissance -->
+            <div class="reveal flex flex-col rounded border border-line bg-surface p-6" data-reveal-delay="50">
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="text-base font-semibold tracking-tight text-slate-50" data-i18n="skill_col_2_title">
+                  Électronique, RF &amp; Puissance
+                </h3>
+                <span class="font-mono text-[11px] text-plasma tabular-nums">03.2</span>
+              </div>
+              <p class="mt-1.5 font-mono text-[11px] text-slate-400" data-i18n="skill_col_2_sub">
+                CAO PCB · RF 434 MHz · Conversion DC-DC · Analogique &amp; Mesures
+              </p>
+              <div class="mt-5 flex flex-wrap gap-2 border-t border-line/80 pt-5">
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_kicad">
+                  CAO PCB KiCad 10 (schéma, routage 2 couches, plan de masse, ERC/DRC, GerbView, Gerber/Excellon, BOM)
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_rf_uhf">
+                  RF / UHF 434 MHz (ligne de Lecher, adaptation 1:9, TX-SAW 433, Schottky)
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_rf_instruments">
+                  NanoVNA &amp; RTL-SDR (R820T2)
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_boost_mppt">
+                  DC-DC Boost &amp; MPPT solaire (IRF1104, FR105, adaptation Re(D))
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_mosfet">
+                  Amplificateurs MOSFET (BS170/BS250, source/drain commun, push-pull 1N4148)
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_opamp">
+                  AOP (LM358, LF356 35 dB / 20 kHz, filtrage actif, Schmitt)
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_sensors">
+                  Capteurs (LM335, LDR, micro électret, DHT11, optiques/inductifs)
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
+                  LTspice
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_prototyping">
+                  Soudure PCB &amp; Prototypage Breadboard
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_oscilloscope">
+                  Oscilloscope &amp; Calculs d'incertitudes
+                </span>
+              </div>
             </div>
-            <p class="mt-1.5 font-mono text-[11px] text-slate-400" data-i18n="skill_col_3_sub">
-              Asservissement · Régulation PID · Automatisme industriel
-            </p>
-            <div class="mt-5 flex flex-wrap gap-2 border-t border-line/80 pt-5">
-              <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_dc_servo">
-                Asservissement moteur CC (τ = 0,18 s, marge 45°, boucle tachymétrique)
-              </span>
-              <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_pendulum">
-                Stabilisation pendule inversé (avance de phase)
-              </span>
-              <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_pid_thermal">
-                Régulation thermique PID (Ziegler-Nichols, Nyquist)
-              </span>
-              <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_siemens_plc">
-                API Siemens S7-1500 (TIA Portal, GRAFCET parallèle, Ladder, 12 E / 11 S)
-              </span>
-            </div>
-          </div>
 
-          <!-- Carte 04 : Logiciel, IA & Outils -->
-          <div class="reveal flex flex-col rounded-xl border border-line bg-surface p-6" data-reveal-delay="120">
-            <div class="flex items-baseline justify-between gap-3">
-              <h3 class="text-base font-semibold tracking-tight text-slate-50" data-i18n="skill_col_4_title">
-                Logiciel, IA &amp; Outils
-              </h3>
-              <span class="font-mono text-[11px] text-plasma tabular-nums">04</span>
+            <!-- Carte 03 : Automatique & API -->
+            <div class="reveal flex flex-col rounded border border-line bg-surface p-6" data-reveal-delay="80">
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="text-base font-semibold tracking-tight text-slate-50" data-i18n="skill_col_3_title">
+                  Automatique &amp; API
+                </h3>
+                <span class="font-mono text-[11px] text-plasma tabular-nums">03.3</span>
+              </div>
+              <p class="mt-1.5 font-mono text-[11px] text-slate-400" data-i18n="skill_col_3_sub">
+                Asservissement · Régulation PID · Automatisme industriel
+              </p>
+              <div class="mt-5 flex flex-wrap gap-2 border-t border-line/80 pt-5">
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_dc_servo">
+                  Asservissement moteur CC (τ = 0,18 s, marge 45°, boucle tachymétrique)
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_pendulum">
+                  Stabilisation pendule inversé (avance de phase)
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_pid_thermal">
+                  Régulation thermique PID (Ziegler-Nichols, Nyquist)
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_siemens_plc">
+                  API Siemens S7-1500 (TIA Portal, GRAFCET parallèle, Ladder, 12 E / 11 S)
+                </span>
+              </div>
             </div>
-            <p class="mt-1.5 font-mono text-[11px] text-slate-400" data-i18n="skill_col_4_sub">
-              Simulation · Deep RL · CI/CD &amp; Environnements de dev
-            </p>
-            <div class="mt-5 flex flex-wrap gap-2 border-t border-line/80 pt-5">
-              <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_c_lang">
-                C (embarqué, SDL2, allocation dynamique, Makefile)
-              </span>
-              <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
-                Python (PyTorch, NumPy, Matplotlib, Pygame, Pytest)
-              </span>
-              <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
-                Deep RL (DQN / Double DQN)
-              </span>
-              <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
-                GNU Octave / MATLAB (rltool, FFT, IIR, Bode)
-              </span>
-              <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
-                Linux (Ubuntu, WSL)
-              </span>
-              <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
-                Git (GitHub/GitLab, GitHub Actions CI)
-              </span>
-              <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
-                STM32CubeIDE
-              </span>
-              <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_arduino_ide">
-                Arduino IDE (support STM32)
-              </span>
-              <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
-                TIA Portal
-              </span>
-              <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
-                VS Code
-              </span>
-              <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
-                LaTeX
-              </span>
+
+            <!-- Carte 04 : Logiciel, IA & Outils -->
+            <div class="reveal flex flex-col rounded border border-line bg-surface p-6" data-reveal-delay="120">
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="text-base font-semibold tracking-tight text-slate-50" data-i18n="skill_col_4_title">
+                  Logiciel, IA &amp; Outils
+                </h3>
+                <span class="font-mono text-[11px] text-plasma tabular-nums">03.4</span>
+              </div>
+              <p class="mt-1.5 font-mono text-[11px] text-slate-400" data-i18n="skill_col_4_sub">
+                Simulation · Deep RL · CI/CD &amp; Environnements de dev
+              </p>
+              <div class="mt-5 flex flex-wrap gap-2 border-t border-line/80 pt-5">
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_c_lang">
+                  C (embarqué, SDL2, allocation dynamique, Makefile)
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
+                  Python (PyTorch, NumPy, Matplotlib, Pygame, Pytest)
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
+                  Deep RL (DQN / Double DQN)
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
+                  GNU Octave / MATLAB (rltool, FFT, IIR, Bode)
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
+                  Linux (Ubuntu, WSL)
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
+                  Git (GitHub/GitLab, GitHub Actions CI)
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
+                  STM32CubeIDE
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="tag_arduino_ide">
+                  Arduino IDE (support STM32)
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
+                  TIA Portal
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
+                  VS Code
+                </span>
+                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
+                  LaTeX
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -803,273 +1488,275 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 03 : PARCOURS & EXPÉRIENCES (2 colonnes + Encart Langues)      -->
+    <!-- SECTION 04 : PARCOURS & EXPÉRIENCES (Rail asymétrique + 2 colonnes)    -->
     <!-- ===================================================================== -->
     <section id="parcours" class="scroll-mt-16 border-b border-line/80 py-20 sm:py-24">
-      <div class="mx-auto max-w-5xl px-6">
-        <div class="reveal flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-          <div class="flex items-baseline gap-3">
-            <span class="font-mono text-sm font-medium text-plasma tabular-nums">03.</span>
-            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-50" data-i18n="sec_background_title">
+      <div class="rd-container">
+        <div class="rd-editorial-split">
+          <!-- Rail éditorial gauche -->
+          <div class="reveal rd-rail-sticky">
+            <span class="rd-section-signet">§ 04 · TRAJECTOIRE</span>
+            <h2 class="mt-3 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-50" data-i18n="sec_background_title">
               Parcours &amp; Expériences
             </h2>
-          </div>
-          <p class="font-mono text-xs text-slate-400" data-i18n="sec_background_meta">
-            Formation &amp; Recherche · Expériences &amp; Engagements
-          </p>
-        </div>
-
-        <p class="mt-3 max-w-2xl text-sm sm:text-[15px] leading-relaxed text-slate-400" data-i18n="sec_background_desc">
-          Cycle ingénieur en systèmes embarqués, classes préparatoires scientifiques, recherche sur la fusion nucléaire et engagements de terrain.
-        </p>
-
-        <!-- Grille 2 colonnes : Formation & Recherche / Expériences & Engagements -->
-        <div id="parcours-timeline" class="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-8">
-          <!-- Colonne 1 : Formation & Recherche -->
-          <div class="reveal" data-reveal-delay="0">
-            <div class="flex items-baseline justify-between gap-2 pb-4 border-b border-line/80">
-              <h3 class="text-base font-semibold tracking-tight text-slate-100" data-i18n="col_edu_heading">
-                Formation &amp; Recherche
-              </h3>
-              <span class="font-mono text-[11px] text-plasma tabular-nums">03A</span>
-            </div>
-
-            <div class="relative mt-6 pl-6">
-              <div class="pointer-events-none absolute top-2 bottom-2 left-[5px] w-px bg-line" aria-hidden="true"></div>
-
-              <ol class="space-y-5">
-                <!-- Polytech Grenoble -->
-                <li class="relative">
-                  <span
-                    class="absolute top-6 -left-6 flex h-[11px] w-[11px] items-center justify-center rounded-full border border-plasma bg-canvas"
-                    aria-hidden="true"
-                  ></span>
-                  <article class="rounded-xl border border-line bg-surface p-5">
-                    <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                      <span class="font-mono text-xs font-medium text-plasma tabular-nums" data-i18n="edu_1_period">
-                        2025 – Présent
-                      </span>
-                      <span class="font-mono text-[11px] text-slate-400" data-i18n="edu_1_location">
-                        Saint-Martin-d'Hères
-                      </span>
-                    </div>
-                    <h4 class="mt-2 text-base font-semibold tracking-tight text-slate-50" data-i18n="edu_1_school">
-                      Polytech Grenoble (Grenoble INP - UGA)
-                    </h4>
-                    <p class="mt-1 text-sm font-medium text-slate-300" data-i18n="edu_1_degree">
-                      Diplôme d'Ingénieur IESE (Informatique et Électronique des Systèmes Embarqués)
-                    </p>
-                    <p class="mt-2.5 text-sm leading-relaxed text-slate-400" data-i18n="edu_1_details">
-                      Cours clés : Microcontrôleurs, C Bare-Metal &amp; Assembleur ARM, Électronique Analogique, RF &amp; de Puissance, Automatique &amp; API (Siemens TIA Portal), Traitement du Signal.
-                    </p>
-                  </article>
-                </li>
-
-                <!-- CPGE ESTEM -->
-                <li class="relative">
-                  <span
-                    class="absolute top-6 -left-6 flex h-[11px] w-[11px] items-center justify-center rounded-full border border-slate-500 bg-canvas"
-                    aria-hidden="true"
-                  ></span>
-                  <article class="rounded-xl border border-line bg-surface p-5">
-                    <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                      <span class="font-mono text-xs font-medium text-slate-400 tabular-nums" data-i18n="edu_2_period">
-                        2023 – 2025
-                      </span>
-                      <span class="font-mono text-[11px] text-slate-400" data-i18n="edu_2_location">
-                        Casablanca
-                      </span>
-                    </div>
-                    <h4 class="mt-2 text-base font-semibold tracking-tight text-slate-50" data-i18n="edu_2_school">
-                      ESTEM, Casablanca
-                    </h4>
-                    <p class="mt-1 text-sm font-medium text-slate-300" data-i18n="edu_2_degree">
-                      CPGE Scientifique MPSI / MP
-                    </p>
-                    <p class="mt-2.5 text-sm leading-relaxed text-slate-400" data-i18n="edu_2_details">
-                      Mathématiques, Physique, Électromagnétisme, Thermodynamique et Sciences de l'Ingénieur.
-                    </p>
-                  </article>
-                </li>
-
-                <!-- TIPE Fusion Nucléaire -->
-                <li class="relative">
-                  <span
-                    class="absolute top-6 -left-6 flex h-[11px] w-[11px] items-center justify-center rounded-full border border-slate-500 bg-canvas"
-                    aria-hidden="true"
-                  ></span>
-                  <article class="rounded-xl border border-line bg-surface p-5">
-                    <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                      <span class="font-mono text-xs font-medium text-slate-400 tabular-nums" data-i18n="edu_3_period">
-                        2024 – 2025
-                      </span>
-                      <span class="font-mono text-[11px] text-slate-400" data-i18n="edu_3_location">
-                        CPGE · Recherche
-                      </span>
-                    </div>
-                    <h4 class="mt-2 text-base font-semibold tracking-tight text-slate-50" data-i18n="edu_3_school">
-                      Projet de recherche TIPE (CPGE)
-                    </h4>
-                    <p class="mt-1 text-sm font-medium text-slate-300" data-i18n="edu_3_degree">
-                      « Production d'énergie électrique par fusion nucléaire contrôlée »
-                    </p>
-                    <p class="mt-2.5 text-sm leading-relaxed text-slate-400" data-i18n="edu_3_details">
-                      Étude scientifique approfondie portant sur le confinement magnétique, la physique des plasmas et le bilan énergétique.
-                    </p>
-                  </article>
-                </li>
-              </ol>
-            </div>
+            <p class="mt-3 text-sm leading-relaxed text-slate-400" data-i18n="sec_background_desc">
+              Cycle ingénieur en systèmes embarqués, classes préparatoires scientifiques, recherche sur la fusion nucléaire et engagements de terrain.
+            </p>
+            <p class="rd-rail-rule font-mono text-[11px] text-slate-400 leading-relaxed" data-i18n="sec_background_meta">
+              Formation &amp; Recherche · Expériences &amp; Engagements
+            </p>
           </div>
 
-          <!-- Colonne 2 : Expériences & Engagements -->
-          <div class="reveal" data-reveal-delay="60">
-            <div class="flex items-baseline justify-between gap-2 pb-4 border-b border-line/80">
-              <h3 class="text-base font-semibold tracking-tight text-slate-100" data-i18n="col_exp_heading">
-                Expériences &amp; Engagements
-              </h3>
-              <span class="font-mono text-[11px] text-plasma tabular-nums">03B</span>
-            </div>
+          <!-- Colonne principale droite : Chronologie 2 colonnes + Langues & Intérêts -->
+          <div>
+            <div id="parcours-timeline" class="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-8">
+              <!-- Colonne 1 : Formation & Recherche -->
+              <div class="reveal" data-reveal-delay="0">
+                <div class="flex items-baseline justify-between gap-2 pb-4 border-b border-line/80">
+                  <h3 class="text-base font-semibold tracking-tight text-slate-100" data-i18n="col_edu_heading">
+                    Formation &amp; Recherche
+                  </h3>
+                  <span class="font-mono text-[11px] text-plasma tabular-nums">04A</span>
+                </div>
 
-            <div class="relative mt-6 pl-6">
-              <div class="pointer-events-none absolute top-2 bottom-2 left-[5px] w-px bg-line" aria-hidden="true"></div>
+                <div class="relative mt-6 pl-6">
+                  <div class="pointer-events-none absolute top-2 bottom-2 left-[5px] w-px bg-line" aria-hidden="true"></div>
 
-              <ol class="space-y-5">
-                <!-- Superbagnères -->
-                <li class="relative">
-                  <span
-                    class="absolute top-6 -left-6 flex h-[11px] w-[11px] items-center justify-center rounded-full border border-plasma bg-canvas"
-                    aria-hidden="true"
-                  ></span>
-                  <article class="rounded-xl border border-line bg-surface p-5">
-                    <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                      <span class="font-mono text-xs font-medium text-plasma tabular-nums" data-i18n="exp_1_period">
-                        Juil. – Août 2026
-                      </span>
-                      <span class="font-mono text-[11px] text-slate-400" data-i18n="exp_1_org">
-                        Village Club de Superbagnères, Luchon
-                      </span>
-                    </div>
-                    <h4 class="mt-2 text-base font-semibold tracking-tight text-slate-50" data-i18n="exp_1_title">
-                      Serveur polyvalent (saisonnier)
-                    </h4>
-                    <p class="mt-2 text-sm leading-relaxed text-slate-400" data-i18n="exp_1_desc">
-                      Gestion d'un service de restauration à forte cadence en équipe, rigueur, organisation et sang-froid lors des pics d'activité.
-                    </p>
-                  </article>
-                </li>
+                  <ol class="space-y-5">
+                    <!-- Polytech Grenoble -->
+                    <li class="relative">
+                      <span
+                        class="absolute top-6 -left-6 flex h-[11px] w-[11px] items-center justify-center rounded-full border border-plasma bg-canvas"
+                        aria-hidden="true"
+                      ></span>
+                      <article class="rounded border border-line bg-surface p-5">
+                        <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                          <span class="font-mono text-xs font-medium text-plasma tabular-nums" data-i18n="edu_1_period">
+                            2025 – Présent
+                          </span>
+                          <span class="font-mono text-[11px] text-slate-400" data-i18n="edu_1_location">
+                            Saint-Martin-d'Hères
+                          </span>
+                        </div>
+                        <h4 class="mt-2 text-base font-semibold tracking-tight text-slate-50" data-i18n="edu_1_school">
+                          Polytech Grenoble (Grenoble INP - UGA)
+                        </h4>
+                        <p class="mt-1 text-sm font-medium text-slate-300" data-i18n="edu_1_degree">
+                          Diplôme d'Ingénieur IESE (Informatique et Électronique des Systèmes Embarqués)
+                        </p>
+                        <p class="mt-2.5 text-sm leading-relaxed text-slate-400" data-i18n="edu_1_details">
+                          Cours clés : Microcontrôleurs, C Bare-Metal &amp; Assembleur ARM, Électronique Analogique, RF &amp; de Puissance, Automatique &amp; API (Siemens TIA Portal), Traitement du Signal.
+                        </p>
+                      </article>
+                    </li>
 
-                <!-- Ambassadeur JPO Polytech Grenoble -->
-                <li class="relative">
-                  <span
-                    class="absolute top-6 -left-6 flex h-[11px] w-[11px] items-center justify-center rounded-full border border-slate-500 bg-canvas"
-                    aria-hidden="true"
-                  ></span>
-                  <article class="rounded-xl border border-line bg-surface p-5">
-                    <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                      <span class="font-mono text-xs font-medium text-slate-400 tabular-nums" data-i18n="exp_jpo_period">
-                        Fév. – Avril 2026
-                      </span>
-                      <span class="font-mono text-[11px] text-slate-400" data-i18n="exp_jpo_org">
-                        Polytech Grenoble — Grenoble INP
-                      </span>
-                    </div>
-                    <h4 class="mt-2 text-base font-semibold tracking-tight text-slate-50" data-i18n="exp_jpo_title">
-                      Étudiant associé — Journées Portes Ouvertes (IESE)
-                    </h4>
-                    <p class="mt-2 text-sm leading-relaxed text-slate-400" data-i18n="exp_jpo_desc">
-                      Représentation du département systèmes embarqués (IESE), démonstration de prototypes matériels et orientation des futurs élèves-ingénieurs et de leurs familles.
-                    </p>
-                  </article>
-                </li>
+                    <!-- CPGE ESTEM -->
+                    <li class="relative">
+                      <span
+                        class="absolute top-6 -left-6 flex h-[11px] w-[11px] items-center justify-center rounded-full border border-slate-500 bg-canvas"
+                        aria-hidden="true"
+                      ></span>
+                      <article class="rounded border border-line bg-surface p-5">
+                        <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                          <span class="font-mono text-xs font-medium text-slate-400 tabular-nums" data-i18n="edu_2_period">
+                            2023 – 2025
+                          </span>
+                          <span class="font-mono text-[11px] text-slate-400" data-i18n="edu_2_location">
+                            Casablanca
+                          </span>
+                        </div>
+                        <h4 class="mt-2 text-base font-semibold tracking-tight text-slate-50" data-i18n="edu_2_school">
+                          ESTEM, Casablanca
+                        </h4>
+                        <p class="mt-1 text-sm font-medium text-slate-300" data-i18n="edu_2_degree">
+                          CPGE Scientifique MPSI / MP
+                        </p>
+                        <p class="mt-2.5 text-sm leading-relaxed text-slate-400" data-i18n="edu_2_details">
+                          Mathématiques, Physique, Électromagnétisme, Thermodynamique et Sciences de l'Ingénieur.
+                        </p>
+                      </article>
+                    </li>
 
-                <!-- Complétude -->
-                <li class="relative">
-                  <span
-                    class="absolute top-6 -left-6 flex h-[11px] w-[11px] items-center justify-center rounded-full border border-slate-500 bg-canvas"
-                    aria-hidden="true"
-                  ></span>
-                  <article class="rounded-xl border border-line bg-surface p-5">
-                    <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                      <span class="font-mono text-xs font-medium text-slate-400 tabular-nums" data-i18n="exp_2_period">
-                        Janv. – Avril 2026
-                      </span>
-                      <span class="font-mono text-[11px] text-slate-400" data-i18n="exp_2_org">
-                        Complétude, Grenoble
-                      </span>
-                    </div>
-                    <h4 class="mt-2 text-base font-semibold tracking-tight text-slate-50" data-i18n="exp_2_title">
-                      Professeur particulier (Maths &amp; Physique)
-                    </h4>
-                    <p class="mt-2 text-sm leading-relaxed text-slate-400" data-i18n="exp_2_desc">
-                      Accompagnement académique individualisé, méthodologie de résolution de problèmes et préparation aux examens.
-                    </p>
-                  </article>
-                </li>
+                    <!-- TIPE Fusion Nucléaire -->
+                    <li class="relative">
+                      <span
+                        class="absolute top-6 -left-6 flex h-[11px] w-[11px] items-center justify-center rounded-full border border-slate-500 bg-canvas"
+                        aria-hidden="true"
+                      ></span>
+                      <article class="rounded border border-line bg-surface p-5">
+                        <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                          <span class="font-mono text-xs font-medium text-slate-400 tabular-nums" data-i18n="edu_3_period">
+                            2024 – 2025
+                          </span>
+                          <span class="font-mono text-[11px] text-slate-400" data-i18n="edu_3_location">
+                            CPGE · Recherche
+                          </span>
+                        </div>
+                        <h4 class="mt-2 text-base font-semibold tracking-tight text-slate-50" data-i18n="edu_3_school">
+                          Projet de recherche TIPE (CPGE)
+                        </h4>
+                        <p class="mt-1 text-sm font-medium text-slate-300" data-i18n="edu_3_degree">
+                          « Production d'énergie électrique par fusion nucléaire contrôlée »
+                        </p>
+                        <p class="mt-2.5 text-sm leading-relaxed text-slate-400" data-i18n="edu_3_details">
+                          Étude scientifique approfondie portant sur le confinement magnétique, la physique des plasmas et le bilan énergétique.
+                        </p>
+                      </article>
+                    </li>
+                  </ol>
+                </div>
+              </div>
 
-                <!-- Polyprimaire -->
-                <li class="relative">
-                  <span
-                    class="absolute top-6 -left-6 flex h-[11px] w-[11px] items-center justify-center rounded-full border border-slate-500 bg-canvas"
-                    aria-hidden="true"
-                  ></span>
-                  <article class="rounded-xl border border-line bg-surface p-5">
-                    <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                      <span class="font-mono text-xs font-medium text-slate-400 tabular-nums" data-i18n="exp_3_period">
-                        2025 – 2026
-                      </span>
-                      <span class="font-mono text-[11px] text-slate-400" data-i18n="exp_3_org">
-                        Polytech Grenoble
-                      </span>
-                    </div>
-                    <h4 class="mt-2 text-base font-semibold tracking-tight text-slate-50" data-i18n="exp_3_title">
-                      Projet Polyprimaire
-                    </h4>
-                    <p class="mt-2 text-sm leading-relaxed text-slate-400" data-i18n="exp_3_desc">
-                      Conception en équipe de 7 de scripts d'acquisition capteurs sur robots mBot Ranger (Arduino/mBlock) et animation d'ateliers d'initiation à la robotique en école primaire.
-                    </p>
-                  </article>
-                </li>
-              </ol>
-            </div>
-          </div>
-        </div>
+              <!-- Colonne 2 : Expériences & Engagements -->
+              <div class="reveal" data-reveal-delay="60">
+                <div class="flex items-baseline justify-between gap-2 pb-4 border-b border-line/80">
+                  <h3 class="text-base font-semibold tracking-tight text-slate-100" data-i18n="col_exp_heading">
+                    Expériences &amp; Engagements
+                  </h3>
+                  <span class="font-mono text-[11px] text-plasma tabular-nums">04B</span>
+                </div>
 
-        <!-- Encart compact : Langues & Centres d'intérêt -->
-        <div class="reveal mt-10 rounded-xl border border-line bg-surface p-6" data-reveal-delay="80">
-          <div class="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-line/80">
-            <h3 class="font-mono text-xs font-medium text-plasma" data-i18n="extra_heading">
-              Langues &amp; Centres d'intérêt
-            </h3>
-            <span class="font-mono text-[11px] text-slate-400" data-i18n="extra_meta">
-              Profil complémentaire
-            </span>
-          </div>
+                <div class="relative mt-6 pl-6">
+                  <div class="pointer-events-none absolute top-2 bottom-2 left-[5px] w-px bg-line" aria-hidden="true"></div>
 
-          <div class="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2">
-            <!-- Langues -->
-            <div>
-              <p class="font-mono text-xs font-medium text-slate-300" data-i18n="extra_lang_label">
-                Langues
-              </p>
-              <div class="mt-2.5 flex flex-wrap gap-2">
-                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="extra_lang_fr">
-                  Français — langue maternelle
-                </span>
-                <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="extra_lang_en">
-                  Anglais — B2 (préparation TOEIC)
-                </span>
+                  <ol class="space-y-5">
+                    <!-- Superbagnères -->
+                    <li class="relative">
+                      <span
+                        class="absolute top-6 -left-6 flex h-[11px] w-[11px] items-center justify-center rounded-full border border-plasma bg-canvas"
+                        aria-hidden="true"
+                      ></span>
+                      <article class="rounded border border-line bg-surface p-5">
+                        <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                          <span class="font-mono text-xs font-medium text-plasma tabular-nums" data-i18n="exp_1_period">
+                            Juil. – Août 2026
+                          </span>
+                          <span class="font-mono text-[11px] text-slate-400" data-i18n="exp_1_org">
+                            Village Club de Superbagnères, Luchon
+                          </span>
+                        </div>
+                        <h4 class="mt-2 text-base font-semibold tracking-tight text-slate-50" data-i18n="exp_1_title">
+                          Serveur polyvalent (saisonnier)
+                        </h4>
+                        <p class="mt-2 text-sm leading-relaxed text-slate-400" data-i18n="exp_1_desc">
+                          Gestion d'un service de restauration à forte cadence en équipe, rigueur, organisation et sang-froid lors des pics d'activité.
+                        </p>
+                      </article>
+                    </li>
+
+                    <!-- Ambassadeur JPO Polytech Grenoble -->
+                    <li class="relative">
+                      <span
+                        class="absolute top-6 -left-6 flex h-[11px] w-[11px] items-center justify-center rounded-full border border-slate-500 bg-canvas"
+                        aria-hidden="true"
+                      ></span>
+                      <article class="rounded border border-line bg-surface p-5">
+                        <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                          <span class="font-mono text-xs font-medium text-slate-400 tabular-nums" data-i18n="exp_jpo_period">
+                            Fév. – Avril 2026
+                          </span>
+                          <span class="font-mono text-[11px] text-slate-400" data-i18n="exp_jpo_org">
+                            Polytech Grenoble — Grenoble INP
+                          </span>
+                        </div>
+                        <h4 class="mt-2 text-base font-semibold tracking-tight text-slate-50" data-i18n="exp_jpo_title">
+                          Étudiant associé — Journées Portes Ouvertes (IESE)
+                        </h4>
+                        <p class="mt-2 text-sm leading-relaxed text-slate-400" data-i18n="exp_jpo_desc">
+                          Représentation du département systèmes embarqués (IESE), démonstration de prototypes matériels et orientation des futurs élèves-ingénieurs et de leurs familles.
+                        </p>
+                      </article>
+                    </li>
+
+                    <!-- Complétude -->
+                    <li class="relative">
+                      <span
+                        class="absolute top-6 -left-6 flex h-[11px] w-[11px] items-center justify-center rounded-full border border-slate-500 bg-canvas"
+                        aria-hidden="true"
+                      ></span>
+                      <article class="rounded border border-line bg-surface p-5">
+                        <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                          <span class="font-mono text-xs font-medium text-slate-400 tabular-nums" data-i18n="exp_2_period">
+                            Janv. – Avril 2026
+                          </span>
+                          <span class="font-mono text-[11px] text-slate-400" data-i18n="exp_2_org">
+                            Complétude, Grenoble
+                          </span>
+                        </div>
+                        <h4 class="mt-2 text-base font-semibold tracking-tight text-slate-50" data-i18n="exp_2_title">
+                          Professeur particulier (Maths &amp; Physique)
+                        </h4>
+                        <p class="mt-2 text-sm leading-relaxed text-slate-400" data-i18n="exp_2_desc">
+                          Accompagnement académique individualisé, méthodologie de résolution de problèmes et préparation aux examens.
+                        </p>
+                      </article>
+                    </li>
+
+                    <!-- Polyprimaire -->
+                    <li class="relative">
+                      <span
+                        class="absolute top-6 -left-6 flex h-[11px] w-[11px] items-center justify-center rounded-full border border-slate-500 bg-canvas"
+                        aria-hidden="true"
+                      ></span>
+                      <article class="rounded border border-line bg-surface p-5">
+                        <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                          <span class="font-mono text-xs font-medium text-slate-400 tabular-nums" data-i18n="exp_3_period">
+                            2025 – 2026
+                          </span>
+                          <span class="font-mono text-[11px] text-slate-400" data-i18n="exp_3_org">
+                            Polytech Grenoble
+                          </span>
+                        </div>
+                        <h4 class="mt-2 text-base font-semibold tracking-tight text-slate-50" data-i18n="exp_3_title">
+                          Projet Polyprimaire
+                        </h4>
+                        <p class="mt-2 text-sm leading-relaxed text-slate-400" data-i18n="exp_3_desc">
+                          Conception en équipe de 7 de scripts d'acquisition capteurs sur robots mBot Ranger (Arduino/mBlock) et animation d'ateliers d'initiation à la robotique en école primaire.
+                        </p>
+                      </article>
+                    </li>
+                  </ol>
+                </div>
               </div>
             </div>
 
-            <!-- Centres d'intérêt -->
-            <div>
-              <p class="font-mono text-xs font-medium text-slate-300" data-i18n="extra_interests_label">
-                Centres d'intérêt
-              </p>
-              <p class="mt-2.5 text-sm leading-relaxed text-slate-400" data-i18n="extra_interests_text">
-                Veille scientifique sur la fusion nucléaire (revues Nuclear Fusion et Fusion Engineering and Design), basketball, philosophie, cuisine.
-              </p>
+            <!-- Encart compact : Langues & Centres d'intérêt -->
+            <div class="reveal mt-10 rounded border border-line bg-surface p-6" data-reveal-delay="80">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-line/80">
+                <h3 class="font-mono text-xs font-medium text-plasma" data-i18n="extra_heading">
+                  Langues &amp; Centres d'intérêt
+                </h3>
+                <span class="font-mono text-[11px] text-slate-400" data-i18n="extra_meta">
+                  Profil complémentaire
+                </span>
+              </div>
+
+              <div class="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2">
+                <!-- Langues -->
+                <div>
+                  <p class="font-mono text-xs font-medium text-slate-300" data-i18n="extra_lang_label">
+                    Langues
+                  </p>
+                  <div class="mt-2.5 flex flex-wrap gap-2">
+                    <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="extra_lang_fr">
+                      Français — langue maternelle
+                    </span>
+                    <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="extra_lang_en">
+                      Anglais — B2 (préparation TOEIC)
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Centres d'intérêt -->
+                <div>
+                  <p class="font-mono text-xs font-medium text-slate-300" data-i18n="extra_interests_label">
+                    Centres d'intérêt
+                  </p>
+                  <p class="mt-2.5 text-sm leading-relaxed text-slate-400" data-i18n="extra_interests_text">
+                    Veille scientifique sur la fusion nucléaire (revues Nuclear Fusion et Fusion Engineering and Design), basketball, philosophie, cuisine.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -1077,159 +1764,162 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 04 : CONTACT (Disponibilité 2027, Coordonnées & Liens)         -->
+    <!-- SECTION 05 : CONTACT (Mise en page asymétrique Rail + Coordonnées)     -->
     <!-- ===================================================================== -->
     <section id="contact" class="scroll-mt-16 py-20 sm:py-24">
-      <div class="mx-auto max-w-5xl px-6">
-        <div class="reveal flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-          <div class="flex items-baseline gap-3">
-            <span class="font-mono text-sm font-medium text-plasma tabular-nums">04.</span>
-            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-50" data-i18n="sec_contact_title">
+      <div class="rd-container">
+        <div class="rd-editorial-split">
+          <!-- Rail éditorial gauche -->
+          <div class="reveal rd-rail-sticky">
+            <span class="rd-section-signet">§ 05 · CORRESPONDANCE</span>
+            <h2 class="mt-3 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-50" data-i18n="sec_contact_title">
               Contact
             </h2>
+            <p class="mt-3 text-sm leading-relaxed text-slate-400" data-i18n="sec_contact_desc">
+              Ouvert aux échanges concernant un stage ingénieur, une alternance ou un projet technique en embarqué, instrumentation ou simulation scientifique.
+            </p>
+            <p class="rd-rail-rule font-mono text-[11px] text-slate-400 leading-relaxed" data-i18n="sec_contact_meta">
+              Saint-Martin-d'Hères / Grenoble, France · Mobilité France &amp; International
+            </p>
           </div>
-          <p class="font-mono text-xs text-slate-400" data-i18n="sec_contact_meta">
-            Saint-Martin-d'Hères / Grenoble, France · Mobilité France &amp; International
-          </p>
-        </div>
 
-        <p class="mt-3 max-w-2xl text-sm sm:text-[15px] leading-relaxed text-slate-400" data-i18n="sec_contact_desc">
-          Ouvert aux échanges concernant un stage ingénieur, une alternance ou un projet technique en embarqué, instrumentation ou simulation scientifique.
-        </p>
-
-        <!-- Bandeau de disponibilité clair -->
-        <div class="reveal mt-8 rounded-xl border border-line bg-surface px-6 py-5">
-          <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <span class="font-mono text-xs font-medium text-plasma" data-i18n="contact_avail_label">
-              Disponibilité 2027
-            </span>
-            <span class="font-mono text-xs text-slate-400 tabular-nums" data-i18n="contact_avail_scope">
-              Embarqué · Instrumentation · Simulation scientifique
-            </span>
-          </div>
-          <p class="mt-2 text-base font-medium text-slate-100" data-i18n="contact_avail_text">
-            Disponible pour un stage ingénieur de 3 mois (mai/juin 2027) et une alternance (septembre 2027) — Grenoble / France / International
-          </p>
-        </div>
-
-        <!-- Bloc Coordonnées : Email copiable + Localisation -->
-        <div class="reveal mt-6 rounded-xl border border-line bg-surface p-6" data-reveal-delay="40">
-          <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div class="min-w-0">
-              <p class="font-mono text-xs text-slate-400" data-i18n="contact_email_label">
-                Adresse email universitaire
+          <!-- Colonne droite : Disponibilité, Email & Réseaux -->
+          <div>
+            <!-- Bandeau de disponibilité clair -->
+            <div class="reveal rounded border border-line bg-surface px-6 py-5">
+              <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <span class="font-mono text-xs font-medium text-plasma" data-i18n="contact_avail_label">
+                  Disponibilité 2027
+                </span>
+                <span class="font-mono text-xs text-slate-400 tabular-nums" data-i18n="contact_avail_scope">
+                  Embarqué · Instrumentation · Simulation scientifique
+                </span>
+              </div>
+              <p class="mt-2 text-base font-medium text-slate-100" data-i18n="contact_avail_text">
+                Disponible pour un stage ingénieur de 3 mois (mai/juin 2027) et une alternance (septembre 2027) — Grenoble / France / International
               </p>
-              <a
-                href="mailto:bassirima.sanogo@etu.univ-grenoble-alpes.fr"
-                class="mt-1.5 inline-flex items-center gap-2.5 font-mono text-[13px] sm:text-[15px] font-medium text-slate-50 transition-colors duration-150 hover:text-plasma focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma rounded [overflow-wrap:anywhere]"
-              >
-                <svg class="h-5 w-5 shrink-0 text-plasma" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect width="20" height="16" x="2" y="4" rx="2" />
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </div>
+
+            <!-- Bloc Coordonnées : Email copiable + Localisation -->
+            <div class="reveal mt-6 rounded border border-line bg-surface p-6" data-reveal-delay="40">
+              <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                <div class="min-w-0">
+                  <p class="font-mono text-xs text-slate-400" data-i18n="contact_email_label">
+                    Adresse email universitaire
+                  </p>
+                  <a
+                    href="mailto:bassirima.sanogo@etu.univ-grenoble-alpes.fr"
+                    class="mt-1.5 inline-flex items-center gap-2.5 font-mono text-[13px] sm:text-[15px] font-medium text-slate-50 transition-colors duration-150 hover:text-plasma focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma rounded [overflow-wrap:anywhere]"
+                  >
+                    <svg class="h-5 w-5 shrink-0 text-plasma" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="20" height="16" x="2" y="4" rx="2" />
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                    </svg>
+                    <span>bassirima.sanogo@<wbr />etu.univ-grenoble-alpes.fr</span>
+                  </a>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 shrink-0">
+                  <a
+                    href="mailto:bassirima.sanogo@etu.univ-grenoble-alpes.fr"
+                    class="inline-flex min-h-[42px] items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded bg-plasma px-4 py-2.5 text-sm font-semibold text-canvas transition-colors duration-150 hover:bg-plasma-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                  >
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m22 2-7 20-4-9-9-4Z" />
+                      <path d="M22 2 11 13" />
+                    </svg>
+                    <span data-i18n="contact_send_email">Envoyer un email</span>
+                  </a>
+
+                  <button
+                    id="copy-email-btn"
+                    type="button"
+                    data-email="bassirima.sanogo@etu.univ-grenoble-alpes.fr"
+                    class="inline-flex min-h-[42px] items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded border border-line bg-canvas px-4 py-2.5 font-mono text-xs font-medium text-slate-200 transition-colors duration-150 hover:border-plasma/60 hover:text-plasma focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                  >
+                    <svg id="icon-copy-default" class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                    </svg>
+                    <svg id="icon-copy-check" class="hidden h-4 w-4 shrink-0 text-plasma" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span id="copy-email-label" data-i18n="contact_copy_email">Copier</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="mt-5 flex flex-wrap items-center gap-2.5 border-t border-line/80 pt-4 font-mono text-xs text-slate-400">
+                <svg class="h-4 w-4 shrink-0 text-plasma" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
                 </svg>
-                <span>bassirima.sanogo@<wbr />etu.univ-grenoble-alpes.fr</span>
+                <span class="text-slate-400" data-i18n="contact_location_label">Localisation :</span>
+                <span class="text-slate-200" data-i18n="contact_location_value">Saint-Martin-d'Hères / Grenoble, France</span>
+              </div>
+
+              <p id="copy-email-status" class="sr-only" aria-live="polite"></p>
+            </div>
+
+            <!-- Liens directs : LinkedIn & GitHub -->
+            <div class="reveal mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2" data-reveal-delay="80">
+              <!-- LinkedIn -->
+              <a
+                href="https://www.linkedin.com/in/sanogo-bassirima-942b122b3"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group flex min-h-[64px] items-center justify-between gap-4 rounded border border-line bg-surface px-5 py-4 transition-colors duration-150 hover:border-plasma/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma"
+              >
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <svg class="h-5 w-5 shrink-0 text-slate-300 transition-colors group-hover:text-plasma" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                  </svg>
+                  <div class="min-w-0">
+                    <p class="text-sm font-semibold text-slate-100 group-hover:text-plasma transition-colors">
+                      LinkedIn
+                    </p>
+                    <p class="truncate font-mono text-[11px] text-slate-400">
+                      in/sanogo-bassirima-942b122b3
+                    </p>
+                  </div>
+                </div>
+                <span class="font-mono text-xs text-slate-400 transition-colors group-hover:text-plasma" aria-hidden="true">↗</span>
+              </a>
+
+              <!-- GitHub -->
+              <a
+                href="https://github.com/thestf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group flex min-h-[64px] items-center justify-between gap-4 rounded border border-line bg-surface px-5 py-4 transition-colors duration-150 hover:border-plasma/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma"
+              >
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <svg class="h-5 w-5 shrink-0 text-slate-300 transition-colors group-hover:text-plasma" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+                  </svg>
+                  <div class="min-w-0">
+                    <p class="text-sm font-semibold text-slate-100 group-hover:text-plasma transition-colors">
+                      GitHub
+                    </p>
+                    <p class="truncate font-mono text-[11px] text-slate-400">
+                      github.com/thestf
+                    </p>
+                  </div>
+                </div>
+                <span class="font-mono text-xs text-slate-400 transition-colors group-hover:text-plasma" aria-hidden="true">↗</span>
               </a>
             </div>
-
-            <div class="flex flex-wrap items-center gap-3 shrink-0">
-              <a
-                href="mailto:bassirima.sanogo@etu.univ-grenoble-alpes.fr"
-                class="inline-flex min-h-[42px] items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-lg bg-plasma px-4 py-2.5 text-sm font-semibold text-canvas transition-colors duration-150 hover:bg-plasma-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-              >
-                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="m22 2-7 20-4-9-9-4Z" />
-                  <path d="M22 2 11 13" />
-                </svg>
-                <span data-i18n="contact_send_email">Envoyer un email</span>
-              </a>
-
-              <button
-                id="copy-email-btn"
-                type="button"
-                data-email="bassirima.sanogo@etu.univ-grenoble-alpes.fr"
-                class="inline-flex min-h-[42px] items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-lg border border-line bg-canvas px-4 py-2.5 font-mono text-xs font-medium text-slate-200 transition-colors duration-150 hover:border-plasma/60 hover:text-plasma focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-              >
-                <svg id="icon-copy-default" class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-                </svg>
-                <svg id="icon-copy-check" class="hidden h-4 w-4 shrink-0 text-plasma" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span id="copy-email-label" data-i18n="contact_copy_email">Copier</span>
-              </button>
-            </div>
           </div>
-
-          <div class="mt-5 flex flex-wrap items-center gap-2.5 border-t border-line/80 pt-4 font-mono text-xs text-slate-400">
-            <svg class="h-4 w-4 shrink-0 text-plasma" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-              <circle cx="12" cy="10" r="3" />
-            </svg>
-            <span class="text-slate-400" data-i18n="contact_location_label">Localisation :</span>
-            <span class="text-slate-200" data-i18n="contact_location_value">Saint-Martin-d'Hères / Grenoble, France</span>
-          </div>
-
-          <p id="copy-email-status" class="sr-only" aria-live="polite"></p>
-        </div>
-
-        <!-- Liens directs : LinkedIn & GitHub -->
-        <div class="reveal mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2" data-reveal-delay="80">
-          <!-- LinkedIn -->
-          <a
-            href="https://www.linkedin.com/in/sanogo-bassirima-942b122b3"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group flex min-h-[64px] items-center justify-between gap-4 rounded-xl border border-line bg-surface px-5 py-4 transition-colors duration-150 hover:border-plasma/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma"
-          >
-            <div class="flex items-center gap-3.5 min-w-0">
-              <svg class="h-5 w-5 shrink-0 text-slate-300 transition-colors group-hover:text-plasma" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
-              </svg>
-              <div class="min-w-0">
-                <p class="text-sm font-semibold text-slate-100 group-hover:text-plasma transition-colors">
-                  LinkedIn
-                </p>
-                <p class="truncate font-mono text-[11px] text-slate-400">
-                  in/sanogo-bassirima-942b122b3
-                </p>
-              </div>
-            </div>
-            <span class="font-mono text-xs text-slate-400 transition-colors group-hover:text-plasma" aria-hidden="true">↗</span>
-          </a>
-
-          <!-- GitHub -->
-          <a
-            href="https://github.com/thestf"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group flex min-h-[64px] items-center justify-between gap-4 rounded-xl border border-line bg-surface px-5 py-4 transition-colors duration-150 hover:border-plasma/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma"
-          >
-            <div class="flex items-center gap-3.5 min-w-0">
-              <svg class="h-5 w-5 shrink-0 text-slate-300 transition-colors group-hover:text-plasma" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
-              </svg>
-              <div class="min-w-0">
-                <p class="text-sm font-semibold text-slate-100 group-hover:text-plasma transition-colors">
-                  GitHub
-                </p>
-                <p class="truncate font-mono text-[11px] text-slate-400">
-                  github.com/thestf
-                </p>
-              </div>
-            </div>
-            <span class="font-mono text-xs text-slate-400 transition-colors group-hover:text-plasma" aria-hidden="true">↗</span>
-          </a>
         </div>
       </div>
     </section>
   </main>
 
   <!-- ===================================================================== -->
-  <!-- FOOTER SOBRE AVEC RAPPEL D'ICÔNES                                     -->
+  <!-- FOOTER SOBRE ÉDITORIAL                                                -->
   <!-- ===================================================================== -->
   <footer class="border-t border-line py-10">
-    <div class="mx-auto flex max-w-5xl flex-col gap-5 px-6 sm:flex-row sm:items-center sm:justify-between">
+    <div class="rd-container flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
       <p class="font-mono text-xs text-slate-400">
         © <span id="footer-year" class="tabular-nums">2026</span> Bassirima Sanogo · <span data-i18n="footer_school">IESE3 — Polytech Grenoble</span>
       </p>
@@ -1509,29 +2199,84 @@
           lang_switch_aria: 'Sélection de la langue',
           menu_open_aria: 'Ouvrir le menu de navigation',
           menu_close_aria: 'Fermer le menu de navigation',
+          nav_approach: 'Démarche',
           nav_projects: 'Projets',
           nav_skills: 'Compétences',
           nav_background: 'Parcours',
           nav_contact: 'Contact',
+          hero_dossier_tag: "CAHIER D'INGÉNIERIE & R&D · ÉD. 2026–2027",
           hero_affiliation: 'IESE3 — Polytech Grenoble',
           hero_location: "Saint-Martin-d'Hères / Grenoble, France",
-          hero_role: 'Élève-ingénieur en Systèmes Embarqués & Instrumentation',
+          hero_role: 'Élève-ingénieur en Informatique et Électronique des Systèmes Embarqués',
           hero_bio:
-            "Solide formation analytique (CPGE MPSI/MP) et pratique terrain en C bare-metal et Assembleur ARM sur STM32, électronique analogique, RF (434 MHz, NanoVNA, RTL-SDR) et de puissance, automatique & API Siemens S7-1500, simulation numérique et Deep Reinforcement Learning (PyTorch). Passionné par les systèmes temps réel, l'instrumentation scientifique et la recherche sur la fusion nucléaire.",
+            "De la prépa MPSI/MP à l'embarqué bas niveau : j'écris du C bare-metal et de l'Assembleur ARM sur STM32, et je conçois aussi bien des circuits analogiques/RF (434 MHz, NanoVNA, RTL-SDR) que des simulations numériques ou des agents RL sous PyTorch (avec un pied dans l'automatique industrielle, Siemens S7-1500). Je vise les systèmes temps réel et l'instrumentation scientifique, en particulier pour la recherche sur la fusion nucléaire.",
           hero_status_label: 'Disponibilité 2027',
           hero_status_body:
             'Recherche un stage ingénieur de 3 mois (mai/juin 2027) et une alternance (septembre 2027).',
-          cta_projects: 'Voir mes projets',
+          cta_projects: 'Explorer mes travaux',
           cta_cv: 'Télécharger mon CV',
           cta_contact: 'Me contacter',
+          cta_manifesto: 'Lire ma démarche',
           cta_cv_aria: 'Télécharger mon CV en français (PDF)',
           cv_badge: 'PDF · FR',
           cv_href: 'assets/CV_Bassirima_Sanogo_FR.pdf',
           cv_filename: 'CV_Bassirima_Sanogo_FR.pdf',
-          sec_projects_title: 'Projets',
+          hero_abstract_aria: 'Fiche de synthèse R&D',
+          hero_abstract_tag: 'ABSTRACT // PROFIL R&D',
+          hero_spec_1_k: "Spectre d'intervention",
+          hero_spec_1_v:
+            'Physique continue & RF (434 MHz) → Silicium STM32 Bare-Metal → Boucles d’asservissement & RL',
+          hero_spec_2_k: 'Discipline de conception',
+          hero_spec_2_v:
+            "C99/C11 strict (-Wall -Wextra -Werror) · Registres directs sans HAL opaque · Unités SI & budgets d'incertitudes",
+          hero_spec_3_k: 'Horizon scientifique',
+          hero_spec_3_v:
+            'Instrumentation temps réel, diagnostic plasma & contrôle pour la fusion nucléaire (Tokamak)',
+          hero_spec_4_k: 'Trajectoire',
+          hero_spec_4_v:
+            'CPGE MPSI/MP (Casablanca) → Grenoble INP · Polytech IESE · 11 prototypes & études documentés',
+          sec_approach_title: "Ma démarche d'ingénieur",
+          sec_approach_rail:
+            "Relier l'équation physique continue, le conditionnement analogique/RF, le registre microcontrôleur et la loi de commande au sein d'une même chaîne.",
+          sec_approach_index_1: 'I. Phénomène physique & SI',
+          sec_approach_index_2: 'II. Silicium sans boîte noire',
+          sec_approach_index_3: 'III. Cap Instrumentation & Fusion',
+          sec_approach_index_fig: '→ FIG. 00 : Cartographie interactive',
+          manifesto_quote:
+            "« Je ne sépare jamais la ligne de C du phénomène physique qu'elle gouverne : avant le registre, le timer ou l'interruption, il y a une impédance, une constante de temps, un rapport signal-bruit et un budget d'incertitude. »",
+          manifesto_author: "— Bassirima Sanogo · Note d'intention d'ingénierie",
+          manifesto_p1_title: 'La physique avant la ligne de code',
+          manifesto_p1_body:
+            "Deux ans de prépa MPSI/MP m'ont donné le réflexe de poser le modèle continu avant de discrétiser : onde stationnaire à 434 MHz, constante mécanique τ = 0,18 s, vitesse du son c(T) ou surfaces de flux ψ(R,Z). Un code embarqué n'a de sens que s'il respecte la physique qu'il mesure.",
+          manifesto_p1_foot: 'Ordres de grandeur · Unités SI · Hypothèses explicites',
+          manifesto_p2_title: 'La rigueur bare-metal sans boîte noire',
+          manifesto_p2_body:
+            "Sur STM32, j'aime descendre au niveau des registres (TIM, ADC, DMA circulaire, NVIC) et de l'Assembleur ARM Cortex-M en C99/C11 strict. Comprendre quel bit commute, éviter les boucles bloquantes et maîtriser l'empreinte mémoire est pour moi la base du temps réel critique.",
+          manifesto_p2_foot: 'Registres CMSIS · IRQ déterministes · -Wall -Wextra -Werror',
+          manifesto_p3_title: "Cap vers l'instrumentation & la fusion",
+          manifesto_p3_body:
+            "De mon TIPE sur le confinement magnétique à mon solveur C de transport dans un tokamak, un fil directeur relie mes travaux : mettre l'électronique d'acquisition, le calcul embarqué et l'automatique au service des grands instruments scientifiques et de l'énergie de fusion.",
+          manifesto_p3_foot: 'Diagnostic · Acquisition rapide · Contrôle plasma',
+          chain_fig_title: 'Cartographie système — « De la physique au silicium »',
+          chain_fig_hint:
+            'Cliquer sur un maillon (I → IV) pour inspecter les équations & projets liés',
+          chain_tablist_aria: 'Les quatre piliers de la physique au silicium',
+          chain_n1_title: 'Plasmas & Modélisation',
+          chain_n1_sub: 'Confinement magnétique, transport C, ondes & bilans SI',
+          chain_n2_title: 'Analogique, RF & PCB',
+          chain_n2_sub: 'Ligne Lecher, NanoVNA, AOP/MOSFET, Boost MPPT, KiCad 10',
+          chain_n3_title: 'Bare-Metal STM32 & ARM',
+          chain_n3_sub: 'C99/C11 registres, ASM Cortex-M, Timers PWM, I2C/UART',
+          chain_n4_title: 'Automatique, DSP & RL',
+          chain_n4_sub: 'Asservissement PID, FFT/IIR Tustin, S7-1500, Double DQN',
+          chain_loop_forward:
+            'Chaîne directe : Grandeur physique → Capteur & Adaptation RF/AOP → Échantillonnage ADC/DMA → Calcul temps réel',
+          chain_loop_feedback: '↺ Rétroaction : Loi de commande u(t) / PWM → Actionneur',
+          chain_linked_heading: 'Travaux & prototypes rattachés à ce maillon',
+          sec_projects_title: 'Projets & Études expérimentales',
           sec_projects_meta: 'Embarqué & PCB · RF & Puissance · Automatique · Simulation & IA',
           sec_projects_desc:
-            "Sélection de 11 réalisations techniques couvrant l'embarqué bare-metal, la CAO PCB, l'électronique RF et de puissance, l'automatique industrielle et la simulation numérique.",
+            "Sélection de 11 réalisations documentées — du solveur C de transport en tokamak aux prototypes STM32 bare-metal, cartes PCB KiCad, bancs RF 434 MHz et boucles d'asservissement.",
           filter_group_aria: 'Filtrer les projets par catégorie',
           filter_all: 'Tous',
           filter_embedded_pcb: 'Embarqué & PCB',
@@ -1540,8 +2285,9 @@
           filter_sim_ai_soft: 'Simulation, IA & Logiciel',
           projects_count_singular: 'projet',
           projects_count_plural: 'projets',
-          projects_featured_heading: 'Projets Phares',
-          projects_other_heading: 'Autres Projets & Travaux Techniques',
+          projects_featured_heading: 'Dossiers Phares',
+          projects_other_heading: "Autres Prototypes, Bancs d'Essai & Logiciels",
+          lead_feature_eyebrow: 'DOSSIER PHARE // PLANCHE R&D',
           diagram_tokamak_label: 'Maillage R×Z & surfaces de flux ψ',
           diagram_rf_lecher_label: 'TX-SAW 434 MHz → Transfo 1:9 → Ligne de Lecher (Zc ≈ 390 Ω)',
           diagram_boost_mppt_label: 'PV 5 W → Hacheur Boost CCM (10 mH, IRF1104) & courbe MPPT',
@@ -1679,29 +2425,84 @@
           lang_switch_aria: 'Language selector',
           menu_open_aria: 'Open navigation menu',
           menu_close_aria: 'Close navigation menu',
+          nav_approach: 'Approach',
           nav_projects: 'Projects',
           nav_skills: 'Skills',
           nav_background: 'Background',
           nav_contact: 'Contact',
+          hero_dossier_tag: 'ENGINEERING & R&D MONOGRAPH · ED. 2026–2027',
           hero_affiliation: 'IESE3 — Polytech Grenoble',
           hero_location: "Saint-Martin-d'Hères / Grenoble, France",
-          hero_role: 'Embedded Systems & Instrumentation Engineering Student',
+          hero_role: 'Computer Science & Embedded Electronics Engineering Student',
           hero_bio:
-            'Strong analytical background (CPGE MPSI/MP) paired with hands-on experience in bare-metal C and ARM Assembly on STM32, analog, RF (434 MHz, NanoVNA, RTL-SDR) and power electronics, industrial control & Siemens S7-1500 PLCs, numerical simulation, and Deep Reinforcement Learning (PyTorch). Passionate about real-time systems, scientific instrumentation, and nuclear fusion research.',
+            'From intensive MPSI/MP preparatory classes to low-level embedded engineering: I write register-level bare-metal C and ARM Assembly on STM32, and design analog/RF circuits (434 MHz, NanoVNA, RTL-SDR) alongside numerical solvers and PyTorch RL agents (with hands-on industrial PLC experience on Siemens S7-1500). My focus is real-time systems and scientific instrumentation, particularly for nuclear fusion research.',
           hero_status_label: '2027 Availability',
           hero_status_body:
             'Seeking a 3-month engineering internship (May/June 2027) and an apprenticeship (September 2027).',
-          cta_projects: 'View Projects',
+          cta_projects: 'Explore my work',
           cta_cv: 'Download Resume',
           cta_contact: 'Contact Me',
+          cta_manifesto: 'Read my approach',
           cta_cv_aria: 'Download Resume in English (PDF)',
           cv_badge: 'PDF · EN',
           cv_href: 'assets/CV_Bassirima_Sanogo_EN.pdf',
           cv_filename: 'CV_Bassirima_Sanogo_EN.pdf',
-          sec_projects_title: 'Projects',
+          hero_abstract_aria: 'R&D Profile Abstract',
+          hero_abstract_tag: 'ABSTRACT // R&D PROFILE',
+          hero_spec_1_k: 'Engineering Span',
+          hero_spec_1_v:
+            'Continuous Physics & 434 MHz RF → Bare-Metal STM32 Silicon → Closed-Loop Control & RL',
+          hero_spec_2_k: 'Design Discipline',
+          hero_spec_2_v:
+            'Strict C99/C11 (-Wall -Wextra -Werror) · Direct registers without opaque HALs · SI units & uncertainty budgets',
+          hero_spec_3_k: 'Scientific Horizon',
+          hero_spec_3_v:
+            'Real-time instrumentation, plasma diagnostics & control for nuclear fusion (Tokamak)',
+          hero_spec_4_k: 'Trajectory',
+          hero_spec_4_v:
+            'CPGE MPSI/MP (Casablanca) → Grenoble INP · Polytech IESE · 11 documented prototypes & studies',
+          sec_approach_title: 'Engineering Philosophy',
+          sec_approach_rail:
+            'Bridging continuous physical equations, analog/RF conditioning, microcontroller registers, and control laws as one unified chain.',
+          sec_approach_index_1: 'I. Physical model & SI units',
+          sec_approach_index_2: 'II. Black-box-free silicon',
+          sec_approach_index_3: 'III. Instrumentation & Fusion',
+          sec_approach_index_fig: '→ FIG. 00: Interactive system map',
+          manifesto_quote:
+            '"I never separate a line of C code from the physical phenomenon it governs: before any register, timer, or interrupt, there is an impedance, a time constant, a signal-to-noise ratio, and an uncertainty budget."',
+          manifesto_author: '— Bassirima Sanogo · Engineering Statement',
+          manifesto_p1_title: 'Physics before the first line of code',
+          manifesto_p1_body:
+            'Two years of MPSI/MP preparatory classes trained me to write the continuous model before discretizing: 434 MHz standing waves, mechanical time constant τ = 0.18 s, speed of sound c(T), or magnetic flux surfaces ψ(R,Z). Firmware is only valid if it honors the physics it measures.',
+          manifesto_p1_foot: 'Orders of magnitude · SI units · Explicit assumptions',
+          manifesto_p2_title: 'Bare-metal rigor without black boxes',
+          manifesto_p2_body:
+            'On STM32, I work directly at the register level (TIM, ADC, circular DMA, NVIC) and ARM Cortex-M Assembly in strict C99/C11. Knowing exactly which bit toggles, avoiding blocking loops, and controlling memory layout is the foundation of dependable real-time systems.',
+          manifesto_p2_foot: 'CMSIS registers · Deterministic IRQs · -Wall -Wextra -Werror',
+          manifesto_p3_title: 'Aiming for instrumentation & fusion',
+          manifesto_p3_body:
+            'From my TIPE research on magnetic confinement to my C tokamak transport solver, one thread connects my work: putting front-end electronics, deterministic embedded computing, and control theory to work for scientific instruments and fusion energy.',
+          manifesto_p3_foot: 'Diagnostics · Fast acquisition · Plasma control',
+          chain_fig_title: 'System Map — "From Physics to Silicon"',
+          chain_fig_hint:
+            'Select any stage (I → IV) to inspect key equations & linked prototypes',
+          chain_tablist_aria: 'The four stages from physics to silicon',
+          chain_n1_title: 'Plasmas & Modeling',
+          chain_n1_sub: 'Magnetic confinement, C transport, waves & SI balances',
+          chain_n2_title: 'Analog, RF & PCB',
+          chain_n2_sub: 'Lecher line, NanoVNA, Op-Amp/MOSFET, Boost MPPT, KiCad 10',
+          chain_n3_title: 'Bare-Metal STM32 & ARM',
+          chain_n3_sub: 'Register C99/C11, Cortex-M ASM, PWM Timers, I2C/UART',
+          chain_n4_title: 'Control, DSP & RL',
+          chain_n4_sub: 'PID servo loops, FFT/IIR Tustin, S7-1500, Double DQN',
+          chain_loop_forward:
+            'Forward path: Physical quantity → Sensor & RF/Op-Amp front-end → ADC/DMA sampling → Real-time compute',
+          chain_loop_feedback: '↺ Feedback: Control law u(t) / PWM → Actuator',
+          chain_linked_heading: 'Prototypes & studies anchored at this stage',
+          sec_projects_title: 'Projects & Experimental Studies',
           sec_projects_meta: 'Embedded & PCB · RF & Power · Control · Simulation & AI',
           sec_projects_desc:
-            '11 selected engineering projects spanning bare-metal embedded firmware, PCB design, RF & power electronics, industrial control, and numerical simulation.',
+            '11 documented engineering works—from a C tokamak transport solver to bare-metal STM32 instruments, 2-layer KiCad PCBs, 434 MHz RF benches, and closed-loop control systems.',
           filter_group_aria: 'Filter projects by category',
           filter_all: 'All',
           filter_embedded_pcb: 'Embedded & PCB',
@@ -1710,8 +2511,9 @@
           filter_sim_ai_soft: 'Simulation, AI & Software',
           projects_count_singular: 'project',
           projects_count_plural: 'projects',
-          projects_featured_heading: 'Featured Projects',
-          projects_other_heading: 'Other Projects & Technical Work',
+          projects_featured_heading: 'Lead Dossiers',
+          projects_other_heading: 'Additional Prototypes, Bench Studies & Software',
+          lead_feature_eyebrow: 'LEAD DOSSIER // R&D PLATE',
           diagram_tokamak_label: 'R×Z mesh mask & ψ magnetic flux surfaces',
           diagram_rf_lecher_label: '434 MHz TX-SAW → 1:9 Xfmr → Lecher Line (Zc ≈ 390 Ω)',
           diagram_boost_mppt_label: '5 W PV → CCM Boost (10 mH, IRF1104) & MPPT P-V curve',
@@ -1926,8 +2728,9 @@
         // Met à jour le libellé ARIA du bouton menu mobile selon son état actuel
         updateMenuAriaLabel();
 
-        // Synchronise les cartes projets et la modale ouverte si nécessaire (en conservant la slide active)
+        // Synchronise les cartes projets, la cartographie système et la modale ouverte si nécessaire
         renderProjects();
+        renderSignalChainInspector();
         if (openProjectId) {
           populateModal(openProjectId, true);
         }
@@ -1995,7 +2798,7 @@
       /* -------------------------------------------------------------------
          3. Scroll-Spy déterministe sur les sections (incluant bas de page)
       ------------------------------------------------------------------- */
-      const sectionIds = ['projets', 'competences', 'parcours', 'contact'];
+      const sectionIds = ['demarche', 'projets', 'competences', 'parcours', 'contact'];
       const navLinks = Array.from(document.querySelectorAll('[data-nav-link]'));
       let scrollSpyTicking = false;
 
@@ -2618,9 +3421,9 @@
               architecture:
                 'Architecture C11 modulaire en 5 fichiers (grille.c, logique.c, plateau.c, amani.c, click.c) à rendu vectoriel SDL2 100 % procédural sans textures externes, compilée via Makefile (-Wall -Wextra -Werror).',
               challenge:
-                'Coordonner la machine à états tour par tour, les hitboxes souris 33×33 px avec anti-chevauchement quadrantal, la surbrillance des pions jouables et la fonction de score tactique de l’IA (+100 sortie, +80 capture, +50 case étoile, -20 menace).',
+                "Coordonner en équipe de 3 (revues croisées par Merge Requests GitLab) la machine à états tour par tour, les hitboxes souris 33×33 px et le moteur heuristique IA séparant circuit et escalier protégé (+120 arrivée exacte, +100 sortie, +80 capture, +60 escalier, +50 étoile, -20 menace).",
               validation:
-                'Compilation stricte vérifiée automatiquement par GitHub Actions CI et validation complète des scénarios (0 à 4 joueurs humains, collisions, cases immunisées et escaliers finaux).',
+                'Compilation stricte (-Wall -Wextra -Werror) sous AddressSanitizer/UBSan, pipeline GitHub Actions CI et validation complète des scénarios (0 à 4 joueurs humains, simulation intégrale 4 IA).',
             },
             en: {
               context:
@@ -2628,9 +3431,9 @@
               architecture:
                 '5-module C11 architecture (grille.c, logique.c, plateau.c, amani.c, click.c) using 100% procedural SDL2 vector rendering with zero external textures, built via Makefile (-Wall -Wextra -Werror).',
               challenge:
-                'Coordinate a deterministic turn state machine, 33×33 px mouse hitboxes with quadrant anti-overlap offsets, legal-token highlighting, and tactical AI scoring (+100 exit, +80 capture, +50 safe star, -20 threat).',
+                'Coordinate in a 3-student team (peer-reviewed GitLab Merge Requests) the turn state machine, 33×33 px quadrant hitboxes, and tactical AI scoring separating main track and safe home ladder (+120 exact finish, +100 exit, +80 capture, +60 ladder, +50 safe star, -20 threat).',
               validation:
-                'Strict zero-warning build verified automatically via GitHub Actions CI across full game scenarios (0 to 4 human players, captures, safe squares, and home ladders).',
+                'Strict zero-warning C11 build verified under AddressSanitizer/UBSan and GitHub Actions CI across full game scenarios (0 to 4 human players, full 4-AI match simulation).',
             },
           },
         },
@@ -3173,7 +3976,7 @@
       function createTechnicalDiagram(type, project, dict) {
         const wrap = document.createElement('div');
         wrap.className =
-          'media-fallback-grid relative aspect-video w-full overflow-hidden border-b border-line select-none';
+          'rd-card-media media-fallback-grid relative aspect-video w-full overflow-hidden border-b border-line select-none';
         wrap.setAttribute('aria-hidden', 'true');
 
         const topLeftTag = document.createElement('span');
@@ -3307,7 +4110,7 @@
           stageBgClass = 'bg-[#141821]';
         }
         mediaWrap.className =
-          stageBgClass + ' relative aspect-video w-full overflow-hidden border-b border-line';
+          stageBgClass + ' rd-card-media relative aspect-video w-full overflow-hidden border-b border-line';
 
         // Repli discret uniquement en cas d'erreur réseau sur l'image
         const fallback = document.createElement('div');
@@ -3412,14 +4215,15 @@
         });
       }
 
-      function buildProjectCard(project, dict, isFeatured) {
+      function buildProjectCard(project, dict, isFeatured, isLead) {
         const card = document.createElement('article');
         card.setAttribute('data-project-id', project.id);
         card.setAttribute('data-featured', String(isFeatured));
         card.className =
-          'project-card group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface hover:border-plasma/50 cursor-pointer';
+          'project-card group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface hover:border-plasma/50 cursor-pointer' +
+          (isLead ? ' is-lead-feature' : '');
 
-        // Zone visuelle 16:9 en haut des cartes projets (capture réelle ou schéma technique inline)
+        // Zone visuelle 16:9 (ou colonne gauche panoramique sur le dossier phare en tête)
         if (project.image || project.diagramType) {
           card.appendChild(createFeaturedVisual(project, dict));
         }
@@ -3430,6 +4234,16 @@
           : 'flex flex-1 flex-col justify-between p-5';
 
         const bodyWrap = document.createElement('div');
+
+        if (isLead && dict.lead_feature_eyebrow) {
+          const leadTag = document.createElement('div');
+          leadTag.className = 'mb-2.5 flex items-center justify-between gap-2';
+          const leadSpan = document.createElement('span');
+          leadSpan.className = 'rd-amber-eyebrow';
+          leadSpan.textContent = dict.lead_feature_eyebrow;
+          leadTag.appendChild(leadSpan);
+          bodyWrap.appendChild(leadTag);
+        }
 
         // En-tête : catégorie + année/contexte + index
         const metaRow = document.createElement('div');
@@ -3618,12 +4432,276 @@
         if (featuredWrapEl) featuredWrapEl.hidden = featuredFiltered.length === 0;
         if (otherWrapEl) otherWrapEl.hidden = otherFiltered.length === 0;
 
-        featuredFiltered.forEach(function (project) {
-          featuredContainerEl.appendChild(buildProjectCard(project, dict, true));
+        featuredContainerEl.classList.toggle('has-four-featured', featuredFiltered.length === 4);
+
+        featuredFiltered.forEach(function (project, idx) {
+          const isLead = idx === 0 && featuredFiltered.length !== 2;
+          featuredContainerEl.appendChild(buildProjectCard(project, dict, true, isLead));
         });
 
         otherFiltered.forEach(function (project) {
-          otherContainerEl.appendChild(buildProjectCard(project, dict, false));
+          otherContainerEl.appendChild(buildProjectCard(project, dict, false, false));
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         4bis. Cartographie interactive « De la physique au silicium » (FIG. 00)
+      ------------------------------------------------------------------- */
+      const SIGNAL_CHAIN_NODES = {
+        physics: {
+          step: { fr: 'MAILLON I / IV · MODÈLE PHYSIQUE', en: 'STAGE I / IV · PHYSICAL MODEL' },
+          io: {
+            fr: 'Champs continus (ψ, E, B, T) → Équations & ordres de grandeur SI',
+            en: 'Continuous fields (ψ, E, B, T) → Equations & SI orders of magnitude',
+          },
+          title: {
+            fr: 'Physique des plasmas, Électromagnétisme & Modélisation continue',
+            en: 'Plasma Physics, Electromagnetism & Continuous Modeling',
+          },
+          desc: {
+            fr: "Tout système critique commence par l'équation du phénomène réel : géométrie des surfaces de flux magnétiques ψ(R,Z) d'un tokamak, propagation d'ondes stationnaires UHF (l ≈ 3λ/2 à 434 MHz) ou dépendance thermodynamique de la vitesse du son c(T). Je pose systématiquement les hypothèses physiques, le pas d'espace/temps et les unités SI avant de passer au matériel ou au solveur C.",
+            en: 'Every critical instrument starts with the governing physics: tokamak magnetic flux surfaces ψ(R,Z), UHF standing-wave propagation (l ≈ 3λ/2 at 434 MHz), or thermodynamic speed-of-sound compensation c(T). I explicitly state physical assumptions, discretization bounds, and SI units before writing C solvers or sizing hardware.',
+          },
+          metrics: {
+            fr: [
+              'Surfaces de flux ψ(R,Z) · Maillage R×Z en C',
+              'Onde UHF 434 MHz : λ/2 ≈ 0,346 m',
+              'Thermodynamique : c(T) = 331,3·√(1 + T/273,15)',
+              'TIPE : Bilan énergétique fusion contrôlée',
+            ],
+            en: [
+              'Flux surfaces ψ(R,Z) · C R×Z mesh core',
+              '434 MHz UHF wave: λ/2 ≈ 0.346 m',
+              'Thermodynamics: c(T) = 331.3·√(1 + T/273.15)',
+              'TIPE: Controlled fusion energy balance',
+            ],
+          },
+          projects: ['tokamak-transport', 'rf-lecher-line-434mhz', 'stf700-storm-detector'],
+          targetFilter: 'sim-ai-soft',
+          jumpLabel: {
+            fr: 'Filtrer le catalogue : Simulation & Modélisation',
+            en: 'Filter catalog: Simulation & Modeling',
+          },
+        },
+        analog: {
+          step: { fr: 'MAILLON II / IV · FRONT-END MATÉRIEL', en: 'STAGE II / IV · HARDWARE FRONT-END' },
+          io: {
+            fr: 'Capteurs & Ondes RF → Conditionnement, Adaptation & Routage PCB',
+            en: 'Sensors & RF waves → Conditioning, Matching & 2-Layer PCB Layout',
+          },
+          title: {
+            fr: 'Électronique Analogique, RF 434 MHz, Puissance & CAO PCB KiCad',
+            en: 'Analog Electronics, 434 MHz RF, Power Conversion & KiCad PCB CAD',
+          },
+          desc: {
+            fr: "Avant d'atteindre une broche d'ADC, le signal doit être adapté, amplifié et filtré proprement : préamplificateur LM358 à gain G = 101 (40 dB), filtrage actif LF356 (35 dB, fc = 20 kHz), push-pull MOSFET polarisé sans distorsion de croisement, adaptation d'impédance RF 1:9 caractérisée au NanoVNA (Zc ≈ 390 Ω), hacheur Boost CCM MPPT et routage PCB 2 couches à 0 erreur ERC/DRC.",
+            en: 'Before reaching an ADC pin, signals require clean impedance matching, gain, and layout: G = 101 (40 dB) LM358 preamps, 35 dB / 20 kHz LF356 active filters, zero-crossover-distortion MOSFET push-pull stages, NanoVNA-calibrated 1:9 RF matching (Zc ≈ 390 Ω), CCM Boost MPPT converters, and 0-ERC/0-DRC 2-layer KiCad PCBs.',
+          },
+          metrics: {
+            fr: [
+              'NanoVNA : Zc ≈ 390 Ω (1:9) · L’ à 6,4 %',
+              'AOP LM358 : G = 101 (40 dB) · LF356 : 20 kHz',
+              'Boost CCM : 10 mH, IRF1104, FR105, Re(D)',
+              'KiCad 10 : 53,5 × 40 mm · 0 ERC / 0 DRC',
+            ],
+            en: [
+              "NanoVNA: Zc ≈ 390 Ω (1:9) · L' within 6.4%",
+              'LM358: G = 101 (40 dB) · LF356: 20 kHz',
+              'CCM Boost: 10 mH, IRF1104, FR105, Re(D)',
+              'KiCad 10: 53.5 × 40 mm · 0 ERC / 0 DRC',
+            ],
+          },
+          projects: ['rf-lecher-line-434mhz', 'boost-mppt-solar', 'analog-mosfet-opamp', 'ne555-pcb-2layers'],
+          targetFilter: 'electronics-power',
+          jumpLabel: {
+            fr: 'Filtrer le catalogue : Électronique, RF & Puissance',
+            en: 'Filter catalog: Electronics, RF & Power',
+          },
+        },
+        silicon: {
+          step: { fr: 'MAILLON III / IV · TEMPS RÉEL BARE-METAL', en: 'STAGE III / IV · BARE-METAL REAL-TIME' },
+          io: {
+            fr: 'Tension 0–3,3 V & Événements → Registres ADC/DMA, IRQ & PWM matériel',
+            en: '0–3.3 V Signals & Events → ADC/DMA Registers, IRQs & Hardware PWM',
+          },
+          title: {
+            fr: 'Silicium STM32 en C Bare-Metal & Assembleur ARM Cortex-M',
+            en: 'STM32 Silicon in Bare-Metal C & ARM Cortex-M Assembly',
+          },
+          desc: {
+            fr: "Au cœur du microcontrôleur (STM32F446RE), je configure directement les périphériques par leurs registres : transfert circulaire sans latence CPU via ADC1 + DMA2 Stream 0, cadencement déterministe 1 kHz sous interruption NVIC (TIM7), génération PWM matérielle 1 MHz (TIM2_CH2) et machines à états non bloquantes en C99/C11 strict.",
+            en: 'Inside the STM32F446RE, I program peripherals directly at the register level: zero-CPU-overhead circular acquisition via ADC1 + DMA2 Stream 0, deterministic 1 kHz NVIC interrupt sequencing (TIM7), 1 MHz hardware PWM generation (TIM2_CH2), and non-blocking C99/C11 state machines.',
+          },
+          metrics: {
+            fr: [
+              'STM32F446RE : TIM2 PWM 1 MHz + TIM7 IRQ 1 ms',
+              'Acquisition sans blocage : ADC1 12 bits + DMA2',
+              'C99/C11 strict · volatile · Assembleur ARM',
+              'Bus & Interfaces : I2C (LCD), UART, EXTI',
+            ],
+            en: [
+              'STM32F446RE: 1 MHz TIM2 PWM + 1 ms TIM7 IRQ',
+              'Zero-stall sensing: 12-bit ADC1 + circular DMA2',
+              'Strict C99/C11 · volatile · ARM Assembly',
+              'Buses & I/O: I2C (LCD), UART, EXTI',
+            ],
+          },
+          projects: ['embedded-music-box', 'stf700-storm-detector', 'ne555-pcb-2layers', 'ludo-sdl2-ia'],
+          targetFilter: 'embedded-pcb',
+          jumpLabel: {
+            fr: 'Filtrer le catalogue : Embarqué & PCB',
+            en: 'Filter catalog: Embedded & PCB',
+          },
+        },
+        control: {
+          step: { fr: 'MAILLON IV / IV · DÉCISION & RÉTROACTION', en: 'STAGE IV / IV · DECISION & FEEDBACK' },
+          io: {
+            fr: 'Mesures filtrées / État x(t) → Loi de commande u(t), API & Politique RL',
+            en: 'Filtered state x(t) → Control law u(t), PLC sequence & RL policy',
+          },
+          title: {
+            fr: 'Automatique, Filtrage Numérique (DSP), API S7-1500 & Deep RL',
+            en: 'Closed-Loop Control, Digital Filtering (DSP), S7-1500 PLC & Deep RL',
+          },
+          desc: {
+            fr: "Dernier maillon qui referme la boucle sur le monde physique : réjection du bruit secteur 50 Hz par filtre Butterworth discrétisé via Tustin (+16,28 dB de SNR), synthèse fréquentielle garantissant 45° de marge de phase sur moteur CC (chute sous frein magnétique réduite de 940 à 340 mV), automatisme parallèle 12 E / 11 S sur Siemens S7-1500 et prise de décision autonome par Double DQN sous PyTorch.",
+            en: 'Closing the loop back onto the physical plant: 50 Hz mains rejection via Tustin-discretized Butterworth IIR filtering (+16.28 dB SNR), 45° phase-margin servo synthesis on a DC motor (disturbance drop cut from 940 to 340 mV), 12-I / 11-O parallel GRAFCET on Siemens S7-1500, and collision-free PyTorch Double DQN navigation.',
+          },
+          metrics: {
+            fr: [
+              'Asservissement MCC : τ = 0,18 s · Mφ = 45° · tr ≈ 85 ms',
+              'DSP Octave : SNR +16,28 dB · 50 Hz à -21,7 dB',
+              'API Siemens S7-1500 : 12 E / 11 S GRAFCET parallèle',
+              'PyTorch Double DQN : 98,5 % succès (0 % piège)',
+            ],
+            en: [
+              'DC Servo: τ = 0.18 s · PM = 45° · tr ≈ 85 ms',
+              'Octave DSP: +16.28 dB SNR · -21.7 dB @ 50 Hz',
+              'Siemens S7-1500 PLC: 12 I / 11 O parallel GRAFCET',
+              'PyTorch Double DQN: 98.5% success (0% trap)',
+            ],
+          },
+          projects: ['control-automation-industrial', 'fft-signal-filter', 'double-dqn-arena'],
+          targetFilter: 'control-signal',
+          jumpLabel: {
+            fr: 'Filtrer le catalogue : Automatique & Signal',
+            en: 'Filter catalog: Control & Signal',
+          },
+        },
+      };
+
+      let activeChainNode = 'physics';
+      const chainNodeBtns = Array.from(document.querySelectorAll('[data-chain-node]'));
+      const chainInspectorPanelEl = document.getElementById('chain-inspector-panel');
+      const chainDetailStepEl = document.getElementById('chain-detail-step');
+      const chainDetailIoEl = document.getElementById('chain-detail-io');
+      const chainDetailTitleEl = document.getElementById('chain-detail-title');
+      const chainDetailDescEl = document.getElementById('chain-detail-desc');
+      const chainDetailMetricsEl = document.getElementById('chain-detail-metrics');
+      const chainDetailProjectsEl = document.getElementById('chain-detail-projects');
+      const chainFilterJumpBtn = document.getElementById('chain-filter-jump-btn');
+      const chainFilterJumpLabelEl = document.getElementById('chain-filter-jump-label');
+
+      function renderSignalChainInspector() {
+        const node = SIGNAL_CHAIN_NODES[activeChainNode];
+        if (!node || !chainInspectorPanelEl) return;
+
+        chainNodeBtns.forEach(function (btn) {
+          const isSelected = btn.getAttribute('data-chain-node') === activeChainNode;
+          btn.setAttribute('aria-selected', String(isSelected));
+          btn.setAttribute('tabindex', isSelected ? '0' : '-1');
+          if (isSelected) {
+            chainInspectorPanelEl.setAttribute('aria-labelledby', btn.id);
+          }
+        });
+
+        if (chainDetailStepEl) chainDetailStepEl.textContent = node.step[currentLang];
+        if (chainDetailIoEl) chainDetailIoEl.textContent = node.io[currentLang];
+        if (chainDetailTitleEl) chainDetailTitleEl.textContent = node.title[currentLang];
+        if (chainDetailDescEl) chainDetailDescEl.textContent = node.desc[currentLang];
+
+        if (chainDetailMetricsEl) {
+          chainDetailMetricsEl.textContent = '';
+          node.metrics[currentLang].forEach(function (m) {
+            const chip = document.createElement('span');
+            chip.className =
+              'rounded border border-line bg-canvas/90 px-2.5 py-1 font-mono text-[11px] text-slate-200 tabular-nums';
+            chip.textContent = m;
+            chainDetailMetricsEl.appendChild(chip);
+          });
+        }
+
+        if (chainDetailProjectsEl) {
+          chainDetailProjectsEl.textContent = '';
+          node.projects.forEach(function (projId) {
+            const proj = PROJECTS.find(function (p) { return p.id === projId; });
+            if (!proj) return;
+            const projBtn = document.createElement('button');
+            projBtn.type = 'button';
+            projBtn.className =
+              'group flex items-center justify-between gap-2 rounded border border-line bg-canvas/80 px-3 py-2 text-left transition-colors duration-150 hover:border-plasma/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma';
+
+            const leftSpan = document.createElement('span');
+            leftSpan.className = 'min-w-0 truncate text-xs font-medium text-slate-200 group-hover:text-plasma';
+            leftSpan.textContent = 'FIG.' + proj.index + ' — ' + proj.title[currentLang];
+
+            const arrowSpan = document.createElement('span');
+            arrowSpan.className = 'font-mono text-[11px] text-slate-400 group-hover:text-plasma shrink-0';
+            arrowSpan.setAttribute('aria-hidden', 'true');
+            arrowSpan.textContent = '↗';
+
+            projBtn.appendChild(leftSpan);
+            projBtn.appendChild(arrowSpan);
+            projBtn.addEventListener('click', function () {
+              openProjectModal(proj.id, projBtn);
+            });
+            chainDetailProjectsEl.appendChild(projBtn);
+          });
+        }
+
+        if (chainFilterJumpLabelEl) {
+          chainFilterJumpLabelEl.textContent = node.jumpLabel[currentLang];
+        }
+      }
+
+      chainNodeBtns.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          const targetNode = btn.getAttribute('data-chain-node');
+          if (!targetNode || !SIGNAL_CHAIN_NODES[targetNode]) return;
+          activeChainNode = targetNode;
+          renderSignalChainInspector();
+        });
+
+        btn.addEventListener('keydown', function (event) {
+          let nextIdx = -1;
+          if (event.key === 'ArrowRight') {
+            nextIdx = (idx + 1) % chainNodeBtns.length;
+          } else if (event.key === 'ArrowLeft') {
+            nextIdx = (idx - 1 + chainNodeBtns.length) % chainNodeBtns.length;
+          } else if (event.key === 'Home') {
+            nextIdx = 0;
+          } else if (event.key === 'End') {
+            nextIdx = chainNodeBtns.length - 1;
+          }
+          if (nextIdx !== -1) {
+            event.preventDefault();
+            const nextBtn = chainNodeBtns[nextIdx];
+            nextBtn.focus();
+            nextBtn.click();
+          }
+        });
+      });
+
+      if (chainFilterJumpBtn) {
+        chainFilterJumpBtn.addEventListener('click', function () {
+          const node = SIGNAL_CHAIN_NODES[activeChainNode];
+          if (!node) return;
+          activeFilter = node.targetFilter || 'all';
+          renderProjects();
+          const projetsSection = document.getElementById('projets');
+          if (projetsSection && typeof projetsSection.scrollIntoView === 'function') {
+            projetsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
         });
       }
 

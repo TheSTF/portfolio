@@ -55,8 +55,11 @@ Site statique **zéro dépendance runtime** conçu pour un déploiement direct s
 └── .nojekyll             # Désactive le traitement Jekyll sur GitHub Pages
 ```
 
-### Fonctionnalités clés
-- **Bilingue FR / EN instantané** avec détection `?lang=en` / `?lang=fr`, préférence `localStorage` et bascule automatique du CV PDF (`FR` ↔ `EN`).
+### Identité éditoriale & Fonctionnalités clés
+- **Direction visuelle Éditorial R&D scientifique** : typographie **`Space Grotesk`** (titres), **`IBM Plex Sans`** (corps analytique) et **`IBM Plex Mono`** (cotes de figures `FIG. 00..11`, unités SI, registres), mise en page asymétrique à rail d'indexation latéral (`§ 01` à `§ 05`) et planche panoramique pour le dossier phare.
+- **Manifeste « Ma démarche d'ingénieur » (`§ 01`)** : prise de parole personnelle articulant modélisation physique continue (MPSI/MP), programmation bare-metal sans boîte noire et cap vers l'instrumentation scientifique & la fusion nucléaire.
+- **Cartographie système interactive « De la physique au silicium » (`FIG. 00`)** : exploration interactive des 4 maillons couplés (*I. Plasmas & Modélisation* → *II. Analogique, RF & PCB* → *III. Silicium Bare-Metal STM32* → *IV. Automatique, DSP & RL*) avec inspection des équations clés, accès direct aux études de cas et filtrage dynamique du catalogue.
+- **Bilingue FR / EN instantané** (`175` clés traduites) avec détection `?lang=en` / `?lang=fr`, préférence `localStorage` et bascule automatique du CV PDF (`FR` ↔ `EN`).
 - **Études de cas interactives & mini-galeries** accessibles au clavier (`Tab`, `←`/`→`, `Échap`, `inert` sur l'arrière-plan) et partageables par lien direct (`#projet=<id>`).
 - **Canvas HTML5 interactif 60 fps** (surfaces de flux magnétiques) respectant `prefers-reduced-motion`.
 
