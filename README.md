@@ -55,11 +55,11 @@ Site statique **zéro dépendance runtime** conçu pour un déploiement direct s
 └── .nojekyll             # Désactive le traitement Jekyll sur GitHub Pages
 ```
 
-### Identité éditoriale & Fonctionnalités clés
-- **Direction visuelle Éditorial R&D scientifique** : typographie **`Space Grotesk`** (titres), **`IBM Plex Sans`** (corps analytique) et **`IBM Plex Mono`** (cotes de figures `FIG. 00..11`, unités SI, registres), mise en page asymétrique à rail d'indexation latéral (`§ 01` à `§ 05`) et planche panoramique pour le dossier phare.
-- **Manifeste « Ma démarche d'ingénieur » (`§ 01`)** : prise de parole personnelle articulant modélisation physique continue (MPSI/MP), programmation bare-metal sans boîte noire et cap vers l'instrumentation scientifique & la fusion nucléaire.
-- **Cartographie système interactive « De la physique au silicium » (`FIG. 00`)** : exploration interactive des 4 maillons couplés (*I. Plasmas & Modélisation* → *II. Analogique, RF & PCB* → *III. Silicium Bare-Metal STM32* → *IV. Automatique, DSP & RL*) avec inspection des équations clés, accès direct aux études de cas et filtrage dynamique du catalogue.
-- **Bilingue FR / EN instantané** (`175` clés traduites) avec détection `?lang=en` / `?lang=fr`, préférence `localStorage` et bascule automatique du CV PDF (`FR` ↔ `EN`).
+### Identité visuelle Blueprint & Fonctionnalités clés
+- **Esthétique Blueprint d'ingénierie claire** : papier technique pointillé (`#F6F8FC`), axes de construction croisés, accent bleu cobalt (`#2563EB`), typographie industrielle **`Barlow Condensed`** (titres & navigation), **`IBM Plex Sans`** et **`IBM Plex Mono`**.
+- **Hero personnalisé avec portrait biseauté & schémas vectoriels** : photo portrait intégrée dans un cadre octogonal biseauté, entourée de dessins techniques SVG sur mesure (carte isométrique STM32/PCB, bobines de confinement Tokamak $\psi(R,Z)$, maillage 3D & onde RF 434 MHz, syntaxe registres C), accompagnée de 3 cartes d'accès rapide **Projets clés & académiques** et d'un ruban technologique.
+- **Manifeste « Ma démarche d'ingénieur » (`§ 01`) & Cartographie interactive « De la physique au silicium » (`FIG. 00`)** : exploration interactive des 4 maillons couplés (*I. Plasmas & Modélisation* → *II. Analogique, RF & PCB* → *III. Silicium Bare-Metal STM32* → *IV. Automatique, DSP & RL*).
+- **Bilingue FR / EN instantané** (`179` clés traduites) avec détection `?lang=en` / `?lang=fr`, préférence `localStorage` et bouton pilule **`TÉLÉCHARGER CV [PDF]`** synchronisé (`FR` ↔ `EN`).
 - **Études de cas interactives & mini-galeries** accessibles au clavier (`Tab`, `←`/`→`, `Échap`, `inert` sur l'arrière-plan) et partageables par lien direct (`#projet=<id>`).
 - **Canvas HTML5 interactif 60 fps** (surfaces de flux magnétiques) respectant `prefers-reduced-motion`.
 

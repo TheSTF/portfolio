@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr" class="dark scroll-smooth">
+<html lang="fr" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bassirima Sanogo — Systèmes Embarqués &amp; Instrumentation</title>
+  <title>Bassirima Sanogo — Élève-Ingénieur Systèmes Embarqués, RF &amp; Instrumentation</title>
   <meta
     name="description"
     content="Portfolio de Bassirima Sanogo (IESE3 — Polytech Grenoble) : C bare-metal, STM32, Assembleur ARM, électronique analogique &amp; RF (434 MHz, NanoVNA, RTL-SDR), automatique Siemens S7-1500, instrumentation, simulation &amp; fusion nucléaire."
@@ -14,7 +14,7 @@
     name="keywords"
     content="Bassirima Sanogo, Systèmes Embarqués, Instrumentation, IESE3, Polytech Grenoble, Saint-Martin-d'Hères, Grenoble, C Bare-Metal, STM32, Assembleur ARM, KiCad 10, PCB, Électronique de puissance, RF 434 MHz, NanoVNA, RTL-SDR, MPPT, Automatique industrielle, Siemens S7-1500, TIA Portal, PyTorch, Double DQN, Fusion nucléaire, Stage 2027, Alternance 2027"
   />
-  <meta name="theme-color" content="#0B0F17" />
+  <meta name="theme-color" content="#F6F8FC" />
   <link id="canonical-link" rel="canonical" href="https://thestf.github.io/portfolio/" />
 
   <!-- OpenGraph (LinkedIn, Slack, Discord) -->
@@ -42,11 +42,11 @@
   />
   <meta id="twitter-image-meta" name="twitter:image" content="https://thestf.github.io/portfolio/assets/og-preview.png" />
 
-  <!-- Favicon SVG inline (aucune requête 404 en console) -->
+  <!-- Favicon SVG inline Blueprint (aucune requête 404 en console) -->
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0F17' stroke='%231F2937' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2306B6D4' font-family='monospace' font-size='26' font-weight='700'%3EBS%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFFFFF' stroke='%232563EB' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%230F172A' font-family='sans-serif' font-size='26' font-weight='800'%3EBS%3C/text%3E%3C/svg%3E"
   />
 
   <!-- Données structurées Schema.org (JSON-LD) -->
@@ -88,29 +88,33 @@
     }
   </script>
 
-  <!-- Google Fonts : Space Grotesk (titres éditoriaux R&D), IBM Plex Sans (corps scientifique) & IBM Plex Mono (cotes, unités SI, registres) -->
+  <!-- Google Fonts : Barlow Condensed (titres industriels Blueprint), IBM Plex Sans (corps) & IBM Plex Mono (cotes & métriques) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
     rel="stylesheet"
   />
 
-  <!-- Tailwind CSS compilé et minifié pour la production (voir tailwind.config.js) -->
+  <!-- Tailwind CSS compilé et minifié pour la production -->
   <link rel="stylesheet" href="assets/tailwind.css" />
 
   <style>
     :root {
-      color-scheme: dark;
-      --rd-bg: #070A0F;
-      --rd-paper: #0D121A;
-      --rd-elevated: #111823;
-      --rd-rule: #1D2838;
-      --rd-rule-strong: #2A394F;
-      --rd-plasma: #06B6D4;
-      --rd-plasma-bright: #22D3EE;
-      --rd-amber: #F59E0B;
-      --rd-amber-soft: rgba(245, 158, 11, 0.14);
+      color-scheme: light;
+      --bp-canvas: #F6F8FC;
+      --bp-surface: #FFFFFF;
+      --bp-well: #F1F5FB;
+      --bp-rule: #DCE4F0;
+      --bp-rule-strong: #C3D0E3;
+      --bp-ink: #0F172A;
+      --bp-ink-mid: #334155;
+      --bp-ink-muted: #5B6B82;
+      --bp-blue: #2563EB;
+      --bp-blue-hover: #1D4ED8;
+      --bp-blue-soft: #EBF2FF;
+      --bp-orange: #EA580C;
+      --bp-emerald: #059669;
     }
 
     [hidden] {
@@ -118,65 +122,513 @@
     }
 
     body {
-      background-color: var(--rd-bg);
-      background-image:
-        radial-gradient(circle at 14% 8%, rgba(6, 182, 212, 0.055), transparent 36%),
-        radial-gradient(circle at 86% 18%, rgba(245, 158, 11, 0.035), transparent 34%);
-      color: #F8FAFC;
+      background-color: var(--bp-canvas) !important;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.42) 1.15px, transparent 1.15px);
+      background-size: 22px 22px;
+      color: var(--bp-ink) !important;
       font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      letter-spacing: 0.004em;
+      letter-spacing: 0.003em;
       overflow-x: clip;
     }
 
-    h1, h2, h3, h4, .font-display {
-      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-      letter-spacing: -0.022em;
+    .font-condensed {
+      font-family: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+      letter-spacing: 0.015em;
+    }
+
+    h1, h2, .font-display {
+      font-family: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
+      letter-spacing: 0.01em;
+    }
+
+    h3, h4 {
+      font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      letter-spacing: -0.012em;
     }
 
     .font-mono, code, kbd, pre {
       font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace !important;
     }
 
-    /* Conteneur éditorial R&D élargi pour permettre les marges d'indexation asymétriques */
+    /* =====================================================================
+       REMAPPAGE SÉMANTIQUE COMPLET DU THÈME VERS LE BLUEPRINT CLAIR
+       (Garantit un contraste optimal sur tous les composants statiques & JS)
+    ===================================================================== */
+    .bg-canvas,
+    .bg-canvas\/90,
+    .bg-canvas\/85,
+    .bg-canvas\/80,
+    .bg-canvas\/75,
+    .bg-canvas\/65 {
+      background-color: var(--bp-well) !important;
+    }
+    body.bg-canvas {
+      background-color: var(--bp-canvas) !important;
+    }
+    header#site-header {
+      background-color: rgba(255, 255, 255, 0.94) !important;
+      border-bottom: 1px solid var(--bp-rule) !important;
+    }
+    #mobile-menu {
+      background-color: #FFFFFF !important;
+      box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.12) !important;
+    }
+    #project-modal.bg-canvas\/85 {
+      background-color: rgba(15, 23, 42, 0.52) !important;
+    }
+    .bg-surface,
+    .bg-surface\/85,
+    .bg-surface\/90,
+    .hover\:bg-surface\/70:hover,
+    .hover\:bg-surface:hover {
+      background-color: var(--bp-surface) !important;
+    }
+    .border-line,
+    .border-line\/90,
+    .border-line\/80,
+    .border-line\/70,
+    .border-line\/60 {
+      border-color: var(--bp-rule) !important;
+    }
+    .hover\:border-slate-600:hover {
+      border-color: #94A3B8 !important;
+    }
+
+    /* Couleurs de texte adaptées au papier clair Blueprint */
+    .text-slate-50,
+    .text-slate-100,
+    .hover\:text-slate-100:hover,
+    .hover\:text-slate-50:hover,
+    .hover\:text-white:hover {
+      color: var(--bp-ink) !important;
+    }
+    .text-slate-200 {
+      color: #1E293B !important;
+    }
+    .text-slate-300 {
+      color: var(--bp-ink-mid) !important;
+    }
+    .text-slate-400 {
+      color: var(--bp-ink-muted) !important;
+    }
+    .text-slate-600 {
+      color: #94A3B8 !important;
+    }
+
+    /* Accent primaire Bleu Cobalt Ingénierie (#2563EB) */
+    .text-plasma,
+    .hover\:text-plasma:hover,
+    .group:hover .group-hover\:text-plasma {
+      color: var(--bp-blue) !important;
+    }
+    .bg-plasma {
+      background-color: var(--bp-blue) !important;
+    }
+    .hover\:bg-plasma-hover:hover,
+    .hover\:bg-plasma:hover {
+      background-color: var(--bp-blue-hover) !important;
+    }
+    .text-canvas,
+    .hover\:text-canvas:hover {
+      color: #FFFFFF !important;
+    }
+    .bg-plasma\/10 {
+      background-color: var(--bp-blue-soft) !important;
+    }
+    .border-plasma {
+      border-color: var(--bp-blue) !important;
+    }
+    .border-plasma\/35,
+    .border-plasma\/40,
+    .border-plasma\/60,
+    .hover\:border-plasma\/50:hover,
+    .hover\:border-plasma\/60:hover,
+    .hover\:border-plasma:hover {
+      border-color: rgba(37, 99, 235, 0.45) !important;
+    }
+    .ring-plasma,
+    .focus-visible\:ring-plasma:focus-visible {
+      --tw-ring-color: var(--bp-blue) !important;
+    }
+    .focus-visible\:ring-offset-canvas:focus-visible,
+    .focus-visible\:ring-offset-surface:focus-visible {
+      --tw-ring-offset-color: #FFFFFF !important;
+    }
+    .text-emerald-400 {
+      color: #047857 !important;
+    }
+    .bg-emerald-500\/10 {
+      background-color: #ECFDF5 !important;
+    }
+    .border-emerald-500\/30 {
+      border-color: rgba(5, 150, 105, 0.32) !important;
+    }
+
+    /* =====================================================================
+       COMPOSANTS SUR-MESURE DU DESIGN BLUEPRINT (INSPIRÉ DE LA MAQUETTE)
+    ===================================================================== */
     .rd-container {
       width: 100%;
-      max-width: 72rem;
+      max-width: 76rem;
       margin-left: auto;
       margin-right: auto;
       padding-left: 1.5rem;
       padding-right: 1.5rem;
     }
 
-    /* Bandeau d'en-tête type publication scientifique (Masthead) */
-    .rd-masthead-bar {
-      display: flex;
-      flex-wrap: wrap;
+    /* Navbar Blueprint : Hauteur 74px, liens condensés majuscules + soulignement bleu 3px */
+    .bp-header {
+      height: 74px;
+    }
+    .bp-brand-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1;
+      color: var(--bp-ink);
+      text-transform: uppercase;
+    }
+    .bp-brand-sub {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.045em;
+      line-height: 1.1;
+      color: var(--bp-ink-muted);
+      text-transform: uppercase;
+    }
+    .bp-nav-link {
+      position: relative;
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem 1.5rem;
-      padding-bottom: 1.15rem;
-      margin-bottom: 2.25rem;
-      border-bottom: 1px solid var(--rd-rule);
+      height: 74px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      letter-spacing: 0.045em;
+      text-transform: uppercase;
+      color: #1E293B;
+      transition: color 150ms ease;
+    }
+    .bp-nav-link:hover {
+      color: var(--bp-blue);
+    }
+    .bp-nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background-color: var(--bp-blue);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .bp-nav-link[aria-current="true"] {
+      color: var(--bp-blue);
+    }
+    .bp-nav-link[aria-current="true"]::after {
+      transform: scaleX(1);
     }
 
-    /* Grille asymétrique du Hero (7/12 éditorial gauche + 5/12 fiche R&D droite) */
-    .rd-hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-      align-items: start;
+    .bp-cv-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      height: 38px;
+      padding: 0 1.1rem;
+      border-radius: 9999px;
+      border: 1.5px solid #475569;
+      background-color: #FFFFFF;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--bp-ink);
+      transition: all 150ms ease;
+      white-space: nowrap;
     }
-    @media (min-width: 960px) {
-      .rd-hero-grid {
-        grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.88fr);
-        gap: 3rem;
-        align-items: end;
+    .bp-cv-pill:hover {
+      border-color: var(--bp-blue);
+      color: var(--bp-blue);
+      background-color: var(--bp-blue-soft);
+    }
+
+    /* Axes de construction du Hero Blueprint (croix d'architecte) */
+    .bp-axis-v {
+      display: none;
+    }
+    .bp-axis-h {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 52%;
+      height: 1px;
+      background-color: rgba(203, 213, 225, 0.65);
+      pointer-events: none;
+    }
+    @media (min-width: 1024px) {
+      .bp-axis-v {
+        display: block;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 1px;
+        background-color: rgba(203, 213, 225, 0.72);
+        pointer-events: none;
       }
     }
 
-    /* Grille asymétrique de chapitre façon revue de recherche (Rail indexé gauche + Colonne contenu droite) */
+    /* Grille 2 colonnes du Hero Blueprint */
+    .bp-hero-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    @media (min-width: 1024px) {
+      .bp-hero-split {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 2.5rem;
+      }
+    }
+
+    /* Pills supérieures du Hero */
+    .bp-hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 9999px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.045em;
+      text-transform: uppercase;
+      border: 1px solid #CBD5E1;
+      background-color: #FFFFFF;
+      color: #1E293B;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .bp-hero-pill--primary {
+      background-color: #E6F0FF;
+      border-color: #BFDBFE;
+      color: #1D4ED8;
+    }
+
+    .bp-greeting {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--bp-ink);
+    }
+
+    .bp-hero-headline {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2.75rem, 5.2vw, 4.35rem);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: 0.005em;
+      text-transform: uppercase;
+      color: var(--bp-ink);
+    }
+
+    .bp-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      min-height: 46px;
+      padding: 0.75rem 1.55rem;
+      border-radius: 9px;
+      background-color: var(--bp-blue);
+      color: #FFFFFF !important;
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: 0 10px 22px -8px rgba(37, 99, 235, 0.55);
+      transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    }
+    .bp-btn-primary:hover {
+      background-color: var(--bp-blue-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 26px -8px rgba(29, 78, 216, 0.62);
+    }
+
+    .bp-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 46px;
+      padding: 0.75rem 1.35rem;
+      border-radius: 9px;
+      border: 1.5px solid #94A3B8;
+      background-color: #FFFFFF;
+      color: var(--bp-ink);
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+    }
+    .bp-btn-outline:hover {
+      border-color: var(--bp-blue);
+      color: var(--bp-blue);
+      background-color: #F8FAFF;
+    }
+
+    /* Ligne de métadonnées à pastilles colorées sous les CTAs */
+    .bp-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem 0.95rem;
+      margin-top: 1.85rem;
+      padding-top: 1.05rem;
+      border-top: 1px solid var(--bp-rule);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #1E293B;
+    }
+    .bp-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      flex-shrink: 0;
+    }
+    .bp-dot--blue { background-color: var(--bp-blue); }
+    .bp-dot--orange { background-color: var(--bp-orange); }
+    .bp-dot--green { background-color: #10B981; }
+
+    /* Scène Portrait Octogonal Biseauté + Schémas Blueprint SVG */
+    .bp-portrait-stage {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+      aspect-ratio: 520 / 470;
+    }
+    .bp-schematics-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .bp-chamfer-shadow {
+      position: absolute;
+      left: 19%;
+      right: 15%;
+      top: 12%;
+      bottom: 11%;
+      z-index: 2;
+      filter: drop-shadow(0 20px 28px rgba(15, 23, 42, 0.14));
+    }
+    .bp-chamfer-border {
+      width: 100%;
+      height: 100%;
+      padding: 2px;
+      background: linear-gradient(135deg, #475569 0%, #2563EB 50%, #64748B 100%);
+      clip-path: polygon(24% 0%, 93% 0%, 100% 7%, 100% 76%, 76% 100%, 7% 100%, 0% 93%, 0% 24%);
+    }
+    .bp-chamfer-mat {
+      width: 100%;
+      height: 100%;
+      padding: 8px;
+      background-color: #FFFFFF;
+      clip-path: polygon(24% 0%, 93% 0%, 100% 7%, 100% 76%, 76% 100%, 7% 100%, 0% 93%, 0% 24%);
+    }
+    .bp-chamfer-photo-wrap {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #DBEAFE;
+      clip-path: polygon(24% 0%, 93% 0%, 100% 7%, 100% 76%, 76% 100%, 7% 100%, 0% 93%, 0% 24%);
+    }
+    .bp-chamfer-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 34%;
+      display: block;
+    }
+
+    /* Bandeau "PROJETS CLÉS & ACADÉMIQUES" (3 cartes horizontales en bas du Hero) */
+    .bp-key-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-top: 0.9rem;
+    }
+    @media (min-width: 820px) {
+      .bp-key-cards-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
+    }
+    .bp-key-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.05rem 1.2rem;
+      border-radius: 12px;
+      border: 1px solid var(--bp-rule);
+      background-color: #FFFFFF;
+      box-shadow: 0 8px 22px -14px rgba(15, 23, 42, 0.12);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+    }
+    .bp-key-card:hover {
+      border-color: var(--bp-blue);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -14px rgba(37, 99, 235, 0.22);
+    }
+    .bp-key-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background-color: #EFF6FF;
+      border: 1px solid #DBEAFE;
+      color: var(--bp-blue);
+      flex-shrink: 0;
+    }
+    .bp-key-idx {
+      position: absolute;
+      top: 0.85rem;
+      right: 1rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #94A3B8;
+    }
+
+    /* Ruban technologique pleine largeur sous le Hero */
+    .bp-tech-ribbon {
+      background-color: rgba(255, 255, 255, 0.86);
+      border-top: 1px solid var(--bp-rule);
+      border-bottom: 1px solid var(--bp-rule);
+      padding: 0.8rem 1rem;
+    }
+
+    /* Grille asymétrique de chapitre (Rail indexé gauche + Colonne contenu droite) */
     .rd-editorial-split {
       display: grid;
       grid-template-columns: 1fr;
@@ -186,7 +638,7 @@
     @media (min-width: 960px) {
       .rd-editorial-split {
         grid-template-columns: 248px minmax(0, 1fr);
-        gap: 3.25rem;
+        gap: 3rem;
       }
       .rd-rail-sticky {
         position: sticky;
@@ -198,76 +650,36 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--rd-amber);
+      color: var(--bp-blue);
     }
     .rd-section-signet::before {
       content: '';
       display: inline-block;
       width: 18px;
-      height: 1.5px;
-      background-color: var(--rd-amber);
+      height: 2px;
+      background-color: var(--bp-blue);
     }
 
     .rd-rail-rule {
       margin-top: 1rem;
       padding-top: 1rem;
-      border-top: 1px solid var(--rd-rule);
-    }
-
-    /* Fiche de synthèse / Cartouche R&D avec repères d'angles réticulaires */
-    .rd-abstract-card {
-      position: relative;
-      background: linear-gradient(180deg, rgba(17, 24, 35, 0.94) 0%, rgba(11, 16, 24, 0.96) 100%);
-      border: 1px solid var(--rd-rule-strong);
-      border-radius: 6px;
-      padding: 1.35rem 1.4rem;
-      box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.75);
-    }
-    .rd-abstract-card::before,
-    .rd-abstract-card::after {
-      content: '';
-      position: absolute;
-      width: 9px;
-      height: 9px;
-      border-color: var(--rd-amber);
-      pointer-events: none;
-    }
-    .rd-abstract-card::before {
-      top: -1px;
-      left: -1px;
-      border-top: 2px solid var(--rd-amber);
-      border-left: 2px solid var(--rd-amber);
-    }
-    .rd-abstract-card::after {
-      bottom: -1px;
-      right: -1px;
-      border-bottom: 2px solid var(--rd-plasma);
-      border-right: 2px solid var(--rd-plasma);
-    }
-
-    .rd-spec-list {
-      display: grid;
-      gap: 0.85rem;
-      margin-top: 1rem;
-    }
-    .rd-spec-row {
-      padding-top: 0.8rem;
-      border-top: 1px dashed rgba(42, 57, 79, 0.8);
+      border-top: 1px solid var(--bp-rule);
     }
 
     /* Bloc citation du Manifeste d'ingénieur */
     .rd-manifesto-quote {
       position: relative;
-      padding: 1.25rem 1.35rem 1.25rem 1.5rem;
-      background-color: rgba(13, 18, 26, 0.9);
-      border: 1px solid var(--rd-rule);
-      border-left: 3px solid var(--rd-amber);
-      border-radius: 4px;
+      padding: 1.35rem 1.45rem 1.35rem 1.6rem;
+      background-color: #FFFFFF;
+      border: 1px solid var(--bp-rule);
+      border-left: 4px solid var(--bp-blue);
+      border-radius: 10px;
+      box-shadow: 0 8px 24px -16px rgba(15, 23, 42, 0.1);
     }
 
     .rd-pillars-manifesto {
@@ -283,25 +695,28 @@
     }
 
     .rd-principle-card {
-      background-color: var(--rd-paper);
-      border: 1px solid var(--rd-rule);
-      border-radius: 6px;
-      padding: 1.2rem;
+      background-color: #FFFFFF;
+      border: 1px solid var(--bp-rule);
+      border-radius: 10px;
+      padding: 1.25rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: border-color 180ms ease;
+      box-shadow: 0 6px 18px -14px rgba(15, 23, 42, 0.08);
+      transition: border-color 180ms ease, box-shadow 180ms ease;
     }
     .rd-principle-card:hover {
-      border-color: var(--rd-rule-strong);
+      border-color: #93C5FD;
+      box-shadow: 0 12px 24px -14px rgba(37, 99, 235, 0.14);
     }
 
     /* Planche interactive FIG. 00 : Cartographie "De la physique au silicium" */
     .rd-chain-plate {
       margin-top: 2rem;
-      background-color: var(--rd-paper);
-      border: 1px solid var(--rd-rule-strong);
-      border-radius: 6px;
+      background-color: #FFFFFF;
+      border: 1px solid var(--bp-rule-strong);
+      border-radius: 12px;
+      box-shadow: 0 12px 28px -18px rgba(15, 23, 42, 0.12);
       overflow: hidden;
     }
     .rd-chain-header {
@@ -310,19 +725,18 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem 1rem;
-      padding: 0.85rem 1.25rem;
-      background-color: rgba(7, 10, 15, 0.72);
-      border-bottom: 1px solid var(--rd-rule);
+      padding: 0.9rem 1.25rem;
+      background-color: #F8FAFE;
+      border-bottom: 1px solid var(--bp-rule);
     }
     .rd-chain-nodes {
       display: grid;
       grid-template-columns: 1fr;
       gap: 0.75rem;
       padding: 1.25rem;
-      background-image:
-        linear-gradient(to right, rgba(29, 40, 56, 0.35) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(29, 40, 56, 0.35) 1px, transparent 1px);
-      background-size: 26px 26px;
+      background-color: #FAFBFD;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.35) 1px, transparent 1px);
+      background-size: 18px 18px;
     }
     @media (min-width: 640px) {
       .rd-chain-nodes {
@@ -340,9 +754,9 @@
       position: relative;
       text-align: left;
       padding: 0.95rem 1rem;
-      border-radius: 5px;
-      border: 1px solid var(--rd-rule);
-      background-color: rgba(13, 18, 26, 0.94);
+      border-radius: 10px;
+      border: 1px solid var(--bp-rule);
+      background-color: #FFFFFF;
       transition:
         border-color 160ms ease,
         background-color 160ms ease,
@@ -351,18 +765,13 @@
       cursor: pointer;
     }
     .rd-node-btn:hover {
-      border-color: rgba(6, 182, 212, 0.55);
+      border-color: #93C5FD;
       transform: translateY(-1px);
     }
     .rd-node-btn[aria-selected="true"] {
-      border-color: var(--rd-plasma);
-      background: linear-gradient(180deg, rgba(6, 182, 212, 0.12) 0%, rgba(13, 18, 26, 0.96) 100%);
-      box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.35), 0 10px 24px -14px rgba(6, 182, 212, 0.4);
-    }
-    .rd-node-btn[data-node-accent="amber"][aria-selected="true"] {
-      border-color: var(--rd-amber);
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.13) 0%, rgba(13, 18, 26, 0.96) 100%);
-      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35), 0 10px 24px -14px rgba(245, 158, 11, 0.38);
+      border-color: var(--bp-blue);
+      background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 100%);
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.25), 0 10px 22px -14px rgba(37, 99, 235, 0.28);
     }
 
     .rd-feedback-bar {
@@ -372,16 +781,16 @@
       justify-content: space-between;
       gap: 0.5rem 1rem;
       margin: 0 1.25rem 1.15rem;
-      padding: 0.55rem 0.9rem;
-      border: 1px dashed var(--rd-rule-strong);
-      border-radius: 4px;
-      background-color: rgba(7, 10, 15, 0.65);
+      padding: 0.6rem 0.95rem;
+      border: 1px dashed var(--bp-rule-strong);
+      border-radius: 8px;
+      background-color: #F4F7FC;
     }
 
     .rd-inspector-panel {
-      border-top: 1px solid var(--rd-rule);
+      border-top: 1px solid var(--bp-rule);
       padding: 1.35rem 1.25rem 1.4rem;
-      background-color: var(--rd-elevated);
+      background-color: #FFFFFF;
     }
     .rd-inspector-grid {
       display: grid;
@@ -419,57 +828,69 @@
       }
       .project-card.is-lead-feature > .rd-card-media {
         border-bottom: none !important;
-        border-right: 1px solid var(--rd-rule);
+        border-right: 1px solid var(--bp-rule);
         aspect-ratio: auto !important;
         min-height: 310px;
         height: 100%;
       }
     }
 
-    /* Élévation subtile et style architectural des cartes projets */
+    /* Cartes projets style Blueprint blanc pur */
     .project-card {
-      background-color: var(--rd-paper);
-      border-color: var(--rd-rule);
-      border-radius: 6px !important;
+      background-color: #FFFFFF !important;
+      border-color: var(--bp-rule) !important;
+      border-radius: 12px !important;
+      box-shadow: 0 8px 24px -16px rgba(15, 23, 42, 0.1);
       transition:
         border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
         transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
         box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
     }
     .project-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(6, 182, 212, 0.55);
-      box-shadow: 0 14px 30px -18px rgba(6, 182, 212, 0.25);
+      transform: translateY(-3px);
+      border-color: rgba(37, 99, 235, 0.55) !important;
+      box-shadow: 0 16px 32px -16px rgba(37, 99, 235, 0.2);
     }
     .project-card:has([data-details-btn]:focus-visible) {
-      border-color: rgba(6, 182, 212, 0.75);
-      box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.45);
+      border-color: var(--bp-blue) !important;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
     }
 
     .rd-amber-eyebrow {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      color: var(--rd-amber);
+      color: var(--bp-blue);
     }
 
-    /* Compléments d'utilitaires compilés pour les nouvelles sections éditoriales */
+    /* Compléments d'utilitaires compilés */
     .font-bold { font-weight: 700; }
     .uppercase { text-transform: uppercase; }
     .tracking-wider { letter-spacing: 0.05em; }
+    .leading-tight { line-height: 1.25; }
     .leading-\[1\.04\] { line-height: 1.04; }
     .text-left { text-align: left; }
     .text-\[13\.5px\] { font-size: 13.5px; }
+    .h-6 { height: 1.5rem; }
+    .w-6 { width: 1.5rem; }
+    .h-9 { height: 2.25rem; }
+    .w-9 { width: 2.25rem; }
+    .pr-7 { padding-right: 1.75rem; }
+    .gap-y-1\.5 { row-gap: 0.375rem; }
+    .shadow-md { box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.09); }
     .pt-1 { padding-top: 0.25rem; }
+    .pt-24 { padding-top: 6rem; }
     .pt-28 { padding-top: 7rem; }
     .pb-6 { padding-bottom: 1.5rem; }
+    .pb-12 { padding-bottom: 3rem; }
     .pb-20 { padding-bottom: 5rem; }
-    .bg-surface\/90 { background-color: rgba(17, 24, 39, 0.9); }
-    .border-line\/70 { border-color: rgba(31, 41, 55, 0.7); }
     .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
     @media (min-width: 640px) {
+      .sm\:inline-flex { display: inline-flex; }
+      .sm\:gap-6 { gap: 1.5rem; }
+      .sm\:pt-28 { padding-top: 7rem; }
       .sm\:pt-32 { padding-top: 8rem; }
       .sm\:pb-28 { padding-bottom: 7rem; }
       .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
@@ -483,12 +904,15 @@
       .md\:items-end { align-items: flex-end; }
     }
     @media (min-width: 1024px) {
+      .lg\:flex { display: flex; }
+      .lg\:hidden { display: none; }
+      .lg\:pt-32 { padding-top: 8rem; }
       .lg\:pt-36 { padding-top: 9rem; }
       .lg\:pb-32 { padding-bottom: 8rem; }
       .lg\:text-\[3\.85rem\] { font-size: 3.85rem; }
     }
 
-    /* Animation d'ouverture fluide de la modale (panneau 100% opaque dès la 1re frame) */
+    /* Animation d'ouverture fluide de la modale Blueprint claire */
     @keyframes modalBackdropIn {
       from { opacity: 0; }
       to { opacity: 1; }
@@ -505,28 +929,30 @@
       animation: modalBackdropIn 140ms ease-out;
     }
     #project-modal:not([hidden]) #project-modal-panel {
-      background-color: #111827;
+      background-color: #FFFFFF !important;
+      border-color: var(--bp-rule-strong) !important;
+      box-shadow: 0 24px 54px -16px rgba(15, 23, 42, 0.25);
       animation: modalPanelIn 180ms cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* Motif de grille technique subtil (repli réduit-mouvement / sans JS du Hero) */
+    /* Grille technique Blueprint claire de repli */
     .hero-tech-grid {
       background-image:
-        linear-gradient(to right, rgba(31, 41, 55, 0.55) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(31, 41, 55, 0.55) 1px, transparent 1px);
+        linear-gradient(to right, rgba(203, 213, 225, 0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(203, 213, 225, 0.45) 1px, transparent 1px);
       background-size: 48px 48px;
-      mask-image: radial-gradient(ellipse 75% 65% at 32% 38%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 32% 38%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, rgba(0, 0, 0, 0.65) 0%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, rgba(0, 0, 0, 0.65) 0%, transparent 100%);
     }
 
-    /* Fond technique monospace de repli pour les visuels 16:9 des Projets Phares */
+    /* Fond papier millimétré clair pour les schémas techniques SVG des cartes projets */
     .media-fallback-grid {
-      background-color: #090D14;
+      background-color: #F4F7FC;
       background-image:
-        linear-gradient(to right, rgba(31, 41, 55, 0.45) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(31, 41, 55, 0.45) 1px, transparent 1px),
-        radial-gradient(ellipse 68% 60% at 50% 48%, rgba(6, 182, 212, 0.08) 0%, transparent 72%);
-      background-size: 28px 28px, 28px 28px, 100% 100%;
+        linear-gradient(to right, rgba(203, 213, 225, 0.55) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(203, 213, 225, 0.55) 1px, transparent 1px),
+        radial-gradient(ellipse 70% 60% at 50% 50%, rgba(37, 99, 235, 0.06) 0%, transparent 75%);
+      background-size: 24px 24px, 24px 24px, 100% 100%;
     }
 
     .text-balance {
@@ -613,79 +1039,106 @@
   </a>
 
   <!-- ===================================================================== -->
-  <!-- NAVBAR FIXE (Monographie R&D : Signature · 5 ancres · Langue / Mobile) -->
+  <!-- NAVBAR FIXE BLUEPRINT (Logo Hex-Cube · 6 Ancres · Langue & CV [PDF])   -->
   <!-- ===================================================================== -->
   <header
     id="site-header"
-    class="fixed inset-x-0 top-0 z-40 h-16 border-b border-line/90 bg-canvas/85 backdrop-blur-md transition-all duration-200"
+    class="bp-header fixed inset-x-0 top-0 z-40 border-b border-line/90 bg-surface backdrop-blur-md transition-all duration-200"
   >
-    <div class="rd-container flex h-full items-center justify-between gap-3 sm:gap-8">
-      <!-- Zone 1 : Signature éditoriale R&D -->
+    <div class="rd-container flex h-full items-center justify-between gap-3 sm:gap-6">
+      <!-- Zone 1 : Emblème filaire géométrique + Identité empilée -->
       <a
         href="#top"
-        class="inline-flex items-baseline gap-2.5 whitespace-nowrap shrink-0 text-base font-semibold tracking-tight text-slate-50 transition-colors duration-150 hover:text-plasma focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas rounded"
+        class="inline-flex items-center gap-3 whitespace-nowrap shrink-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma"
       >
-        <span class="font-display">Bassirima Sanogo</span>
-        <span class="hidden sm:inline font-mono text-[11px] font-medium tracking-wider text-slate-400">// R&amp;D</span>
+        <svg class="h-9 w-9 shrink-0 text-plasma" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polygon points="20,4 34,12 34,28 20,36 6,28 6,12" stroke="#1E3A8A" stroke-width="1.5" fill="#EFF6FF" />
+          <line x1="20" y1="4" x2="20" y2="20" stroke="#2563EB" stroke-width="1.3" />
+          <line x1="34" y1="12" x2="20" y2="20" stroke="#2563EB" stroke-width="1.3" />
+          <line x1="6" y1="12" x2="20" y2="20" stroke="#2563EB" stroke-width="1.3" />
+          <line x1="20" y1="20" x2="20" y2="36" stroke="#1E3A8A" stroke-width="1.3" />
+          <line x1="6" y1="28" x2="20" y2="20" stroke="#93C5FD" stroke-width="1" stroke-dasharray="2 2" />
+          <line x1="34" y1="28" x2="20" y2="20" stroke="#93C5FD" stroke-width="1" stroke-dasharray="2 2" />
+          <circle cx="20" cy="4" r="2.1" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.4" />
+          <circle cx="34" cy="12" r="2.1" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.4" />
+          <circle cx="34" cy="28" r="2.1" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.4" />
+          <circle cx="20" cy="36" r="2.1" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.4" />
+          <circle cx="6" cy="28" r="2.1" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.4" />
+          <circle cx="6" cy="12" r="2.1" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.4" />
+          <circle cx="20" cy="20" r="2.4" fill="#2563EB" />
+        </svg>
+        <div class="flex flex-col">
+          <span class="bp-brand-title">BASSIRIMA SANOGO</span>
+          <span class="bp-brand-sub" data-i18n="brand_sub">/ ÉLÈVE INGÉNIEUR IESE</span>
+        </div>
       </a>
 
-      <!-- Zone 2 : Navigation par chapitres (desktop) -->
-      <nav aria-label="Navigation principale" data-i18n-aria="nav_aria" class="hidden md:flex items-center gap-6">
+      <!-- Zone 2 : Navigation Blueprint majuscule avec barre active bleue (desktop) -->
+      <nav aria-label="Navigation principale" data-i18n-aria="nav_aria" class="hidden lg:flex items-center gap-6">
         <a
-          href="#demarche"
-          data-nav-link="demarche"
-          data-i18n="nav_approach"
-          class="nav-link whitespace-nowrap shrink-0 text-sm font-medium text-slate-400 transition-colors duration-150 hover:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas rounded"
+          href="#top"
+          data-nav-link="top"
+          aria-current="true"
+          data-i18n="nav_home"
+          class="bp-nav-link whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma rounded"
         >
-          Démarche
+          ACCUEIL
         </a>
         <a
           href="#projets"
           data-nav-link="projets"
           data-i18n="nav_projects"
-          class="nav-link whitespace-nowrap shrink-0 text-sm font-medium text-slate-400 transition-colors duration-150 hover:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas rounded"
+          class="bp-nav-link whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma rounded"
         >
-          Projets
+          PROJETS TECHNIQUES
         </a>
         <a
-          href="#competences"
-          data-nav-link="competences"
-          data-i18n="nav_skills"
-          class="nav-link whitespace-nowrap shrink-0 text-sm font-medium text-slate-400 transition-colors duration-150 hover:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas rounded"
+          href="#demarche"
+          data-nav-link="demarche"
+          data-i18n="nav_approach"
+          class="bp-nav-link whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma rounded"
         >
-          Compétences
+          DÉMARCHE
         </a>
         <a
           href="#parcours"
           data-nav-link="parcours"
           data-i18n="nav_background"
-          class="nav-link whitespace-nowrap shrink-0 text-sm font-medium text-slate-400 transition-colors duration-150 hover:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas rounded"
+          class="bp-nav-link whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma rounded"
         >
-          Parcours
+          FORMATION
+        </a>
+        <a
+          href="#competences"
+          data-nav-link="competences"
+          data-i18n="nav_skills"
+          class="bp-nav-link whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma rounded"
+        >
+          COMPÉTENCES
         </a>
         <a
           href="#contact"
           data-nav-link="contact"
           data-i18n="nav_contact"
-          class="nav-link whitespace-nowrap shrink-0 text-sm font-medium text-slate-400 transition-colors duration-150 hover:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas rounded"
+          class="bp-nav-link whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma rounded"
         >
-          Contact
+          STAGE &amp; CONTACT
         </a>
       </nav>
 
-      <!-- Zone 3 : Sélecteur FR / EN + Menu mobile -->
-      <div class="flex items-center gap-3 shrink-0">
+      <!-- Zone 3 : Langue FR/EN + Bouton pilule TÉLÉCHARGER CV [PDF] + Menu mobile -->
+      <div class="flex items-center gap-2.5 shrink-0">
         <div
           role="group"
           aria-label="Sélection de la langue"
           data-i18n-aria="lang_switch_aria"
-          class="inline-flex items-center rounded-lg border border-line bg-surface p-0.5 font-mono text-xs"
+          class="inline-flex items-center rounded-lg border border-line bg-canvas p-0.5 font-mono text-xs"
         >
           <button
             type="button"
             data-lang-btn="fr"
             aria-pressed="true"
-            class="whitespace-nowrap shrink-0 rounded-md px-2.5 py-1.5 font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma"
+            class="whitespace-nowrap shrink-0 rounded-md px-2 py-1 font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma"
           >
             FR
           </button>
@@ -693,11 +1146,22 @@
             type="button"
             data-lang-btn="en"
             aria-pressed="false"
-            class="whitespace-nowrap shrink-0 rounded-md px-2.5 py-1.5 font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma"
+            class="whitespace-nowrap shrink-0 rounded-md px-2 py-1 font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma"
           >
             EN
           </button>
         </div>
+
+        <a
+          id="cv-download-btn"
+          href="assets/CV_Bassirima_Sanogo_FR.pdf"
+          download="CV_Bassirima_Sanogo_FR.pdf"
+          aria-label="Télécharger mon CV en français (PDF)"
+          data-i18n-aria="cta_cv_aria"
+          class="hidden sm:inline-flex bp-cv-pill focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma"
+        >
+          <span data-i18n="nav_cv_pill">TÉLÉCHARGER CV [PDF]</span>
+        </a>
 
         <button
           id="mobile-menu-btn"
@@ -706,7 +1170,7 @@
           aria-controls="mobile-menu"
           aria-label="Ouvrir le menu de navigation"
           data-i18n-aria="menu_open_aria"
-          class="inline-flex md:hidden h-11 w-11 items-center justify-center rounded-lg border border-line bg-surface text-slate-300 transition-colors duration-150 hover:border-slate-600 hover:text-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma"
+          class="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-lg border border-line bg-surface text-slate-300 transition-colors duration-150 hover:border-slate-600 hover:text-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma"
         >
           <svg id="icon-menu-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
             <line x1="4" y1="7" x2="20" y2="7" />
@@ -725,53 +1189,70 @@
     <div
       id="mobile-menu"
       hidden
-      class="md:hidden border-b border-line bg-canvas shadow-xl shadow-black/40"
+      class="lg:hidden border-b border-line bg-surface"
     >
       <nav aria-label="Navigation mobile" data-i18n-aria="nav_mobile_aria" class="rd-container flex flex-col py-4">
         <a
-          href="#demarche"
+          href="#top"
           data-mobile-link
-          data-nav-link="demarche"
-          data-i18n="nav_approach"
-          class="flex min-h-[44px] items-center justify-between border-b border-line/60 px-1 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:text-plasma focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma rounded"
+          data-nav-link="top"
+          data-i18n="nav_home"
+          class="flex min-h-[44px] items-center justify-between border-b border-line/60 px-1 py-2.5 font-condensed text-base font-bold uppercase text-slate-200 transition-colors hover:text-plasma focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma rounded"
         >
-          Démarche
+          ACCUEIL
         </a>
         <a
           href="#projets"
           data-mobile-link
           data-nav-link="projets"
           data-i18n="nav_projects"
-          class="flex min-h-[44px] items-center justify-between border-b border-line/60 px-1 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:text-plasma focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma rounded"
+          class="flex min-h-[44px] items-center justify-between border-b border-line/60 px-1 py-2.5 font-condensed text-base font-bold uppercase text-slate-200 transition-colors hover:text-plasma focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma rounded"
         >
-          Projets
+          PROJETS TECHNIQUES
         </a>
         <a
-          href="#competences"
+          href="#demarche"
           data-mobile-link
-          data-nav-link="competences"
-          data-i18n="nav_skills"
-          class="flex min-h-[44px] items-center justify-between border-b border-line/60 px-1 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:text-plasma focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma rounded"
+          data-nav-link="demarche"
+          data-i18n="nav_approach"
+          class="flex min-h-[44px] items-center justify-between border-b border-line/60 px-1 py-2.5 font-condensed text-base font-bold uppercase text-slate-200 transition-colors hover:text-plasma focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma rounded"
         >
-          Compétences
+          DÉMARCHE
         </a>
         <a
           href="#parcours"
           data-mobile-link
           data-nav-link="parcours"
           data-i18n="nav_background"
-          class="flex min-h-[44px] items-center justify-between border-b border-line/60 px-1 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:text-plasma focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma rounded"
+          class="flex min-h-[44px] items-center justify-between border-b border-line/60 px-1 py-2.5 font-condensed text-base font-bold uppercase text-slate-200 transition-colors hover:text-plasma focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma rounded"
         >
-          Parcours
+          FORMATION
+        </a>
+        <a
+          href="#competences"
+          data-mobile-link
+          data-nav-link="competences"
+          data-i18n="nav_skills"
+          class="flex min-h-[44px] items-center justify-between border-b border-line/60 px-1 py-2.5 font-condensed text-base font-bold uppercase text-slate-200 transition-colors hover:text-plasma focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma rounded"
+        >
+          COMPÉTENCES
         </a>
         <a
           href="#contact"
           data-mobile-link
           data-nav-link="contact"
           data-i18n="nav_contact"
-          class="flex min-h-[44px] items-center justify-between px-1 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:text-plasma focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma rounded"
+          class="flex min-h-[44px] items-center justify-between border-b border-line/60 px-1 py-2.5 font-condensed text-base font-bold uppercase text-slate-200 transition-colors hover:text-plasma focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma rounded"
         >
-          Contact
+          STAGE &amp; CONTACT
+        </a>
+        <a
+          id="cv-download-btn-mobile"
+          href="assets/CV_Bassirima_Sanogo_FR.pdf"
+          download="CV_Bassirima_Sanogo_FR.pdf"
+          class="mt-3 bp-cv-pill"
+        >
+          <span data-i18n="nav_cv_pill">TÉLÉCHARGER CV [PDF]</span>
         </a>
       </nav>
     </div>
@@ -779,162 +1260,347 @@
 
   <main id="contenu-principal">
     <!-- ===================================================================== -->
-    <!-- HERO SECTION : Mise en page asymétrique façon Monographie R&D          -->
+    <!-- HERO SECTION BLUEPRINT : Grille pointillée, Portrait Biseauté & SVG   -->
     <!-- ===================================================================== -->
     <section
       id="top"
-      class="relative overflow-hidden border-b border-line/80 pt-28 pb-20 sm:pt-32 sm:pb-28 lg:pt-36 lg:pb-32"
+      class="relative overflow-hidden pt-24 sm:pt-28 lg:pt-32"
     >
-      <!-- Grille technique de repli (prefers-reduced-motion / avant initialisation Canvas) -->
+      <!-- Axes d'architecte Blueprint (croix fine derrière le Hero) -->
+      <div class="bp-axis-v" aria-hidden="true"></div>
+      <div class="bp-axis-h" aria-hidden="true"></div>
+
+      <!-- Grille technique de repli (prefers-reduced-motion / sans JS) -->
       <div id="hero-static-grid" class="hero-tech-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
-      <!-- Canvas HTML5 interactif discret : lignes de flux & particules façon confinement magnétique -->
+      <!-- Canvas HTML5 interactif discret : lignes de flux sur papier Blueprint -->
       <canvas id="hero-flux-canvas" class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
 
-      <div class="rd-container relative">
-        <!-- Masthead éditorial type publication de recherche -->
-        <div class="rd-masthead-bar font-mono text-xs">
-          <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span class="rd-amber-eyebrow" data-i18n="hero_dossier_tag">
-              CAHIER D'INGÉNIERIE &amp; R&amp;D · ÉD. 2026–2027
-            </span>
-            <span aria-hidden="true" class="text-slate-600">/</span>
-            <span class="font-medium text-plasma" data-i18n="hero_affiliation">
-              IESE3 — Polytech Grenoble
-            </span>
-          </div>
-          <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-slate-400">
-            <span data-i18n="hero_location">Saint-Martin-d'Hères / Grenoble, France</span>
-            <span aria-hidden="true" class="text-slate-600">·</span>
-            <span class="text-slate-300 tabular-nums">45.1885° N, 5.7245° E</span>
-          </div>
-        </div>
-
-        <!-- Grille asymétrique : Colonne éditoriale (gauche) + Fiche Chercheur/Ingénieur (droite) -->
-        <div class="rd-hero-grid">
+      <div class="rd-container relative pb-12">
+        <!-- Grille 2 colonnes : Présentation Ingénieur (gauche) + Portrait Octogonal & Schémas (droite) -->
+        <div class="bp-hero-split">
+          <!-- Colonne Gauche -->
           <div>
-            <!-- Identité principale en Space Grotesk -->
-            <h1 class="font-display text-balance text-4xl sm:text-5xl lg:text-[3.85rem] font-bold tracking-tight text-slate-50 leading-[1.04]">
-              Bassirima Sanogo
-            </h1>
+            <!-- 3 badges pilules Blueprint -->
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="bp-hero-pill bp-hero-pill--primary">
+                <span class="bp-dot bp-dot--blue" aria-hidden="true"></span>
+                <span data-i18n="hero_pill_1">ÉLÈVE INGÉNIEUR IESE</span>
+                <span class="bp-dot bp-dot--blue" aria-hidden="true"></span>
+              </span>
+              <span class="bp-hero-pill" data-i18n="hero_pill_2">
+                STAGE (3 MOIS) &amp; ALTERNANCE 2027
+              </span>
+              <span class="bp-hero-pill" data-i18n="hero_pill_3">
+                EMBARQUÉ, RF &amp; FUSION
+              </span>
+            </div>
 
-            <!-- Titre ingénieur -->
-            <p
-              data-i18n="hero_role"
-              class="font-display mt-4 text-balance text-xl sm:text-2xl font-medium tracking-tight text-slate-200 leading-snug"
-            >
-              Élève-ingénieur en Informatique et Électronique des Systèmes Embarqués
+            <!-- Accroche bicolore -->
+            <p class="bp-greeting mt-5">
+              <span data-i18n="hero_hello_prefix">BONJOUR, JE SUIS </span>
+              <span class="text-plasma" data-i18n="hero_hello_accent">BASSIRIMA SANOGO</span>
             </p>
 
-            <!-- Accroche technique incarnée (1re personne) -->
+            <!-- Grand titre condensé 3 lignes -->
+            <h1 class="bp-hero-headline mt-2">
+              <span class="block" data-i18n="hero_headline_1">SYSTÈMES EMBARQUÉS,</span>
+              <span class="block" data-i18n="hero_headline_2">ÉLECTRONIQUE RF</span>
+              <span class="block" data-i18n="hero_headline_3">&amp; INSTRUMENTATION</span>
+            </h1>
+
+            <!-- Bio personnelle à la 1re personne -->
             <p
               data-i18n="hero_bio"
-              class="mt-6 max-w-2xl text-sm sm:text-base leading-relaxed text-slate-300"
+              class="mt-5 max-w-2xl text-sm sm:text-base leading-relaxed text-slate-300"
             >
               De la prépa MPSI/MP à l'embarqué bas niveau : j'écris du C bare-metal et de l'Assembleur ARM sur STM32, et je conçois aussi bien des circuits analogiques/RF (434 MHz, NanoVNA, RTL-SDR) que des simulations numériques ou des agents RL sous PyTorch (avec un pied dans l'automatique industrielle, Siemens S7-1500). Je vise les systèmes temps réel et l'instrumentation scientifique, en particulier pour la recherche sur la fusion nucléaire.
             </p>
 
-            <!-- Statut affiché façon encart éditorial -->
-            <div class="mt-7 inline-flex max-w-2xl flex-wrap items-baseline gap-x-3 gap-y-1 rounded border border-line bg-surface/90 px-4 py-3">
-              <span class="font-mono text-xs font-semibold text-plasma shrink-0" data-i18n="hero_status_label">
-                Disponibilité 2027
-              </span>
-              <span aria-hidden="true" class="hidden sm:inline font-mono text-xs text-slate-600">·</span>
-              <span class="font-mono text-xs sm:text-[13px] text-slate-200 tabular-nums" data-i18n="hero_status_body">
-                Recherche un stage ingénieur de 3 mois (mai/juin 2027) et une alternance (septembre 2027).
-              </span>
-            </div>
-
-            <!-- Appels à l'action (CTAs) -->
-            <div class="mt-8 flex flex-wrap items-center gap-3.5">
+            <!-- Boutons d'action (Primaire bleu cobalt + Secondaire contour blanc) -->
+            <div class="mt-7 flex flex-wrap items-center gap-3.5">
               <a
                 href="#projets"
-                class="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded bg-plasma px-6 py-3 text-sm font-semibold text-canvas transition-colors duration-150 hover:bg-plasma-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+                class="bp-btn-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2"
               >
-                <span data-i18n="cta_projects">Explorer mes travaux</span>
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 5v14" />
-                  <path d="m19 12-7 7-7-7" />
-                </svg>
+                <span data-i18n="cta_projects">Voir mes projets techniques</span>
+                <span aria-hidden="true">→</span>
               </a>
 
               <a
-                id="cv-download-btn"
-                href="assets/CV_Bassirima_Sanogo_FR.pdf"
-                download="CV_Bassirima_Sanogo_FR.pdf"
-                aria-label="Télécharger mon CV en français (PDF)"
-                data-i18n-aria="cta_cv_aria"
-                class="inline-flex min-h-[44px] items-center justify-center gap-2.5 whitespace-nowrap shrink-0 rounded border border-line bg-surface px-5 py-3 text-sm font-medium text-slate-100 transition-all duration-150 hover:border-plasma/60 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+                href="#contact"
+                class="bp-btn-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2"
+                data-i18n="cta_contact"
               >
-                <svg class="h-4 w-4 shrink-0 text-plasma" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
-                <span data-i18n="cta_cv">Télécharger mon CV</span>
-                <span
-                  id="cv-lang-badge"
-                  data-i18n="cv_badge"
-                  class="rounded border border-plasma/35 bg-canvas/85 px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wide text-plasma"
-                >
-                  PDF · FR
-                </span>
+                Me contacter
               </a>
+            </div>
 
-              <a
-                href="#demarche"
-                class="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded border border-transparent px-3.5 py-3 font-mono text-xs font-medium text-slate-300 transition-colors duration-150 hover:border-line hover:bg-surface/70 hover:text-plasma focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma"
-              >
-                <span data-i18n="cta_manifesto">Lire ma démarche</span>
-                <span aria-hidden="true">↓</span>
-              </a>
+            <!-- Ligne de statut à 3 pastilles colorées -->
+            <div class="bp-meta-strip">
+              <span class="inline-flex items-center gap-2">
+                <span class="bp-dot bp-dot--blue" aria-hidden="true"></span>
+                <span data-i18n="hero_meta_1">POLYTECH GRENOBLE (INP - UGA)</span>
+              </span>
+              <span aria-hidden="true" class="text-slate-600">|</span>
+              <span class="inline-flex items-center gap-2">
+                <span class="bp-dot bp-dot--orange" aria-hidden="true"></span>
+                <span data-i18n="hero_meta_2">C BARE-METAL, STM32 &amp; RF 434 MHZ</span>
+              </span>
+              <span aria-hidden="true" class="text-slate-600">|</span>
+              <span class="inline-flex items-center gap-2">
+                <span class="bp-dot bp-dot--green" aria-hidden="true"></span>
+                <span data-i18n="hero_meta_3">DISPONIBLE MAI &amp; SEPT. 2027</span>
+                <span class="bp-dot bp-dot--green" aria-hidden="true"></span>
+              </span>
             </div>
           </div>
 
-          <!-- Colonne droite asymétrique : Cartouche ABSTRACT // FICHE INGÉNIEUR -->
-          <aside class="rd-abstract-card" aria-label="Fiche de synthèse R&amp;D" data-i18n-aria="hero_abstract_aria">
-            <div class="flex items-center justify-between gap-2">
-              <span class="rd-amber-eyebrow" data-i18n="hero_abstract_tag">ABSTRACT // PROFIL R&amp;D</span>
-              <span class="font-mono text-[11px] text-slate-400 tabular-nums">REF · BS-IESE3</span>
+          <!-- Colonne Droite : Portrait de Bassirima dans cadre octogonal biseauté + Dessins Blueprint SVG -->
+          <div class="bp-portrait-stage">
+            <!-- Schémas techniques vectoriels entourant le portrait (STM32 PCB, Tokamak ψ, Grille 3D/RF, Registres C) -->
+            <svg class="bp-schematics-svg" viewBox="0 0 520 470" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- 4 Broches cardinales de circuit (──o) reliées au cadre du portrait -->
+              <line x1="274" y1="16" x2="274" y2="58" stroke="#2563EB" stroke-width="1.6" />
+              <circle cx="274" cy="14" r="3.2" fill="#F6F8FC" stroke="#2563EB" stroke-width="1.6" />
+
+              <line x1="46" y1="236" x2="99" y2="236" stroke="#2563EB" stroke-width="1.6" />
+              <circle cx="43" cy="236" r="3.2" fill="#F6F8FC" stroke="#2563EB" stroke-width="1.6" />
+
+              <line x1="442" y1="236" x2="486" y2="236" stroke="#2563EB" stroke-width="1.6" />
+              <circle cx="489" cy="236" r="3.2" fill="#F6F8FC" stroke="#2563EB" stroke-width="1.6" />
+
+              <line x1="274" y1="418" x2="274" y2="454" stroke="#2563EB" stroke-width="1.6" />
+              <circle cx="274" cy="457" r="3.2" fill="#F6F8FC" stroke="#2563EB" stroke-width="1.6" />
+
+              <!-- HAUT-GAUCHE : Bride isométrique & Chambre de confinement Tokamak ψ(R,Z) -->
+              <g stroke="#64748B" stroke-width="1.05" opacity="0.88">
+                <rect x="14" y="42" width="114" height="84" stroke="#CBD5E1" stroke-width="0.9" fill="rgba(255,255,255,0.45)" />
+                <!-- Bobine / Bride isométrique 1 -->
+                <polygon points="30,62 62,48 72,53 40,67" fill="#F8FAFC" />
+                <polygon points="30,62 40,67 40,105 30,100" fill="#EFF6FF" />
+                <polygon points="40,67 72,53 72,91 40,105" fill="#FFFFFF" />
+                <ellipse cx="56" cy="79" rx="8" ry="12" transform="rotate(-18 56 79)" stroke="#2563EB" stroke-width="1.15" />
+                <!-- Bobine / Bride isométrique 2 -->
+                <polygon points="74,72 104,59 113,64 83,77" fill="#F8FAFC" />
+                <polygon points="83,77 113,64 113,100 83,113" fill="#FFFFFF" />
+                <ellipse cx="98" cy="88" rx="7" ry="10.5" transform="rotate(-18 98 88)" stroke="#2563EB" stroke-width="1.1" />
+                <!-- Axe magnétique pointillé -->
+                <line x1="56" y1="79" x2="108" y2="88" stroke="#2563EB" stroke-width="1" stroke-dasharray="3 2" />
+                <!-- Flèche de cote supérieure -->
+                <line x1="168" y1="36" x2="218" y2="36" stroke="#64748B" stroke-width="1" />
+                <polyline points="213,33 219,36 213,39" stroke="#64748B" stroke-width="1" />
+              </g>
+
+              <!-- MILIEU-GAUCHE : Pyramide géométrique / Maillage analytique MPSI-MP -->
+              <g stroke="#64748B" stroke-width="1" opacity="0.82">
+                <polygon points="44,254 18,302 62,310" fill="rgba(239,246,255,0.45)" />
+                <polygon points="44,254 62,310 78,292" fill="rgba(255,255,255,0.5)" />
+                <line x1="18" y1="302" x2="78" y2="292" stroke-dasharray="2.5 2.5" />
+                <line x1="44" y1="254" x2="48" y2="298" stroke="#2563EB" stroke-dasharray="2 2" />
+              </g>
+
+              <!-- HAUT-DROITE : Surface 3D & Onde RF 434 MHz -->
+              <g stroke="#64748B" stroke-width="0.9" opacity="0.85">
+                <line x1="398" y1="24" x2="398" y2="114" stroke="#94A3B8" />
+                <line x1="382" y1="98" x2="498" y2="98" stroke="#94A3B8" />
+                <polygon points="406,42 478,34 494,86 422,94" stroke="#94A3B8" fill="rgba(239,246,255,0.35)" />
+                <line x1="424" y1="40" x2="440" y2="92" stroke="#CBD5E1" />
+                <line x1="442" y1="38" x2="458" y2="90" stroke="#CBD5E1" />
+                <line x1="460" y1="36" x2="476" y2="88" stroke="#CBD5E1" />
+                <line x1="410" y1="55" x2="482" y2="47" stroke="#CBD5E1" />
+                <line x1="414" y1="68" x2="486" y2="60" stroke="#CBD5E1" />
+                <line x1="418" y1="81" x2="490" y2="73" stroke="#CBD5E1" />
+                <path d="M408,74 Q428,38 448,66 T488,52" stroke="#2563EB" stroke-width="1.5" fill="none" />
+              </g>
+
+              <!-- DROITE : Barres de code C Bare-Metal / Registres ARM (bleu & orange) -->
+              <g font-family="IBM Plex Mono, monospace" font-size="10" opacity="0.9">
+                <text x="454" y="168" fill="#64748B">{</text>
+                <line x1="465" y1="165" x2="488" y2="165" stroke="#EA580C" stroke-width="2.2" stroke-linecap="round" />
+                <line x1="468" y1="175" x2="502" y2="175" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" />
+                <line x1="468" y1="184" x2="494" y2="184" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" />
+                <line x1="474" y1="193" x2="506" y2="193" stroke="#EA580C" stroke-width="2.2" stroke-linecap="round" />
+                <line x1="465" y1="202" x2="486" y2="202" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" />
+                <text x="454" y="214" fill="#64748B">}</text>
+              </g>
+
+              <!-- BAS-GAUCHE : Carte électronique isométrique STM32 & PCB 2 couches -->
+              <g stroke="#334155" stroke-width="1.15" opacity="0.92">
+                <!-- Substrat PCB isométrique -->
+                <polygon points="24,386 86,348 142,380 80,418" fill="#FFFFFF" stroke="#475569" stroke-width="1.3" />
+                <polygon points="24,386 80,418 80,425 24,393" fill="#DBEAFE" stroke="#475569" />
+                <polygon points="80,418 142,380 142,387 80,425" fill="#EFF6FF" stroke="#475569" />
+                <!-- Puce STM32 LQFP centrale -->
+                <polygon points="64,382 86,369 104,380 82,393" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.35" />
+                <!-- Connecteurs à broches (Pin Headers) -->
+                <line x1="46" y1="366" x2="46" y2="353" stroke="#2563EB" stroke-width="1.4" />
+                <line x1="53" y1="362" x2="53" y2="349" stroke="#2563EB" stroke-width="1.4" />
+                <line x1="60" y1="358" x2="60" y2="345" stroke="#2563EB" stroke-width="1.4" />
+                <line x1="67" y1="354" x2="67" y2="341" stroke="#2563EB" stroke-width="1.4" />
+                <line x1="74" y1="350" x2="74" y2="337" stroke="#2563EB" stroke-width="1.4" />
+                <!-- Port USB / Quartz -->
+                <polygon points="36,388 50,380 60,386 46,394" fill="#F1F5F9" stroke="#475569" />
+                <!-- Pistes cuivre -->
+                <polyline points="82,393 82,404 96,408" stroke="#2563EB" stroke-width="1" />
+                <polyline points="104,380 118,380 124,384" stroke="#2563EB" stroke-width="1" />
+                <!-- Flèche de cote bas -->
+                <line x1="126" y1="436" x2="210" y2="436" stroke="#64748B" stroke-width="1" />
+                <polyline points="205,433 211,436 205,439" stroke="#64748B" stroke-width="1" />
+              </g>
+
+              <!-- BAS-DROITE : Engrenage d'asservissement MCC & Module instrumentation -->
+              <g stroke="#475569" stroke-width="1.15" opacity="0.9">
+                <!-- Roue dentée PID / Asservissement -->
+                <circle cx="426" cy="422" r="15" fill="#FFFFFF" stroke="#64748B" stroke-width="1.3" />
+                <circle cx="426" cy="422" r="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3" />
+                <line x1="426" y1="403" x2="426" y2="407" stroke-width="2.4" />
+                <line x1="426" y1="437" x2="426" y2="441" stroke-width="2.4" />
+                <line x1="407" y1="422" x2="411" y2="422" stroke-width="2.4" />
+                <line x1="441" y1="422" x2="445" y2="422" stroke-width="2.4" />
+                <line x1="413" y1="409" x2="416" y2="412" stroke-width="2.2" />
+                <line x1="436" y1="432" x2="439" y2="435" stroke-width="2.2" />
+                <line x1="439" y1="409" x2="436" y2="412" stroke-width="2.2" />
+                <line x1="416" y1="432" x2="413" y2="435" stroke-width="2.2" />
+
+                <!-- Oscilloscope / Boîtier capteur isométrique -->
+                <rect x="448" y="346" width="54" height="44" rx="5" fill="#FFFFFF" stroke="#475569" stroke-width="1.3" />
+                <rect x="454" y="352" width="32" height="24" rx="2" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.1" />
+                <path d="M456,368 L462,368 L465,357 L470,372 L474,363 L484,363" stroke="#2563EB" stroke-width="1.3" fill="none" />
+                <circle cx="494" cy="358" r="2.2" fill="#EA580C" stroke="none" />
+                <circle cx="494" cy="368" r="2.2" fill="#2563EB" stroke="none" />
+                <line x1="475" y1="304" x2="475" y2="338" stroke="#64748B" stroke-width="1" />
+                <polyline points="472,333 475,339 478,333" stroke="#64748B" stroke-width="1" />
+              </g>
+            </svg>
+
+            <!-- Cadre Octogonal Biseauté avec Portrait de Bassirima -->
+            <div class="bp-chamfer-shadow">
+              <div class="bp-chamfer-border">
+                <div class="bp-chamfer-mat">
+                  <div class="bp-chamfer-photo-wrap">
+                    <img
+                      src="assets/bassirima_portrait.jpg"
+                      alt="Bassirima Sanogo — Élève-ingénieur Systèmes Embarqués à Polytech Grenoble"
+                      data-i18n-aria="hero_portrait_alt"
+                      width="920"
+                      height="1044"
+                      fetchpriority="high"
+                      decoding="async"
+                      class="bp-chamfer-photo"
+                    />
+                  </div>
+                </div>
+              </div>
             </div>
+          </div>
+        </div>
 
-            <div class="rd-spec-list">
-              <div class="rd-spec-row">
-                <span class="block font-mono text-[10px] uppercase tracking-wider text-slate-400" data-i18n="hero_spec_1_k">
-                  Spectre d'intervention
-                </span>
-                <p class="mt-1 font-mono text-xs text-slate-100 leading-relaxed" data-i18n="hero_spec_1_v">
-                  Physique continue &amp; RF (434 MHz) → Silicium STM32 Bare-Metal → Boucles d'asservissement &amp; RL
+        <!-- ================================================================= -->
+        <!-- BANDEAU "PROJETS CLÉS & ACADÉMIQUES" (3 cartes accès direct)       -->
+        <!-- ================================================================= -->
+        <div class="mt-10">
+          <h2
+            class="font-condensed text-xl sm:text-2xl font-bold uppercase tracking-wide text-slate-50"
+            data-i18n="hero_keys_heading"
+          >
+            PROJETS CLÉS &amp; ACADÉMIQUES
+          </h2>
+
+          <div class="bp-key-cards-grid">
+            <!-- Carte Clé 01 : Systèmes Embarqués STM32 -->
+            <button
+              type="button"
+              data-hero-project="stf700-storm-detector"
+              class="bp-key-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma"
+            >
+              <span class="bp-key-icon" aria-hidden="true">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="6" width="12" height="12" rx="2" />
+                  <rect x="9" y="9" width="6" height="6" />
+                  <line x1="9" y1="2" x2="9" y2="6" /><line x1="15" y1="2" x2="15" y2="6" />
+                  <line x1="9" y1="18" x2="9" y2="22" /><line x1="15" y1="18" x2="15" y2="22" />
+                  <line x1="2" y1="9" x2="6" y2="9" /><line x1="2" y1="15" x2="6" y2="15" />
+                  <line x1="18" y1="9" x2="22" y2="9" /><line x1="18" y1="15" x2="22" y2="15" />
+                </svg>
+              </span>
+              <div class="min-w-0 pr-7">
+                <p class="font-condensed text-lg font-bold uppercase leading-tight text-slate-50" data-i18n="hero_key1_title">
+                  SYSTÈMES EMBARQUÉS STM32
+                </p>
+                <p class="mt-0.5 truncate text-xs sm:text-[13px] text-slate-300" data-i18n="hero_key1_sub">
+                  C Bare-Metal, Détecteur d'orage &amp; Audio DMA/PWM
                 </p>
               </div>
+              <span class="bp-key-idx">01</span>
+            </button>
 
-              <div class="rd-spec-row">
-                <span class="block font-mono text-[10px] uppercase tracking-wider text-slate-400" data-i18n="hero_spec_2_k">
-                  Discipline de conception
-                </span>
-                <p class="mt-1 font-mono text-xs text-slate-200 leading-relaxed" data-i18n="hero_spec_2_v">
-                  C99/C11 strict (-Wall -Wextra -Werror) · Registres directs sans HAL opaque · Unités SI &amp; budgets d'incertitudes
+            <!-- Carte Clé 02 : Électronique RF 434 MHz & PCB KiCad -->
+            <button
+              type="button"
+              data-hero-project="rf-lecher-line-434mhz"
+              class="bp-key-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma"
+            >
+              <span class="bp-key-icon" aria-hidden="true">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12h3l2.5-6 4 12 3.5-9 2 3H22" />
+                </svg>
+              </span>
+              <div class="min-w-0 pr-7">
+                <p class="font-condensed text-lg font-bold uppercase leading-tight text-slate-50" data-i18n="hero_key2_title">
+                  ÉLECTRONIQUE RF &amp; CAO PCB
+                </p>
+                <p class="mt-0.5 truncate text-xs sm:text-[13px] text-slate-300" data-i18n="hero_key2_sub">
+                  Ligne Lecher 434 MHz (NanoVNA) &amp; PCB KiCad 10
                 </p>
               </div>
+              <span class="bp-key-idx">02</span>
+            </button>
 
-              <div class="rd-spec-row">
-                <span class="block font-mono text-[10px] uppercase tracking-wider text-slate-400" data-i18n="hero_spec_3_k">
-                  Horizon scientifique
-                </span>
-                <p class="mt-1 font-mono text-xs text-plasma leading-relaxed" data-i18n="hero_spec_3_v">
-                  Instrumentation temps réel, diagnostic plasma &amp; contrôle pour la fusion nucléaire (Tokamak)
+            <!-- Carte Clé 03 : Simulation Tokamak & IA PyTorch -->
+            <button
+              type="button"
+              data-hero-project="tokamak-transport"
+              class="bp-key-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma"
+            >
+              <span class="bp-key-icon" aria-hidden="true">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                  <line x1="12" y1="22.08" x2="12" y2="12" />
+                </svg>
+              </span>
+              <div class="min-w-0 pr-7">
+                <p class="font-condensed text-lg font-bold uppercase leading-tight text-slate-50" data-i18n="hero_key3_title">
+                  SIMULATION TOKAMAK &amp; DEEP RL
+                </p>
+                <p class="mt-0.5 truncate text-xs sm:text-[13px] text-slate-300" data-i18n="hero_key3_sub">
+                  Transport plasma en C &amp; Agent Double DQN (98,5 %)
                 </p>
               </div>
+              <span class="bp-key-idx">03</span>
+            </button>
+          </div>
+        </div>
+      </div>
 
-              <div class="rd-spec-row">
-                <span class="block font-mono text-[10px] uppercase tracking-wider text-slate-400" data-i18n="hero_spec_4_k">
-                  Trajectoire
-                </span>
-                <p class="mt-1 font-mono text-xs text-slate-300 leading-relaxed" data-i18n="hero_spec_4_v">
-                  CPGE MPSI/MP (Casablanca) → Grenoble INP · Polytech IESE · 11 prototypes &amp; études documentés
-                </p>
-              </div>
-            </div>
-          </aside>
+      <!-- Ruban technologique bas de Hero (identique à la maquette) -->
+      <div class="bp-tech-ribbon">
+        <div class="rd-container flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 font-condensed text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-200">
+          <span>C BARE-METAL</span>
+          <span class="text-slate-600" aria-hidden="true">—</span>
+          <span>STM32 / ARM ASM</span>
+          <span class="text-slate-600" aria-hidden="true">—</span>
+          <span>KICAD 10 PCB</span>
+          <span class="text-slate-600" aria-hidden="true">—</span>
+          <span>RF 434 MHZ / NANOVNA</span>
+          <span class="text-slate-600" aria-hidden="true">—</span>
+          <span>MATLAB / OCTAVE</span>
+          <span class="text-slate-600" aria-hidden="true">—</span>
+          <span>PYTORCH RL</span>
+          <span class="text-slate-600" aria-hidden="true">—</span>
+          <span>SIEMENS S7-1500</span>
+          <span class="text-slate-600" aria-hidden="true">—</span>
+          <span>LINUX</span>
         </div>
       </div>
     </section>
@@ -2199,11 +2865,34 @@
           lang_switch_aria: 'Sélection de la langue',
           menu_open_aria: 'Ouvrir le menu de navigation',
           menu_close_aria: 'Fermer le menu de navigation',
-          nav_approach: 'Démarche',
-          nav_projects: 'Projets',
-          nav_skills: 'Compétences',
-          nav_background: 'Parcours',
-          nav_contact: 'Contact',
+          brand_sub: '/ ÉLÈVE INGÉNIEUR IESE',
+          nav_home: 'ACCUEIL',
+          nav_approach: 'DÉMARCHE',
+          nav_projects: 'PROJETS TECHNIQUES',
+          nav_skills: 'COMPÉTENCES',
+          nav_background: 'FORMATION',
+          nav_contact: 'STAGE & CONTACT',
+          nav_cv_pill: 'TÉLÉCHARGER CV [PDF]',
+          hero_pill_1: 'ÉLÈVE INGÉNIEUR IESE',
+          hero_pill_2: 'STAGE (3 MOIS) & ALTERNANCE 2027',
+          hero_pill_3: 'EMBARQUÉ, RF & FUSION',
+          hero_hello_prefix: 'BONJOUR, JE SUIS ',
+          hero_hello_accent: 'BASSIRIMA SANOGO',
+          hero_headline_1: 'SYSTÈMES EMBARQUÉS,',
+          hero_headline_2: 'ÉLECTRONIQUE RF',
+          hero_headline_3: '& INSTRUMENTATION',
+          hero_meta_1: 'POLYTECH GRENOBLE (INP - UGA)',
+          hero_meta_2: 'C BARE-METAL, STM32 & RF 434 MHZ',
+          hero_meta_3: 'DISPONIBLE MAI & SEPT. 2027',
+          hero_portrait_alt:
+            'Portrait de Bassirima Sanogo — Élève-ingénieur Systèmes Embarqués à Polytech Grenoble',
+          hero_keys_heading: 'PROJETS CLÉS & ACADÉMIQUES',
+          hero_key1_title: 'SYSTÈMES EMBARQUÉS STM32',
+          hero_key1_sub: "C Bare-Metal, Détecteur d'orage & Audio DMA/PWM",
+          hero_key2_title: 'ÉLECTRONIQUE RF & CAO PCB',
+          hero_key2_sub: 'Ligne Lecher 434 MHz (NanoVNA) & PCB KiCad 10',
+          hero_key3_title: 'SIMULATION TOKAMAK & DEEP RL',
+          hero_key3_sub: 'Transport plasma en C & Agent Double DQN (98,5 %)',
           hero_dossier_tag: "CAHIER D'INGÉNIERIE & R&D · ÉD. 2026–2027",
           hero_affiliation: 'IESE3 — Polytech Grenoble',
           hero_location: "Saint-Martin-d'Hères / Grenoble, France",
@@ -2213,7 +2902,7 @@
           hero_status_label: 'Disponibilité 2027',
           hero_status_body:
             'Recherche un stage ingénieur de 3 mois (mai/juin 2027) et une alternance (septembre 2027).',
-          cta_projects: 'Explorer mes travaux',
+          cta_projects: 'Voir mes projets techniques',
           cta_cv: 'Télécharger mon CV',
           cta_contact: 'Me contacter',
           cta_manifesto: 'Lire ma démarche',
@@ -2425,11 +3114,34 @@
           lang_switch_aria: 'Language selector',
           menu_open_aria: 'Open navigation menu',
           menu_close_aria: 'Close navigation menu',
-          nav_approach: 'Approach',
-          nav_projects: 'Projects',
-          nav_skills: 'Skills',
-          nav_background: 'Background',
-          nav_contact: 'Contact',
+          brand_sub: '/ IESE ENGINEERING STUDENT',
+          nav_home: 'HOME',
+          nav_approach: 'APPROACH',
+          nav_projects: 'TECHNICAL PROJECTS',
+          nav_skills: 'SKILLS',
+          nav_background: 'EDUCATION',
+          nav_contact: 'INTERNSHIP & CONTACT',
+          nav_cv_pill: 'DOWNLOAD RESUME [PDF]',
+          hero_pill_1: 'IESE ENGINEERING STUDENT',
+          hero_pill_2: 'INTERNSHIP (3 MO) & APPRENTICESHIP 2027',
+          hero_pill_3: 'EMBEDDED, RF & FUSION',
+          hero_hello_prefix: 'HELLO, I AM ',
+          hero_hello_accent: 'BASSIRIMA SANOGO',
+          hero_headline_1: 'EMBEDDED SYSTEMS,',
+          hero_headline_2: 'RF ELECTRONICS',
+          hero_headline_3: '& INSTRUMENTATION',
+          hero_meta_1: 'POLYTECH GRENOBLE (INP - UGA)',
+          hero_meta_2: 'BARE-METAL C, STM32 & 434 MHZ RF',
+          hero_meta_3: 'AVAILABLE MAY & SEPT. 2027',
+          hero_portrait_alt:
+            'Portrait of Bassirima Sanogo — Embedded Systems Engineering Student at Polytech Grenoble',
+          hero_keys_heading: 'KEY & ACADEMIC PROJECTS',
+          hero_key1_title: 'STM32 EMBEDDED SYSTEMS',
+          hero_key1_sub: 'Bare-Metal C, Storm Detector & DMA/PWM Audio',
+          hero_key2_title: 'RF ELECTRONICS & PCB CAD',
+          hero_key2_sub: '434 MHz Lecher Line (NanoVNA) & KiCad 10 PCB',
+          hero_key3_title: 'TOKAMAK SIMULATION & DEEP RL',
+          hero_key3_sub: 'C Plasma Transport Solver & Double DQN (98.5%)',
           hero_dossier_tag: 'ENGINEERING & R&D MONOGRAPH · ED. 2026–2027',
           hero_affiliation: 'IESE3 — Polytech Grenoble',
           hero_location: "Saint-Martin-d'Hères / Grenoble, France",
@@ -2439,9 +3151,9 @@
           hero_status_label: '2027 Availability',
           hero_status_body:
             'Seeking a 3-month engineering internship (May/June 2027) and an apprenticeship (September 2027).',
-          cta_projects: 'Explore my work',
+          cta_projects: 'View technical projects',
           cta_cv: 'Download Resume',
-          cta_contact: 'Contact Me',
+          cta_contact: 'Contact me',
           cta_manifesto: 'Read my approach',
           cta_cv_aria: 'Download Resume in English (PDF)',
           cv_badge: 'PDF · EN',
@@ -2650,6 +3362,7 @@
       const mainContentEl = document.getElementById('contenu-principal');
       const siteFooterEl = document.querySelector('footer');
       const cvBtn = document.getElementById('cv-download-btn');
+      const cvBtnMobile = document.getElementById('cv-download-btn-mobile');
 
       function getInitialLang() {
         try {
@@ -2703,7 +3416,11 @@
         document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
           const key = el.getAttribute('data-i18n-aria');
           if (key && dict[key]) {
-            el.setAttribute('aria-label', dict[key]);
+            if (el.tagName === 'IMG') {
+              el.setAttribute('alt', dict[key]);
+            } else {
+              el.setAttribute('aria-label', dict[key]);
+            }
           }
         });
 
@@ -2719,11 +3436,13 @@
           }
         });
 
-        // Synchronise le lien de téléchargement du CV selon la langue active (FR / EN)
-        if (cvBtn && dict.cv_href && dict.cv_filename) {
-          cvBtn.setAttribute('href', dict.cv_href);
-          cvBtn.setAttribute('download', dict.cv_filename);
-        }
+        // Synchronise les liens de téléchargement du CV (desktop & mobile) selon la langue active (FR / EN)
+        [cvBtn, cvBtnMobile].forEach(function (btnEl) {
+          if (btnEl && dict.cv_href && dict.cv_filename) {
+            btnEl.setAttribute('href', dict.cv_href);
+            btnEl.setAttribute('download', dict.cv_filename);
+          }
+        });
 
         // Met à jour le libellé ARIA du bouton menu mobile selon son état actuel
         updateMenuAriaLabel();
@@ -2790,13 +3509,13 @@
       });
 
       window.addEventListener('resize', function () {
-        if (window.innerWidth >= 768 && isMenuOpen) {
+        if (window.innerWidth >= 1024 && isMenuOpen) {
           setMenuOpen(false);
         }
       });
 
       /* -------------------------------------------------------------------
-         3. Scroll-Spy déterministe sur les sections (incluant bas de page)
+         3. Scroll-Spy déterministe sur les sections (ACCUEIL actif en haut)
       ------------------------------------------------------------------- */
       const sectionIds = ['demarche', 'projets', 'competences', 'parcours', 'contact'];
       const navLinks = Array.from(document.querySelectorAll('[data-nav-link]'));
@@ -2818,12 +3537,11 @@
         const scrollY = window.scrollY || window.pageYOffset || 0;
 
         if (siteHeaderEl) {
-          siteHeaderEl.classList.toggle('shadow-lg', scrollY > 16);
-          siteHeaderEl.classList.toggle('shadow-black/30', scrollY > 16);
+          siteHeaderEl.classList.toggle('shadow-md', scrollY > 16);
         }
 
-        if (scrollY < 160) {
-          setActiveSection('');
+        if (scrollY < 200) {
+          setActiveSection('top');
           return;
         }
 
@@ -2835,7 +3553,7 @@
         }
 
         const triggerLine = window.innerHeight * 0.35;
-        let currentId = '';
+        let currentId = 'top';
         sectionIds.forEach(function (id) {
           const el = document.getElementById(id);
           if (!el) return;
@@ -3997,7 +4715,7 @@
         if (type === 'tokamak') {
           svgWrap.innerHTML =
             '<svg class="h-full w-full max-w-[440px]" viewBox="0 0 440 220" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-            '<g stroke="#1F2937" stroke-width="0.75">' +
+            '<g stroke="#CBD5E1" stroke-width="0.8">' +
             '<line x1="60" y1="20" x2="60" y2="200"/><line x1="100" y1="20" x2="100" y2="200"/>' +
             '<line x1="140" y1="20" x2="140" y2="200"/><line x1="180" y1="20" x2="180" y2="200"/>' +
             '<line x1="220" y1="20" x2="220" y2="200"/><line x1="260" y1="20" x2="260" y2="200"/>' +
@@ -4007,86 +4725,86 @@
             '<line x1="45" y1="110" x2="395" y2="110"/><line x1="45" y1="145" x2="395" y2="145"/>' +
             '<line x1="45" y1="180" x2="395" y2="180"/>' +
             '</g>' +
-            '<line x1="112" y1="16" x2="112" y2="204" stroke="#475569" stroke-width="1.2" stroke-dasharray="4 4"/>' +
-            '<text x="92" y="28" fill="#94A3B8" font-family="monospace" font-size="9">Z</text>' +
-            '<text x="384" y="123" fill="#94A3B8" font-family="monospace" font-size="9">R</text>' +
-            '<path d="M165 34 C258 26, 326 62, 326 110 C326 158, 258 194, 165 186 C150 184, 145 152, 145 110 C145 68, 150 36, 165 34 Z" stroke="#64748B" stroke-width="1.75" fill="rgba(6,182,212,0.04)"/>' +
-            '<path d="M178 52 C248 46, 302 72, 302 110 C302 148, 248 174, 178 168 C165 166, 160 142, 160 110 C160 78, 165 54, 178 52 Z" stroke="#06B6D4" stroke-opacity="0.42" stroke-width="1.25"/>' +
-            '<path d="M192 70 C240 66, 278 84, 278 110 C278 136, 240 154, 192 150 C181 148, 177 132, 177 110 C177 88, 181 72, 192 70 Z" stroke="#06B6D4" stroke-opacity="0.68" stroke-width="1.35"/>' +
-            '<path d="M206 88 C234 86, 254 96, 254 110 C254 124, 234 134, 206 132 C198 131, 195 121, 195 110 C195 99, 198 89, 206 88 Z" stroke="#22D3EE" stroke-width="1.5" fill="rgba(6,182,212,0.09)"/>' +
-            '<line x1="218" y1="110" x2="230" y2="110" stroke="#22D3EE" stroke-width="1.5"/>' +
-            '<line x1="224" y1="104" x2="224" y2="116" stroke="#22D3EE" stroke-width="1.5"/>' +
-            '<text x="334" y="64" fill="#06B6D4" font-family="monospace" font-size="9">ψ(R,Z)</text>' +
-            '<text x="334" y="78" fill="#94A3B8" font-family="monospace" font-size="8.5">grid · mask</text>' +
+            '<line x1="112" y1="16" x2="112" y2="204" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4 4"/>' +
+            '<text x="92" y="28" fill="#475569" font-family="monospace" font-size="9.5" font-weight="600">Z</text>' +
+            '<text x="384" y="123" fill="#475569" font-family="monospace" font-size="9.5" font-weight="600">R</text>' +
+            '<path d="M165 34 C258 26, 326 62, 326 110 C326 158, 258 194, 165 186 C150 184, 145 152, 145 110 C145 68, 150 36, 165 34 Z" stroke="#1E3A8A" stroke-width="1.75" fill="rgba(37,99,235,0.05)"/>' +
+            '<path d="M178 52 C248 46, 302 72, 302 110 C302 148, 248 174, 178 168 C165 166, 160 142, 160 110 C160 78, 165 54, 178 52 Z" stroke="#2563EB" stroke-opacity="0.5" stroke-width="1.3"/>' +
+            '<path d="M192 70 C240 66, 278 84, 278 110 C278 136, 240 154, 192 150 C181 148, 177 132, 177 110 C177 88, 181 72, 192 70 Z" stroke="#2563EB" stroke-opacity="0.78" stroke-width="1.4"/>' +
+            '<path d="M206 88 C234 86, 254 96, 254 110 C254 124, 234 134, 206 132 C198 131, 195 121, 195 110 C195 99, 198 89, 206 88 Z" stroke="#1D4ED8" stroke-width="1.6" fill="rgba(37,99,235,0.12)"/>' +
+            '<line x1="218" y1="110" x2="230" y2="110" stroke="#EA580C" stroke-width="1.6"/>' +
+            '<line x1="224" y1="104" x2="224" y2="116" stroke="#EA580C" stroke-width="1.6"/>' +
+            '<text x="334" y="64" fill="#1D4ED8" font-family="monospace" font-size="9.5" font-weight="600">ψ(R,Z)</text>' +
+            '<text x="334" y="78" fill="#475569" font-family="monospace" font-size="8.5">grid · mask</text>' +
             '</svg>';
         } else if (type === 'rf_lecher') {
           svgWrap.innerHTML =
             '<svg class="h-full w-full max-w-[440px]" viewBox="0 0 440 220" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-            '<rect x="20" y="64" width="76" height="86" rx="6" stroke="#06B6D4" stroke-width="1.4" fill="rgba(6,182,212,0.07)"/>' +
-            '<text x="58" y="96" text-anchor="middle" fill="#22D3EE" font-family="monospace" font-size="10" font-weight="600">TX-SAW</text>' +
-            '<text x="58" y="112" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="9.5">434 MHz</text>' +
-            '<text x="58" y="128" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="8.5">Zg = 50 Ω</text>' +
-            '<line x1="96" y1="84" x2="128" y2="84" stroke="#64748B" stroke-width="1.4"/>' +
-            '<line x1="96" y1="130" x2="128" y2="130" stroke="#64748B" stroke-width="1.4"/>' +
-            '<rect x="128" y="68" width="58" height="78" rx="5" stroke="#64748B" stroke-width="1.3" fill="rgba(15,23,42,0.85)"/>' +
-            '<text x="157" y="98" text-anchor="middle" fill="#E2E8F0" font-family="monospace" font-size="9" font-weight="600">WBC9-1L</text>' +
-            '<text x="157" y="114" text-anchor="middle" fill="#06B6D4" font-family="monospace" font-size="9.5">1 : 9</text>' +
-            '<text x="157" y="130" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="8">RF Xfmr</text>' +
-            '<line x1="186" y1="76" x2="412" y2="76" stroke="#94A3B8" stroke-width="1.8"/>' +
-            '<line x1="186" y1="138" x2="412" y2="138" stroke="#94A3B8" stroke-width="1.8"/>' +
-            '<path d="M190 107 Q 218 68, 246 107 Q 274 146, 302 107 Q 330 68, 358 107 Q 385 145, 410 107" stroke="#22D3EE" stroke-width="1.6" fill="none"/>' +
-            '<path d="M190 107 Q 218 146, 246 107 Q 274 68, 302 107 Q 330 146, 358 107 Q 385 69, 410 107" stroke="#06B6D4" stroke-opacity="0.45" stroke-width="1.3" stroke-dasharray="3 3" fill="none"/>' +
-            '<text x="300" y="58" text-anchor="middle" fill="#22D3EE" font-family="monospace" font-size="9.5">Ligne de Lecher · l = 1,5 m (Zc ≈ 390 Ω)</text>' +
-            '<circle cx="330" cy="76" r="3" fill="#22D3EE"/>' +
-            '<line x1="330" y1="79" x2="330" y2="168" stroke="#22D3EE" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>' +
-            '<rect x="276" y="168" width="112" height="28" rx="4" stroke="#06B6D4" stroke-opacity="0.6" stroke-width="1.1" fill="rgba(6,182,212,0.08)"/>' +
-            '<text x="332" y="185" text-anchor="middle" fill="#E2E8F0" font-family="monospace" font-size="8.5">Schottky · τ = 22 µs</text>' +
-            '<text x="58" y="176" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="8.5">NanoVNA · RTL-SDR</text>' +
+            '<rect x="20" y="64" width="76" height="86" rx="6" stroke="#2563EB" stroke-width="1.4" fill="#FFFFFF"/>' +
+            '<text x="58" y="96" text-anchor="middle" fill="#1D4ED8" font-family="monospace" font-size="10" font-weight="600">TX-SAW</text>' +
+            '<text x="58" y="112" text-anchor="middle" fill="#0F172A" font-family="monospace" font-size="9.5">434 MHz</text>' +
+            '<text x="58" y="128" text-anchor="middle" fill="#475569" font-family="monospace" font-size="8.5">Zg = 50 Ω</text>' +
+            '<line x1="96" y1="84" x2="128" y2="84" stroke="#475569" stroke-width="1.4"/>' +
+            '<line x1="96" y1="130" x2="128" y2="130" stroke="#475569" stroke-width="1.4"/>' +
+            '<rect x="128" y="68" width="58" height="78" rx="5" stroke="#475569" stroke-width="1.3" fill="#EFF6FF"/>' +
+            '<text x="157" y="98" text-anchor="middle" fill="#0F172A" font-family="monospace" font-size="9" font-weight="600">WBC9-1L</text>' +
+            '<text x="157" y="114" text-anchor="middle" fill="#2563EB" font-family="monospace" font-size="9.5" font-weight="600">1 : 9</text>' +
+            '<text x="157" y="130" text-anchor="middle" fill="#475569" font-family="monospace" font-size="8">RF Xfmr</text>' +
+            '<line x1="186" y1="76" x2="412" y2="76" stroke="#334155" stroke-width="1.8"/>' +
+            '<line x1="186" y1="138" x2="412" y2="138" stroke="#334155" stroke-width="1.8"/>' +
+            '<path d="M190 107 Q 218 68, 246 107 Q 274 146, 302 107 Q 330 68, 358 107 Q 385 145, 410 107" stroke="#2563EB" stroke-width="1.7" fill="none"/>' +
+            '<path d="M190 107 Q 218 146, 246 107 Q 274 68, 302 107 Q 330 146, 358 107 Q 385 69, 410 107" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1.3" stroke-dasharray="3 3" fill="none"/>' +
+            '<text x="300" y="58" text-anchor="middle" fill="#1D4ED8" font-family="monospace" font-size="9.5" font-weight="600">Ligne de Lecher · l = 1,5 m (Zc ≈ 390 Ω)</text>' +
+            '<circle cx="330" cy="76" r="3" fill="#EA580C"/>' +
+            '<line x1="330" y1="79" x2="330" y2="168" stroke="#EA580C" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>' +
+            '<rect x="276" y="168" width="112" height="28" rx="4" stroke="#2563EB" stroke-width="1.2" fill="#FFFFFF"/>' +
+            '<text x="332" y="185" text-anchor="middle" fill="#0F172A" font-family="monospace" font-size="8.5" font-weight="500">Schottky · τ = 22 µs</text>' +
+            '<text x="58" y="176" text-anchor="middle" fill="#475569" font-family="monospace" font-size="8.5">NanoVNA · RTL-SDR</text>' +
             '</svg>';
         } else if (type === 'boost_mppt') {
           svgWrap.innerHTML =
             '<svg class="h-full w-full max-w-[440px]" viewBox="0 0 440 220" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-            '<rect x="22" y="72" width="66" height="84" rx="6" stroke="#06B6D4" stroke-width="1.4" fill="rgba(6,182,212,0.07)"/>' +
-            '<text x="55" y="104" text-anchor="middle" fill="#22D3EE" font-family="monospace" font-size="10" font-weight="600">PV 5 W</text>' +
-            '<text x="55" y="120" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="8.5">I-V / P-V</text>' +
-            '<text x="55" y="136" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="8">Re(D)</text>' +
-            '<line x1="88" y1="84" x2="116" y2="84" stroke="#94A3B8" stroke-width="1.5"/>' +
-            '<path d="M116 84 C122 70,132 70,138 84 C144 70,154 70,160 84 C166 70,176 70,182 84" stroke="#22D3EE" stroke-width="1.6" fill="none"/>' +
-            '<text x="149" y="64" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="8.5">L = 10 mH</text>' +
-            '<line x1="182" y1="84" x2="236" y2="84" stroke="#94A3B8" stroke-width="1.5"/>' +
-            '<polygon points="236,75 236,93 252,84" fill="rgba(6,182,212,0.25)" stroke="#22D3EE" stroke-width="1.4"/>' +
-            '<line x1="252" y1="74" x2="252" y2="94" stroke="#22D3EE" stroke-width="1.6"/>' +
-            '<text x="244" y="64" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="8.5">FR105</text>' +
-            '<line x1="252" y1="84" x2="292" y2="84" stroke="#94A3B8" stroke-width="1.5"/>' +
-            '<line x1="208" y1="84" x2="208" y2="116" stroke="#94A3B8" stroke-width="1.4"/>' +
-            '<rect x="188" y="116" width="40" height="26" rx="4" stroke="#06B6D4" stroke-width="1.3" fill="rgba(6,182,212,0.09)"/>' +
-            '<text x="208" y="132" text-anchor="middle" fill="#22D3EE" font-family="monospace" font-size="8">IRF1104</text>' +
-            '<line x1="208" y1="142" x2="208" y2="156" stroke="#94A3B8" stroke-width="1.4"/>' +
-            '<line x1="88" y1="156" x2="292" y2="156" stroke="#64748B" stroke-width="1.4"/>' +
-            '<text x="208" y="176" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="8.5">PWM (D = 0,1..0,9) · Shunt</text>' +
-            '<rect x="308" y="54" width="112" height="122" rx="6" stroke="#1F2937" stroke-width="1.3" fill="rgba(9,13,20,0.9)"/>' +
-            '<path d="M322 154 L322 72 M322 154 L408 154" stroke="#475569" stroke-width="1.1"/>' +
-            '<path d="M324 152 Q 358 142, 374 86 Q 388 84, 398 152" stroke="#22D3EE" stroke-width="1.7" fill="none"/>' +
-            '<circle cx="376" cy="91" r="3.5" fill="#22D3EE"/>' +
-            '<text x="374" y="77" text-anchor="middle" fill="#22D3EE" font-family="monospace" font-size="8.5" font-weight="600">MPP</text>' +
-            '<text x="365" y="168" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="8">P(V) · MPPT</text>' +
+            '<rect x="22" y="72" width="66" height="84" rx="6" stroke="#2563EB" stroke-width="1.4" fill="#FFFFFF"/>' +
+            '<text x="55" y="104" text-anchor="middle" fill="#1D4ED8" font-family="monospace" font-size="10" font-weight="600">PV 5 W</text>' +
+            '<text x="55" y="120" text-anchor="middle" fill="#0F172A" font-family="monospace" font-size="8.5">I-V / P-V</text>' +
+            '<text x="55" y="136" text-anchor="middle" fill="#475569" font-family="monospace" font-size="8">Re(D)</text>' +
+            '<line x1="88" y1="84" x2="116" y2="84" stroke="#334155" stroke-width="1.5"/>' +
+            '<path d="M116 84 C122 70,132 70,138 84 C144 70,154 70,160 84 C166 70,176 70,182 84" stroke="#2563EB" stroke-width="1.7" fill="none"/>' +
+            '<text x="149" y="64" text-anchor="middle" fill="#0F172A" font-family="monospace" font-size="8.5" font-weight="600">L = 10 mH</text>' +
+            '<line x1="182" y1="84" x2="236" y2="84" stroke="#334155" stroke-width="1.5"/>' +
+            '<polygon points="236,75 236,93 252,84" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.4"/>' +
+            '<line x1="252" y1="74" x2="252" y2="94" stroke="#2563EB" stroke-width="1.6"/>' +
+            '<text x="244" y="64" text-anchor="middle" fill="#334155" font-family="monospace" font-size="8.5" font-weight="600">FR105</text>' +
+            '<line x1="252" y1="84" x2="292" y2="84" stroke="#334155" stroke-width="1.5"/>' +
+            '<line x1="208" y1="84" x2="208" y2="116" stroke="#334155" stroke-width="1.4"/>' +
+            '<rect x="188" y="116" width="40" height="26" rx="4" stroke="#2563EB" stroke-width="1.3" fill="#FFFFFF"/>' +
+            '<text x="208" y="132" text-anchor="middle" fill="#1D4ED8" font-family="monospace" font-size="8" font-weight="600">IRF1104</text>' +
+            '<line x1="208" y1="142" x2="208" y2="156" stroke="#334155" stroke-width="1.4"/>' +
+            '<line x1="88" y1="156" x2="292" y2="156" stroke="#475569" stroke-width="1.4"/>' +
+            '<text x="208" y="176" text-anchor="middle" fill="#475569" font-family="monospace" font-size="8.5">PWM (D = 0,1..0,9) · Shunt</text>' +
+            '<rect x="308" y="54" width="112" height="122" rx="6" stroke="#CBD5E1" stroke-width="1.3" fill="#FFFFFF"/>' +
+            '<path d="M322 154 L322 72 M322 154 L408 154" stroke="#64748B" stroke-width="1.1"/>' +
+            '<path d="M324 152 Q 358 142, 374 86 Q 388 84, 398 152" stroke="#2563EB" stroke-width="1.8" fill="none"/>' +
+            '<circle cx="376" cy="91" r="3.5" fill="#EA580C"/>' +
+            '<text x="374" y="77" text-anchor="middle" fill="#EA580C" font-family="monospace" font-size="8.5" font-weight="600">MPP</text>' +
+            '<text x="365" y="168" text-anchor="middle" fill="#475569" font-family="monospace" font-size="8">P(V) · MPPT</text>' +
             '</svg>';
         } else if (type === 'analog_mosfet') {
           svgWrap.innerHTML =
             '<svg class="h-full w-full max-w-[440px]" viewBox="0 0 440 220" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-            '<rect x="22" y="54" width="174" height="124" rx="6" stroke="#1F2937" stroke-width="1.3" fill="rgba(9,13,20,0.85)"/>' +
-            '<text x="109" y="73" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="9" font-weight="600">Push-Pull BS170 / BS250</text>' +
-            '<path d="M36 122 Q 56 84, 76 122 Q 96 160, 116 122 Q 136 84, 156 122 Q 170 148, 182 122" stroke="#22D3EE" stroke-width="1.7" fill="none"/>' +
-            '<line x1="34" y1="122" x2="184" y2="122" stroke="#334155" stroke-width="1" stroke-dasharray="3 3"/>' +
-            '<text x="109" y="164" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="8"> Polarisation 1N4148 (0 distorsion)</text>' +
-            '<rect x="214" y="54" width="204" height="124" rx="6" stroke="#1F2937" stroke-width="1.3" fill="rgba(9,13,20,0.85)"/>' +
-            '<text x="316" y="73" text-anchor="middle" fill="#22D3EE" font-family="monospace" font-size="9" font-weight="600">AOP LF356 · Bode</text>' +
-            '<path d="M234 154 L234 82 M234 154 L402 154" stroke="#475569" stroke-width="1.1"/>' +
-            '<path d="M236 96 L322 96 Q 338 96, 350 110 L396 150" stroke="#06B6D4" stroke-width="1.8" fill="none"/>' +
-            '<line x1="336" y1="84" x2="336" y2="154" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.1" stroke-dasharray="2.5 2.5"/>' +
-            '<text x="276" y="90" fill="#E2E8F0" font-family="monospace" font-size="8.5">+35 dB</text>' +
-            '<text x="342" y="102" fill="#22D3EE" font-family="monospace" font-size="8">fc = 20 kHz</text>' +
-            '<text x="318" y="168" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="8">GBW · Slew-Rate · Schmitt</text>' +
+            '<rect x="22" y="54" width="174" height="124" rx="6" stroke="#CBD5E1" stroke-width="1.3" fill="#FFFFFF"/>' +
+            '<text x="109" y="73" text-anchor="middle" fill="#0F172A" font-family="monospace" font-size="9" font-weight="600">Push-Pull BS170 / BS250</text>' +
+            '<path d="M36 122 Q 56 84, 76 122 Q 96 160, 116 122 Q 136 84, 156 122 Q 170 148, 182 122" stroke="#2563EB" stroke-width="1.8" fill="none"/>' +
+            '<line x1="34" y1="122" x2="184" y2="122" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 3"/>' +
+            '<text x="109" y="164" text-anchor="middle" fill="#475569" font-family="monospace" font-size="8">Polarisation 1N4148 (0 distorsion)</text>' +
+            '<rect x="214" y="54" width="204" height="124" rx="6" stroke="#CBD5E1" stroke-width="1.3" fill="#FFFFFF"/>' +
+            '<text x="316" y="73" text-anchor="middle" fill="#1D4ED8" font-family="monospace" font-size="9" font-weight="600">AOP LF356 · Bode</text>' +
+            '<path d="M234 154 L234 82 M234 154 L402 154" stroke="#64748B" stroke-width="1.1"/>' +
+            '<path d="M236 96 L322 96 Q 338 96, 350 110 L396 150" stroke="#2563EB" stroke-width="1.9" fill="none"/>' +
+            '<line x1="336" y1="84" x2="336" y2="154" stroke="#EA580C" stroke-opacity="0.75" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>' +
+            '<text x="276" y="90" fill="#0F172A" font-family="monospace" font-size="8.5" font-weight="600">+35 dB</text>' +
+            '<text x="342" y="102" fill="#EA580C" font-family="monospace" font-size="8" font-weight="600">fc = 20 kHz</text>' +
+            '<text x="318" y="168" text-anchor="middle" fill="#475569" font-family="monospace" font-size="8">GBW · Slew-Rate · Schmitt</text>' +
             '</svg>';
         }
 
@@ -5314,13 +6032,13 @@
             grid[r] = rowArr;
           }
 
-          // Lignes de flux horizontales (surfaces magnétiques)
+          // Lignes de flux horizontales (surfaces magnétiques sur papier Blueprint clair)
           ctx.lineWidth = 1;
           for (let r = 0; r < rows; r++) {
             const isPlasmaLine = r % 3 === 1;
             ctx.strokeStyle = isPlasmaLine
-              ? 'rgba(6, 182, 212, 0.10)'
-              : 'rgba(51, 65, 85, 0.24)';
+              ? 'rgba(37, 99, 235, 0.11)'
+              : 'rgba(148, 163, 184, 0.18)';
             ctx.beginPath();
             for (let c = 0; c < cols; c++) {
               const pt = grid[r][c];
@@ -5331,7 +6049,7 @@
           }
 
           // Lignes méridiennes verticales très discrètes
-          ctx.strokeStyle = 'rgba(31, 41, 55, 0.32)';
+          ctx.strokeStyle = 'rgba(203, 213, 225, 0.28)';
           for (let c = 0; c < cols; c++) {
             ctx.beginPath();
             for (let r = 0; r < rows; r++) {
@@ -5342,42 +6060,42 @@
             ctx.stroke();
           }
 
-          // Particules / nœuds de champ discrets
+          // Particules / nœuds de champ discrets en bleu cobalt
           for (let r = 0; r < rows; r++) {
             for (let c = 0; c < cols; c++) {
               if ((r + c) % 2 !== 0) continue;
               const pt = grid[r][c];
-              let alpha = 0.18;
-              let rad = 1.15;
+              let alpha = 0.16;
+              let rad = 1.1;
               if (pointer.strength > 0.01) {
                 const dx = pt.x - pointer.x;
                 const dy = pt.y - pointer.y;
                 const d = Math.sqrt(dx * dx + dy * dy);
                 if (d < 180) {
                   const boost = (1 - d / 180) * pointer.strength;
-                  alpha += boost * 0.45;
-                  rad += boost * 0.9;
+                  alpha += boost * 0.42;
+                  rad += boost * 0.85;
                 }
               }
-              ctx.fillStyle = 'rgba(6, 182, 212, ' + alpha.toFixed(3) + ')';
+              ctx.fillStyle = 'rgba(37, 99, 235, ' + alpha.toFixed(3) + ')';
               ctx.beginPath();
               ctx.arc(pt.x, pt.y, rad, 0, Math.PI * 2);
               ctx.fill();
             }
           }
 
-          // Fondu radial doux sur les bords pour préserver le contraste typographique
+          // Fondu radial clair vers le papier Blueprint (#F6F8FC) pour préserver la lisibilité
           const vignette = ctx.createRadialGradient(
-            width * 0.68,
+            width * 0.65,
             height * 0.42,
-            width * 0.08,
+            width * 0.1,
             width * 0.52,
             height * 0.5,
-            Math.max(width, height) * 0.72
+            Math.max(width, height) * 0.76
           );
-          vignette.addColorStop(0, 'rgba(11, 15, 23, 0)');
-          vignette.addColorStop(0.65, 'rgba(11, 15, 23, 0.42)');
-          vignette.addColorStop(1, 'rgba(11, 15, 23, 0.94)');
+          vignette.addColorStop(0, 'rgba(246, 248, 252, 0)');
+          vignette.addColorStop(0.7, 'rgba(246, 248, 252, 0.35)');
+          vignette.addColorStop(1, 'rgba(246, 248, 252, 0.88)');
           ctx.fillStyle = vignette;
           ctx.fillRect(0, 0, width, height);
 
@@ -5487,6 +6205,16 @@
               nextBtn.focus();
               nextBtn.click();
             }
+          }
+        });
+      });
+
+      // Accès direct aux études de cas depuis les 3 cartes "Projets clés & académiques" du Hero
+      document.querySelectorAll('[data-hero-project]').forEach(function (cardBtn) {
+        cardBtn.addEventListener('click', function () {
+          const projId = cardBtn.getAttribute('data-hero-project');
+          if (projId) {
+            openProjectModal(projId, cardBtn);
           }
         });
       });
