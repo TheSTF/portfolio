@@ -1008,6 +1008,11 @@
       will-change: auto;
     }
 
+    /* Alignement des ancres sous la barre fixe (74px) */
+    .scroll-mt-16 {
+      scroll-margin-top: 76px !important;
+    }
+
     /* Respect strict de prefers-reduced-motion */
     @media (prefers-reduced-motion: reduce) {
       html {
@@ -1085,6 +1090,14 @@
           ACCUEIL
         </a>
         <a
+          href="#parcours"
+          data-nav-link="parcours"
+          data-i18n="nav_background"
+          class="bp-nav-link whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma rounded"
+        >
+          FORMATION
+        </a>
+        <a
           href="#projets"
           data-nav-link="projets"
           data-i18n="nav_projects"
@@ -1099,14 +1112,6 @@
           class="bp-nav-link whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma rounded"
         >
           DÉMARCHE
-        </a>
-        <a
-          href="#parcours"
-          data-nav-link="parcours"
-          data-i18n="nav_background"
-          class="bp-nav-link whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma rounded"
-        >
-          FORMATION
         </a>
         <a
           href="#competences"
@@ -1202,6 +1207,15 @@
           ACCUEIL
         </a>
         <a
+          href="#parcours"
+          data-mobile-link
+          data-nav-link="parcours"
+          data-i18n="nav_background"
+          class="flex min-h-[44px] items-center justify-between border-b border-line/60 px-1 py-2.5 font-condensed text-base font-bold uppercase text-slate-200 transition-colors hover:text-plasma focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma rounded"
+        >
+          FORMATION
+        </a>
+        <a
           href="#projets"
           data-mobile-link
           data-nav-link="projets"
@@ -1218,15 +1232,6 @@
           class="flex min-h-[44px] items-center justify-between border-b border-line/60 px-1 py-2.5 font-condensed text-base font-bold uppercase text-slate-200 transition-colors hover:text-plasma focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma rounded"
         >
           DÉMARCHE
-        </a>
-        <a
-          href="#parcours"
-          data-mobile-link
-          data-nav-link="parcours"
-          data-i18n="nav_background"
-          class="flex min-h-[44px] items-center justify-between border-b border-line/60 px-1 py-2.5 font-condensed text-base font-bold uppercase text-slate-200 transition-colors hover:text-plasma focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma rounded"
-        >
-          FORMATION
         </a>
         <a
           href="#competences"
@@ -1601,14 +1606,405 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 01 : FAÇON DE TRAVAILLER & VUE D'ENSEMBLE DES 4 ÉTAPES         -->
+    <!-- SECTION 01 : FORMATION & EXPÉRIENCES (Rail asymétrique + 2 colonnes)    -->
+    <!-- ===================================================================== -->
+    <section id="parcours" class="scroll-mt-16 border-b border-line/80 py-20 sm:py-24">
+      <div class="rd-container">
+        <div class="rd-editorial-split">
+          <!-- Rail gauche -->
+          <div class="reveal rd-rail-sticky">
+            <span class="rd-section-signet" data-i18n="signet_01">01 · FORMATION</span>
+            <h2 class="mt-3 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-50" data-i18n="sec_background_title">
+              Parcours &amp; Expériences
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-slate-400" data-i18n="sec_background_desc">
+              Cycle ingénieur en systèmes embarqués, classes préparatoires scientifiques, recherche sur la fusion nucléaire et engagements de terrain.
+            </p>
+            <p class="rd-rail-rule font-mono text-[11px] text-slate-400 leading-relaxed" data-i18n="sec_background_meta">
+              Formation &amp; Recherche · Expériences &amp; Engagements
+            </p>
+          </div>
+
+          <!-- Colonne principale droite : Chronologie 2 colonnes + Langues & Intérêts -->
+          <div>
+            <div id="parcours-timeline" class="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-8">
+              <!-- Colonne 1 : Formation & Recherche -->
+              <div class="reveal" data-reveal-delay="0">
+                <div class="flex items-baseline justify-between gap-2 pb-4 border-b border-line/80">
+                  <h3 class="text-base font-semibold tracking-tight text-slate-100" data-i18n="col_edu_heading">
+                    Formation &amp; Recherche
+                  </h3>
+                  <span class="font-mono text-[11px] text-plasma tabular-nums">01A</span>
+                </div>
+
+                <div class="relative mt-6 pl-6">
+                  <div class="pointer-events-none absolute top-2 bottom-2 left-[5px] w-px bg-line" aria-hidden="true"></div>
+
+                  <ol class="space-y-5">
+                    <!-- Polytech Grenoble -->
+                    <li class="relative">
+                      <span
+                        class="absolute top-6 -left-6 flex h-[11px] w-[11px] items-center justify-center rounded-full border border-plasma bg-canvas"
+                        aria-hidden="true"
+                      ></span>
+                      <article class="rounded border border-line bg-surface p-5">
+                        <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                          <span class="font-mono text-xs font-medium text-plasma tabular-nums" data-i18n="edu_1_period">
+                            2025 – Présent
+                          </span>
+                          <span class="font-mono text-[11px] text-slate-400" data-i18n="edu_1_location">
+                            Saint-Martin-d'Hères
+                          </span>
+                        </div>
+                        <h4 class="mt-2 text-base font-semibold tracking-tight text-slate-50" data-i18n="edu_1_school">
+                          Polytech Grenoble (Grenoble INP - UGA)
+                        </h4>
+                        <p class="mt-1 text-sm font-medium text-slate-300" data-i18n="edu_1_degree">
+                          Diplôme d'Ingénieur IESE (Informatique et Électronique des Systèmes Embarqués)
+                        </p>
+                        <p class="mt-2.5 text-sm leading-relaxed text-slate-400" data-i18n="edu_1_details">
+                          Cours clés : Microcontrôleurs, C Bare-Metal &amp; Assembleur ARM, Électronique Analogique, RF &amp; de Puissance, Automatique &amp; API (Siemens TIA Portal), Traitement du Signal.
+                        </p>
+                      </article>
+                    </li>
+
+                    <!-- CPGE ESTEM -->
+                    <li class="relative">
+                      <span
+                        class="absolute top-6 -left-6 flex h-[11px] w-[11px] items-center justify-center rounded-full border border-slate-500 bg-canvas"
+                        aria-hidden="true"
+                      ></span>
+                      <article class="rounded border border-line bg-surface p-5">
+                        <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                          <span class="font-mono text-xs font-medium text-slate-400 tabular-nums" data-i18n="edu_2_period">
+                            2023 – 2025
+                          </span>
+                          <span class="font-mono text-[11px] text-slate-400" data-i18n="edu_2_location">
+                            Casablanca
+                          </span>
+                        </div>
+                        <h4 class="mt-2 text-base font-semibold tracking-tight text-slate-50" data-i18n="edu_2_school">
+                          ESTEM, Casablanca
+                        </h4>
+                        <p class="mt-1 text-sm font-medium text-slate-300" data-i18n="edu_2_degree">
+                          CPGE Scientifique MPSI / MP
+                        </p>
+                        <p class="mt-2.5 text-sm leading-relaxed text-slate-400" data-i18n="edu_2_details">
+                          Mathématiques, Physique, Électromagnétisme, Thermodynamique et Sciences de l'Ingénieur.
+                        </p>
+                      </article>
+                    </li>
+
+                    <!-- TIPE Fusion Nucléaire -->
+                    <li class="relative">
+                      <span
+                        class="absolute top-6 -left-6 flex h-[11px] w-[11px] items-center justify-center rounded-full border border-slate-500 bg-canvas"
+                        aria-hidden="true"
+                      ></span>
+                      <article class="rounded border border-line bg-surface p-5">
+                        <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                          <span class="font-mono text-xs font-medium text-slate-400 tabular-nums" data-i18n="edu_3_period">
+                            2024 – 2025
+                          </span>
+                          <span class="font-mono text-[11px] text-slate-400" data-i18n="edu_3_location">
+                            CPGE · Recherche
+                          </span>
+                        </div>
+                        <h4 class="mt-2 text-base font-semibold tracking-tight text-slate-50" data-i18n="edu_3_school">
+                          Projet de recherche TIPE (CPGE)
+                        </h4>
+                        <p class="mt-1 text-sm font-medium text-slate-300" data-i18n="edu_3_degree">
+                          « Production d'énergie électrique par fusion nucléaire contrôlée »
+                        </p>
+                        <p class="mt-2.5 text-sm leading-relaxed text-slate-400" data-i18n="edu_3_details">
+                          Étude scientifique approfondie portant sur le confinement magnétique, la physique des plasmas et le bilan énergétique.
+                        </p>
+                      </article>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+
+              <!-- Colonne 2 : Expériences & Engagements -->
+              <div class="reveal" data-reveal-delay="60">
+                <div class="flex items-baseline justify-between gap-2 pb-4 border-b border-line/80">
+                  <h3 class="text-base font-semibold tracking-tight text-slate-100" data-i18n="col_exp_heading">
+                    Expériences &amp; Engagements
+                  </h3>
+                  <span class="font-mono text-[11px] text-plasma tabular-nums">01B</span>
+                </div>
+
+                <div class="relative mt-6 pl-6">
+                  <div class="pointer-events-none absolute top-2 bottom-2 left-[5px] w-px bg-line" aria-hidden="true"></div>
+
+                  <ol class="space-y-5">
+                    <!-- Superbagnères -->
+                    <li class="relative">
+                      <span
+                        class="absolute top-6 -left-6 flex h-[11px] w-[11px] items-center justify-center rounded-full border border-plasma bg-canvas"
+                        aria-hidden="true"
+                      ></span>
+                      <article class="rounded border border-line bg-surface p-5">
+                        <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                          <span class="font-mono text-xs font-medium text-plasma tabular-nums" data-i18n="exp_1_period">
+                            Juil. – Août 2026
+                          </span>
+                          <span class="font-mono text-[11px] text-slate-400" data-i18n="exp_1_org">
+                            Village Club de Superbagnères, Luchon
+                          </span>
+                        </div>
+                        <h4 class="mt-2 text-base font-semibold tracking-tight text-slate-50" data-i18n="exp_1_title">
+                          Serveur polyvalent (saisonnier)
+                        </h4>
+                        <p class="mt-2 text-sm leading-relaxed text-slate-400" data-i18n="exp_1_desc">
+                          Gestion d'un service de restauration à forte cadence en équipe, rigueur, organisation et sang-froid lors des pics d'activité.
+                        </p>
+                      </article>
+                    </li>
+
+                    <!-- Ambassadeur JPO Polytech Grenoble -->
+                    <li class="relative">
+                      <span
+                        class="absolute top-6 -left-6 flex h-[11px] w-[11px] items-center justify-center rounded-full border border-slate-500 bg-canvas"
+                        aria-hidden="true"
+                      ></span>
+                      <article class="rounded border border-line bg-surface p-5">
+                        <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                          <span class="font-mono text-xs font-medium text-slate-400 tabular-nums" data-i18n="exp_jpo_period">
+                            Fév. – Avril 2026
+                          </span>
+                          <span class="font-mono text-[11px] text-slate-400" data-i18n="exp_jpo_org">
+                            Polytech Grenoble — Grenoble INP
+                          </span>
+                        </div>
+                        <h4 class="mt-2 text-base font-semibold tracking-tight text-slate-50" data-i18n="exp_jpo_title">
+                          Étudiant associé — Journées Portes Ouvertes (IESE)
+                        </h4>
+                        <p class="mt-2 text-sm leading-relaxed text-slate-400" data-i18n="exp_jpo_desc">
+                          Représentation du département systèmes embarqués (IESE), démonstration de prototypes matériels et orientation des futurs élèves-ingénieurs et de leurs familles.
+                        </p>
+                      </article>
+                    </li>
+
+                    <!-- Complétude -->
+                    <li class="relative">
+                      <span
+                        class="absolute top-6 -left-6 flex h-[11px] w-[11px] items-center justify-center rounded-full border border-slate-500 bg-canvas"
+                        aria-hidden="true"
+                      ></span>
+                      <article class="rounded border border-line bg-surface p-5">
+                        <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                          <span class="font-mono text-xs font-medium text-slate-400 tabular-nums" data-i18n="exp_2_period">
+                            Janv. – Avril 2026
+                          </span>
+                          <span class="font-mono text-[11px] text-slate-400" data-i18n="exp_2_org">
+                            Complétude, Grenoble
+                          </span>
+                        </div>
+                        <h4 class="mt-2 text-base font-semibold tracking-tight text-slate-50" data-i18n="exp_2_title">
+                          Professeur particulier (Maths &amp; Physique)
+                        </h4>
+                        <p class="mt-2 text-sm leading-relaxed text-slate-400" data-i18n="exp_2_desc">
+                          Accompagnement académique individualisé, méthodologie de résolution de problèmes et préparation aux examens.
+                        </p>
+                      </article>
+                    </li>
+
+                    <!-- Polyprimaire -->
+                    <li class="relative">
+                      <span
+                        class="absolute top-6 -left-6 flex h-[11px] w-[11px] items-center justify-center rounded-full border border-slate-500 bg-canvas"
+                        aria-hidden="true"
+                      ></span>
+                      <article class="rounded border border-line bg-surface p-5">
+                        <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                          <span class="font-mono text-xs font-medium text-slate-400 tabular-nums" data-i18n="exp_3_period">
+                            2025 – 2026
+                          </span>
+                          <span class="font-mono text-[11px] text-slate-400" data-i18n="exp_3_org">
+                            Polytech Grenoble
+                          </span>
+                        </div>
+                        <h4 class="mt-2 text-base font-semibold tracking-tight text-slate-50" data-i18n="exp_3_title">
+                          Projet Polyprimaire
+                        </h4>
+                        <p class="mt-2 text-sm leading-relaxed text-slate-400" data-i18n="exp_3_desc">
+                          Conception en équipe de 7 de scripts d'acquisition capteurs sur robots mBot Ranger (Arduino/mBlock) et animation d'ateliers d'initiation à la robotique en école primaire.
+                        </p>
+                      </article>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+
+            <!-- Encart compact : Langues & Centres d'intérêt -->
+            <div class="reveal mt-10 rounded border border-line bg-surface p-6" data-reveal-delay="80">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-line/80">
+                <h3 class="font-mono text-xs font-medium text-plasma" data-i18n="extra_heading">
+                  Langues &amp; Centres d'intérêt
+                </h3>
+                <span class="font-mono text-[11px] text-slate-400" data-i18n="extra_meta">
+                  Profil complémentaire
+                </span>
+              </div>
+
+              <div class="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2">
+                <!-- Langues -->
+                <div>
+                  <p class="font-mono text-xs font-medium text-slate-300" data-i18n="extra_lang_label">
+                    Langues
+                  </p>
+                  <div class="mt-2.5 flex flex-wrap gap-2">
+                    <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="extra_lang_fr">
+                      Français — langue maternelle
+                    </span>
+                    <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="extra_lang_en">
+                      Anglais — B2 (préparation TOEIC)
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Centres d'intérêt -->
+                <div>
+                  <p class="font-mono text-xs font-medium text-slate-300" data-i18n="extra_interests_label">
+                    Centres d'intérêt
+                  </p>
+                  <p class="mt-2.5 text-sm leading-relaxed text-slate-400" data-i18n="extra_interests_text">
+                    Veille scientifique sur la fusion nucléaire (revues Nuclear Fusion et Fusion Engineering and Design), basketball, philosophie, cuisine.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 02 : PROJETS & TRAVAUX PRATIQUES                               -->
+    <!-- ===================================================================== -->
+    <section id="projets" class="scroll-mt-16 border-b border-line/80 py-20 sm:py-24">
+      <div class="rd-container">
+        <div class="reveal flex flex-col gap-3 md:flex-row md:items-end md:justify-between border-b border-line pb-6">
+          <div>
+            <span class="rd-section-signet" data-i18n="signet_02">02 · PROJETS</span>
+            <h2 class="mt-3 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-50" data-i18n="sec_projects_title">
+              Projets &amp; travaux pratiques
+            </h2>
+            <p class="mt-2.5 max-w-2xl text-sm sm:text-[15px] leading-relaxed text-slate-400" data-i18n="sec_projects_desc">
+              11 réalisations personnelles et académiques — chaque carte précise le cadre du travail (projet personnel, équipe ou TP), les mesures obtenues et l'accès au code lorsqu'un dépôt public existe.
+            </p>
+          </div>
+          <p class="font-mono text-xs text-slate-400 shrink-0" data-i18n="sec_projects_meta">
+            Embarqué &amp; PCB · Électronique · Automatique · Simulation &amp; IA
+          </p>
+        </div>
+
+        <!-- Barre de filtres interactifs (5 catégories) + compteur -->
+        <div class="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div
+            id="projets-filters"
+            role="group"
+            aria-label="Filtrer les projets par catégorie"
+            data-i18n-aria="filter_group_aria"
+            class="flex flex-wrap items-center gap-2"
+          >
+            <button
+              type="button"
+              data-filter-btn="all"
+              aria-pressed="true"
+              data-i18n="filter_all"
+              class="min-h-[38px] whitespace-nowrap shrink-0 rounded border px-3.5 py-2 font-mono text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+            >
+              Tous
+            </button>
+            <button
+              type="button"
+              data-filter-btn="embedded-pcb"
+              aria-pressed="false"
+              data-i18n="filter_embedded_pcb"
+              class="min-h-[38px] whitespace-nowrap shrink-0 rounded border px-3.5 py-2 font-mono text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+            >
+              Embarqué &amp; PCB
+            </button>
+            <button
+              type="button"
+              data-filter-btn="electronics-power"
+              aria-pressed="false"
+              data-i18n="filter_electronics_power"
+              class="min-h-[38px] whitespace-nowrap shrink-0 rounded border px-3.5 py-2 font-mono text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+            >
+              Électronique, RF &amp; Puissance
+            </button>
+            <button
+              type="button"
+              data-filter-btn="control-signal"
+              aria-pressed="false"
+              data-i18n="filter_control_signal"
+              class="min-h-[38px] whitespace-nowrap shrink-0 rounded border px-3.5 py-2 font-mono text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+            >
+              Automatique &amp; Signal
+            </button>
+            <button
+              type="button"
+              data-filter-btn="sim-ai-soft"
+              aria-pressed="false"
+              data-i18n="filter_sim_ai_soft"
+              class="min-h-[38px] whitespace-nowrap shrink-0 rounded border px-3.5 py-2 font-mono text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+            >
+              Simulation, IA &amp; Logiciel
+            </button>
+          </div>
+
+          <p id="projets-count" class="font-mono text-xs text-slate-400 tabular-nums whitespace-nowrap shrink-0" aria-live="polite">
+            11 / 11 projets
+          </p>
+        </div>
+
+        <!-- Niveau 1 : Projets principaux -->
+        <div id="projets-featured-wrap" class="reveal mt-9" data-reveal-delay="30">
+          <div class="flex items-baseline justify-between gap-3 border-b border-line/80 pb-3">
+            <div class="flex items-baseline gap-2.5">
+              <span class="font-mono text-xs font-medium text-plasma tabular-nums">02A</span>
+              <h3 class="text-base font-semibold tracking-tight text-slate-100" data-i18n="projects_featured_heading">
+                Projets principaux
+              </h3>
+            </div>
+            <span id="projets-featured-count" class="font-mono text-[11px] text-slate-400 tabular-nums">
+              4 / 4
+            </span>
+          </div>
+          <div id="projets-featured-container" class="rd-featured-editorial-grid has-four-featured mt-6"></div>
+        </div>
+
+        <!-- Niveau 2 : Autres projets, TP & bureaux d'études -->
+        <div id="projets-other-wrap" class="reveal mt-12" data-reveal-delay="60">
+          <div class="flex items-baseline justify-between gap-3 border-b border-line/80 pb-3">
+            <div class="flex items-baseline gap-2.5">
+              <span class="font-mono text-xs font-medium text-slate-400 tabular-nums">02B</span>
+              <h3 class="text-base font-semibold tracking-tight text-slate-100" data-i18n="projects_other_heading">
+                Autres projets, TP &amp; bureaux d'études
+              </h3>
+            </div>
+            <span id="projets-other-count" class="font-mono text-[11px] text-slate-400 tabular-nums">
+              7 / 7
+            </span>
+          </div>
+          <div id="projets-other-container" class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 03 : FAÇON DE TRAVAILLER & VUE D'ENSEMBLE DES 4 ÉTAPES         -->
     <!-- ===================================================================== -->
     <section id="demarche" class="scroll-mt-16 border-b border-line/80 py-20 sm:py-24">
       <div class="rd-container">
         <div class="rd-editorial-split">
           <!-- Colonne de marge gauche (Rail sticky sobre) -->
           <div class="reveal rd-rail-sticky">
-            <span class="rd-section-signet" data-i18n="signet_01">01 · DÉMARCHE</span>
+            <span class="rd-section-signet" data-i18n="signet_03">03 · DÉMARCHE</span>
             <h2 class="mt-3 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-50" data-i18n="sec_approach_title">
               Ma façon de travailler
             </h2>
@@ -1854,129 +2250,14 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 02 : PROJETS & TRAVAUX PRATIQUES                               -->
-    <!-- ===================================================================== -->
-    <section id="projets" class="scroll-mt-16 border-b border-line/80 py-20 sm:py-24">
-      <div class="rd-container">
-        <div class="reveal flex flex-col gap-3 md:flex-row md:items-end md:justify-between border-b border-line pb-6">
-          <div>
-            <span class="rd-section-signet" data-i18n="signet_02">02 · PROJETS</span>
-            <h2 class="mt-3 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-50" data-i18n="sec_projects_title">
-              Projets &amp; travaux pratiques
-            </h2>
-            <p class="mt-2.5 max-w-2xl text-sm sm:text-[15px] leading-relaxed text-slate-400" data-i18n="sec_projects_desc">
-              11 réalisations personnelles et académiques — chaque carte précise le cadre du travail (projet personnel, équipe ou TP), les mesures obtenues et l'accès au code lorsqu'un dépôt public existe.
-            </p>
-          </div>
-          <p class="font-mono text-xs text-slate-400 shrink-0" data-i18n="sec_projects_meta">
-            Embarqué &amp; PCB · Électronique · Automatique · Simulation &amp; IA
-          </p>
-        </div>
-
-        <!-- Barre de filtres interactifs (5 catégories) + compteur -->
-        <div class="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div
-            id="projets-filters"
-            role="group"
-            aria-label="Filtrer les projets par catégorie"
-            data-i18n-aria="filter_group_aria"
-            class="flex flex-wrap items-center gap-2"
-          >
-            <button
-              type="button"
-              data-filter-btn="all"
-              aria-pressed="true"
-              data-i18n="filter_all"
-              class="min-h-[38px] whitespace-nowrap shrink-0 rounded border px-3.5 py-2 font-mono text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
-            >
-              Tous
-            </button>
-            <button
-              type="button"
-              data-filter-btn="embedded-pcb"
-              aria-pressed="false"
-              data-i18n="filter_embedded_pcb"
-              class="min-h-[38px] whitespace-nowrap shrink-0 rounded border px-3.5 py-2 font-mono text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
-            >
-              Embarqué &amp; PCB
-            </button>
-            <button
-              type="button"
-              data-filter-btn="electronics-power"
-              aria-pressed="false"
-              data-i18n="filter_electronics_power"
-              class="min-h-[38px] whitespace-nowrap shrink-0 rounded border px-3.5 py-2 font-mono text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
-            >
-              Électronique, RF &amp; Puissance
-            </button>
-            <button
-              type="button"
-              data-filter-btn="control-signal"
-              aria-pressed="false"
-              data-i18n="filter_control_signal"
-              class="min-h-[38px] whitespace-nowrap shrink-0 rounded border px-3.5 py-2 font-mono text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
-            >
-              Automatique &amp; Signal
-            </button>
-            <button
-              type="button"
-              data-filter-btn="sim-ai-soft"
-              aria-pressed="false"
-              data-i18n="filter_sim_ai_soft"
-              class="min-h-[38px] whitespace-nowrap shrink-0 rounded border px-3.5 py-2 font-mono text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
-            >
-              Simulation, IA &amp; Logiciel
-            </button>
-          </div>
-
-          <p id="projets-count" class="font-mono text-xs text-slate-400 tabular-nums whitespace-nowrap shrink-0" aria-live="polite">
-            11 / 11 projets
-          </p>
-        </div>
-
-        <!-- Niveau 1 : Projets principaux -->
-        <div id="projets-featured-wrap" class="reveal mt-9" data-reveal-delay="30">
-          <div class="flex items-baseline justify-between gap-3 border-b border-line/80 pb-3">
-            <div class="flex items-baseline gap-2.5">
-              <span class="font-mono text-xs font-medium text-plasma tabular-nums">02A</span>
-              <h3 class="text-base font-semibold tracking-tight text-slate-100" data-i18n="projects_featured_heading">
-                Projets principaux
-              </h3>
-            </div>
-            <span id="projets-featured-count" class="font-mono text-[11px] text-slate-400 tabular-nums">
-              4 / 4
-            </span>
-          </div>
-          <div id="projets-featured-container" class="rd-featured-editorial-grid has-four-featured mt-6"></div>
-        </div>
-
-        <!-- Niveau 2 : Autres projets, TP & bureaux d'études -->
-        <div id="projets-other-wrap" class="reveal mt-12" data-reveal-delay="60">
-          <div class="flex items-baseline justify-between gap-3 border-b border-line/80 pb-3">
-            <div class="flex items-baseline gap-2.5">
-              <span class="font-mono text-xs font-medium text-slate-400 tabular-nums">02B</span>
-              <h3 class="text-base font-semibold tracking-tight text-slate-100" data-i18n="projects_other_heading">
-                Autres projets, TP &amp; bureaux d'études
-              </h3>
-            </div>
-            <span id="projets-other-count" class="font-mono text-[11px] text-slate-400 tabular-nums">
-              7 / 7
-            </span>
-          </div>
-          <div id="projets-other-container" class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- SECTION 03 : COMPÉTENCES (Mots-clés courts et lisibles)                -->
+    <!-- SECTION 04 : COMPÉTENCES (Mots-clés courts et lisibles)                -->
     <!-- ===================================================================== -->
     <section id="competences" class="scroll-mt-16 border-b border-line/80 py-20 sm:py-24">
       <div class="rd-container">
         <div class="rd-editorial-split">
           <!-- Rail gauche -->
           <div class="reveal rd-rail-sticky">
-            <span class="rd-section-signet" data-i18n="signet_03">03 · COMPÉTENCES</span>
+            <span class="rd-section-signet" data-i18n="signet_04">04 · COMPÉTENCES</span>
             <h2 class="mt-3 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-50" data-i18n="sec_skills_title">
               Compétences
             </h2>
@@ -2137,282 +2418,6 @@
                 <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200">
                   VS Code &amp; LaTeX
                 </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- SECTION 04 : PARCOURS & EXPÉRIENCES (Rail asymétrique + 2 colonnes)    -->
-    <!-- ===================================================================== -->
-    <section id="parcours" class="scroll-mt-16 border-b border-line/80 py-20 sm:py-24">
-      <div class="rd-container">
-        <div class="rd-editorial-split">
-          <!-- Rail gauche -->
-          <div class="reveal rd-rail-sticky">
-            <span class="rd-section-signet" data-i18n="signet_04">04 · PARCOURS</span>
-            <h2 class="mt-3 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-50" data-i18n="sec_background_title">
-              Parcours &amp; Expériences
-            </h2>
-            <p class="mt-3 text-sm leading-relaxed text-slate-400" data-i18n="sec_background_desc">
-              Cycle ingénieur en systèmes embarqués, classes préparatoires scientifiques, recherche sur la fusion nucléaire et engagements de terrain.
-            </p>
-            <p class="rd-rail-rule font-mono text-[11px] text-slate-400 leading-relaxed" data-i18n="sec_background_meta">
-              Formation &amp; Recherche · Expériences &amp; Engagements
-            </p>
-          </div>
-
-          <!-- Colonne principale droite : Chronologie 2 colonnes + Langues & Intérêts -->
-          <div>
-            <div id="parcours-timeline" class="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-8">
-              <!-- Colonne 1 : Formation & Recherche -->
-              <div class="reveal" data-reveal-delay="0">
-                <div class="flex items-baseline justify-between gap-2 pb-4 border-b border-line/80">
-                  <h3 class="text-base font-semibold tracking-tight text-slate-100" data-i18n="col_edu_heading">
-                    Formation &amp; Recherche
-                  </h3>
-                  <span class="font-mono text-[11px] text-plasma tabular-nums">04A</span>
-                </div>
-
-                <div class="relative mt-6 pl-6">
-                  <div class="pointer-events-none absolute top-2 bottom-2 left-[5px] w-px bg-line" aria-hidden="true"></div>
-
-                  <ol class="space-y-5">
-                    <!-- Polytech Grenoble -->
-                    <li class="relative">
-                      <span
-                        class="absolute top-6 -left-6 flex h-[11px] w-[11px] items-center justify-center rounded-full border border-plasma bg-canvas"
-                        aria-hidden="true"
-                      ></span>
-                      <article class="rounded border border-line bg-surface p-5">
-                        <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                          <span class="font-mono text-xs font-medium text-plasma tabular-nums" data-i18n="edu_1_period">
-                            2025 – Présent
-                          </span>
-                          <span class="font-mono text-[11px] text-slate-400" data-i18n="edu_1_location">
-                            Saint-Martin-d'Hères
-                          </span>
-                        </div>
-                        <h4 class="mt-2 text-base font-semibold tracking-tight text-slate-50" data-i18n="edu_1_school">
-                          Polytech Grenoble (Grenoble INP - UGA)
-                        </h4>
-                        <p class="mt-1 text-sm font-medium text-slate-300" data-i18n="edu_1_degree">
-                          Diplôme d'Ingénieur IESE (Informatique et Électronique des Systèmes Embarqués)
-                        </p>
-                        <p class="mt-2.5 text-sm leading-relaxed text-slate-400" data-i18n="edu_1_details">
-                          Cours clés : Microcontrôleurs, C Bare-Metal &amp; Assembleur ARM, Électronique Analogique, RF &amp; de Puissance, Automatique &amp; API (Siemens TIA Portal), Traitement du Signal.
-                        </p>
-                      </article>
-                    </li>
-
-                    <!-- CPGE ESTEM -->
-                    <li class="relative">
-                      <span
-                        class="absolute top-6 -left-6 flex h-[11px] w-[11px] items-center justify-center rounded-full border border-slate-500 bg-canvas"
-                        aria-hidden="true"
-                      ></span>
-                      <article class="rounded border border-line bg-surface p-5">
-                        <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                          <span class="font-mono text-xs font-medium text-slate-400 tabular-nums" data-i18n="edu_2_period">
-                            2023 – 2025
-                          </span>
-                          <span class="font-mono text-[11px] text-slate-400" data-i18n="edu_2_location">
-                            Casablanca
-                          </span>
-                        </div>
-                        <h4 class="mt-2 text-base font-semibold tracking-tight text-slate-50" data-i18n="edu_2_school">
-                          ESTEM, Casablanca
-                        </h4>
-                        <p class="mt-1 text-sm font-medium text-slate-300" data-i18n="edu_2_degree">
-                          CPGE Scientifique MPSI / MP
-                        </p>
-                        <p class="mt-2.5 text-sm leading-relaxed text-slate-400" data-i18n="edu_2_details">
-                          Mathématiques, Physique, Électromagnétisme, Thermodynamique et Sciences de l'Ingénieur.
-                        </p>
-                      </article>
-                    </li>
-
-                    <!-- TIPE Fusion Nucléaire -->
-                    <li class="relative">
-                      <span
-                        class="absolute top-6 -left-6 flex h-[11px] w-[11px] items-center justify-center rounded-full border border-slate-500 bg-canvas"
-                        aria-hidden="true"
-                      ></span>
-                      <article class="rounded border border-line bg-surface p-5">
-                        <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                          <span class="font-mono text-xs font-medium text-slate-400 tabular-nums" data-i18n="edu_3_period">
-                            2024 – 2025
-                          </span>
-                          <span class="font-mono text-[11px] text-slate-400" data-i18n="edu_3_location">
-                            CPGE · Recherche
-                          </span>
-                        </div>
-                        <h4 class="mt-2 text-base font-semibold tracking-tight text-slate-50" data-i18n="edu_3_school">
-                          Projet de recherche TIPE (CPGE)
-                        </h4>
-                        <p class="mt-1 text-sm font-medium text-slate-300" data-i18n="edu_3_degree">
-                          « Production d'énergie électrique par fusion nucléaire contrôlée »
-                        </p>
-                        <p class="mt-2.5 text-sm leading-relaxed text-slate-400" data-i18n="edu_3_details">
-                          Étude scientifique approfondie portant sur le confinement magnétique, la physique des plasmas et le bilan énergétique.
-                        </p>
-                      </article>
-                    </li>
-                  </ol>
-                </div>
-              </div>
-
-              <!-- Colonne 2 : Expériences & Engagements -->
-              <div class="reveal" data-reveal-delay="60">
-                <div class="flex items-baseline justify-between gap-2 pb-4 border-b border-line/80">
-                  <h3 class="text-base font-semibold tracking-tight text-slate-100" data-i18n="col_exp_heading">
-                    Expériences &amp; Engagements
-                  </h3>
-                  <span class="font-mono text-[11px] text-plasma tabular-nums">04B</span>
-                </div>
-
-                <div class="relative mt-6 pl-6">
-                  <div class="pointer-events-none absolute top-2 bottom-2 left-[5px] w-px bg-line" aria-hidden="true"></div>
-
-                  <ol class="space-y-5">
-                    <!-- Superbagnères -->
-                    <li class="relative">
-                      <span
-                        class="absolute top-6 -left-6 flex h-[11px] w-[11px] items-center justify-center rounded-full border border-plasma bg-canvas"
-                        aria-hidden="true"
-                      ></span>
-                      <article class="rounded border border-line bg-surface p-5">
-                        <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                          <span class="font-mono text-xs font-medium text-plasma tabular-nums" data-i18n="exp_1_period">
-                            Juil. – Août 2026
-                          </span>
-                          <span class="font-mono text-[11px] text-slate-400" data-i18n="exp_1_org">
-                            Village Club de Superbagnères, Luchon
-                          </span>
-                        </div>
-                        <h4 class="mt-2 text-base font-semibold tracking-tight text-slate-50" data-i18n="exp_1_title">
-                          Serveur polyvalent (saisonnier)
-                        </h4>
-                        <p class="mt-2 text-sm leading-relaxed text-slate-400" data-i18n="exp_1_desc">
-                          Gestion d'un service de restauration à forte cadence en équipe, rigueur, organisation et sang-froid lors des pics d'activité.
-                        </p>
-                      </article>
-                    </li>
-
-                    <!-- Ambassadeur JPO Polytech Grenoble -->
-                    <li class="relative">
-                      <span
-                        class="absolute top-6 -left-6 flex h-[11px] w-[11px] items-center justify-center rounded-full border border-slate-500 bg-canvas"
-                        aria-hidden="true"
-                      ></span>
-                      <article class="rounded border border-line bg-surface p-5">
-                        <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                          <span class="font-mono text-xs font-medium text-slate-400 tabular-nums" data-i18n="exp_jpo_period">
-                            Fév. – Avril 2026
-                          </span>
-                          <span class="font-mono text-[11px] text-slate-400" data-i18n="exp_jpo_org">
-                            Polytech Grenoble — Grenoble INP
-                          </span>
-                        </div>
-                        <h4 class="mt-2 text-base font-semibold tracking-tight text-slate-50" data-i18n="exp_jpo_title">
-                          Étudiant associé — Journées Portes Ouvertes (IESE)
-                        </h4>
-                        <p class="mt-2 text-sm leading-relaxed text-slate-400" data-i18n="exp_jpo_desc">
-                          Représentation du département systèmes embarqués (IESE), démonstration de prototypes matériels et orientation des futurs élèves-ingénieurs et de leurs familles.
-                        </p>
-                      </article>
-                    </li>
-
-                    <!-- Complétude -->
-                    <li class="relative">
-                      <span
-                        class="absolute top-6 -left-6 flex h-[11px] w-[11px] items-center justify-center rounded-full border border-slate-500 bg-canvas"
-                        aria-hidden="true"
-                      ></span>
-                      <article class="rounded border border-line bg-surface p-5">
-                        <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                          <span class="font-mono text-xs font-medium text-slate-400 tabular-nums" data-i18n="exp_2_period">
-                            Janv. – Avril 2026
-                          </span>
-                          <span class="font-mono text-[11px] text-slate-400" data-i18n="exp_2_org">
-                            Complétude, Grenoble
-                          </span>
-                        </div>
-                        <h4 class="mt-2 text-base font-semibold tracking-tight text-slate-50" data-i18n="exp_2_title">
-                          Professeur particulier (Maths &amp; Physique)
-                        </h4>
-                        <p class="mt-2 text-sm leading-relaxed text-slate-400" data-i18n="exp_2_desc">
-                          Accompagnement académique individualisé, méthodologie de résolution de problèmes et préparation aux examens.
-                        </p>
-                      </article>
-                    </li>
-
-                    <!-- Polyprimaire -->
-                    <li class="relative">
-                      <span
-                        class="absolute top-6 -left-6 flex h-[11px] w-[11px] items-center justify-center rounded-full border border-slate-500 bg-canvas"
-                        aria-hidden="true"
-                      ></span>
-                      <article class="rounded border border-line bg-surface p-5">
-                        <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                          <span class="font-mono text-xs font-medium text-slate-400 tabular-nums" data-i18n="exp_3_period">
-                            2025 – 2026
-                          </span>
-                          <span class="font-mono text-[11px] text-slate-400" data-i18n="exp_3_org">
-                            Polytech Grenoble
-                          </span>
-                        </div>
-                        <h4 class="mt-2 text-base font-semibold tracking-tight text-slate-50" data-i18n="exp_3_title">
-                          Projet Polyprimaire
-                        </h4>
-                        <p class="mt-2 text-sm leading-relaxed text-slate-400" data-i18n="exp_3_desc">
-                          Conception en équipe de 7 de scripts d'acquisition capteurs sur robots mBot Ranger (Arduino/mBlock) et animation d'ateliers d'initiation à la robotique en école primaire.
-                        </p>
-                      </article>
-                    </li>
-                  </ol>
-                </div>
-              </div>
-            </div>
-
-            <!-- Encart compact : Langues & Centres d'intérêt -->
-            <div class="reveal mt-10 rounded border border-line bg-surface p-6" data-reveal-delay="80">
-              <div class="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-line/80">
-                <h3 class="font-mono text-xs font-medium text-plasma" data-i18n="extra_heading">
-                  Langues &amp; Centres d'intérêt
-                </h3>
-                <span class="font-mono text-[11px] text-slate-400" data-i18n="extra_meta">
-                  Profil complémentaire
-                </span>
-              </div>
-
-              <div class="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2">
-                <!-- Langues -->
-                <div>
-                  <p class="font-mono text-xs font-medium text-slate-300" data-i18n="extra_lang_label">
-                    Langues
-                  </p>
-                  <div class="mt-2.5 flex flex-wrap gap-2">
-                    <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="extra_lang_fr">
-                      Français — langue maternelle
-                    </span>
-                    <span class="rounded border border-line bg-canvas/85 px-2.5 py-1 font-mono text-xs text-slate-200" data-i18n="extra_lang_en">
-                      Anglais — B2 (préparation TOEIC)
-                    </span>
-                  </div>
-                </div>
-
-                <!-- Centres d'intérêt -->
-                <div>
-                  <p class="font-mono text-xs font-medium text-slate-300" data-i18n="extra_interests_label">
-                    Centres d'intérêt
-                  </p>
-                  <p class="mt-2.5 text-sm leading-relaxed text-slate-400" data-i18n="extra_interests_text">
-                    Veille scientifique sur la fusion nucléaire (revues Nuclear Fusion et Fusion Engineering and Design), basketball, philosophie, cuisine.
-                  </p>
-                </div>
               </div>
             </div>
           </div>
@@ -2883,10 +2888,10 @@
           hero_key2_sub: 'CAO PCB KiCad 10, Analogique & Asservissement',
           hero_key3_title: 'SIMULATION TOKAMAK & DEEP RL',
           hero_key3_sub: 'Transport plasma en C & Agent Double DQN (98,5 %)',
-          signet_01: '01 · DÉMARCHE',
+          signet_01: '01 · FORMATION',
           signet_02: '02 · PROJETS',
-          signet_03: '03 · COMPÉTENCES',
-          signet_04: '04 · PARCOURS',
+          signet_03: '03 · DÉMARCHE',
+          signet_04: '04 · COMPÉTENCES',
           signet_05: '05 · CONTACT',
           hero_affiliation: 'IESE3 — Polytech Grenoble',
           hero_location: "Saint-Martin-d'Hères / Grenoble, France",
@@ -3127,10 +3132,10 @@
           hero_key2_sub: 'KiCad 10 PCB CAD, Analog & Servo Control',
           hero_key3_title: 'TOKAMAK SIMULATION & DEEP RL',
           hero_key3_sub: 'C Plasma Transport Solver & Double DQN (98.5%)',
-          signet_01: '01 · APPROACH',
+          signet_01: '01 · EDUCATION',
           signet_02: '02 · PROJECTS',
-          signet_03: '03 · SKILLS',
-          signet_04: '04 · BACKGROUND',
+          signet_03: '03 · APPROACH',
+          signet_04: '04 · SKILLS',
           signet_05: '05 · CONTACT',
           hero_affiliation: 'IESE3 — Polytech Grenoble',
           hero_location: "Saint-Martin-d'Hères / Grenoble, France",
@@ -3496,9 +3501,9 @@
       });
 
       /* -------------------------------------------------------------------
-         3. Scroll-Spy déterministe sur les sections (ACCUEIL actif en haut)
+         3. Scroll-Spy continu et monotone (ordre identique à la navbar)
       ------------------------------------------------------------------- */
-      const sectionIds = ['demarche', 'projets', 'competences', 'parcours', 'contact'];
+      const sectionIds = ['parcours', 'projets', 'demarche', 'competences', 'contact'];
       const navLinks = Array.from(document.querySelectorAll('[data-nav-link]'));
       let scrollSpyTicking = false;
 
@@ -3521,11 +3526,6 @@
           siteHeaderEl.classList.toggle('shadow-md', scrollY > 16);
         }
 
-        if (scrollY < 200) {
-          setActiveSection('top');
-          return;
-        }
-
         // En bas de document, active systématiquement la dernière section (#contact)
         const docHeight = document.documentElement.scrollHeight;
         if (window.innerHeight + scrollY >= docHeight - 48) {
@@ -3533,7 +3533,7 @@
           return;
         }
 
-        const triggerLine = window.innerHeight * 0.35;
+        const triggerLine = Math.max(120, window.innerHeight * 0.3);
         let currentId = 'top';
         sectionIds.forEach(function (id) {
           const el = document.getElementById(id);

@@ -11,12 +11,12 @@ Portfolio bilingue (**FR / EN**) présentant mes projets personnels, mes projets
 
 ## Contenu du portfolio
 
-Le site est organisé en 5 chapitres sobres :
+Le site est organisé en 5 chapitres continus (dans l'ordre exact de la barre de navigation) :
 
-1. **`01 · Démarche` (*Ma façon de travailler*)** : lien entre modélisation physique (prépa MPSI/MP), programmation bas niveau par registres sur STM32 et intérêt pour l'instrumentation scientifique / la fusion nucléaire, accompagné d'une vue interactive reliant les réalisations en 4 étapes (*1. Physique & Modèles* → *2. Électronique & PCB* → *3. STM32 Bare-Metal* → *4. Contrôle, Signal & RL*).
+1. **`01 · Formation` (*Parcours & Expériences*)** : formation (Polytech Grenoble IESE, CPGE MPSI/MP, TIPE sur la fusion nucléaire contrôlée), expériences et engagements.
 2. **`02 · Projets` (*Projets & travaux pratiques*)** : 11 réalisations filtrables par domaine, avec indication explicite du cadre (*projet personnel*, *équipe / binôme* ou *TP / bureau d'études*), photos de montages, relevés d'oscilloscope, études de cas et liens vers les dépôts publics.
-3. **`03 · Compétences`** : synthèse directe des outils, langages, microcontrôleurs et appareils de mesure pratiqués.
-4. **`04 · Parcours`** : formation (Polytech Grenoble IESE, CPGE MPSI/MP, TIPE sur la fusion nucléaire contrôlée), expériences et engagements.
+3. **`03 · Démarche` (*Ma façon de travailler*)** : lien entre modélisation physique (prépa MPSI/MP), programmation bas niveau par registres sur STM32 et intérêt pour l'instrumentation scientifique / la fusion nucléaire, accompagné d'une vue interactive reliant les réalisations en 4 étapes (*1. Physique & Modèles* → *2. Électronique & PCB* → *3. STM32 Bare-Metal* → *4. Contrôle, Signal & RL*).
+4. **`04 · Compétences`** : synthèse directe des outils, langages, microcontrôleurs et appareils de mesure pratiqués.
 5. **`05 · Contact`** : coordonnées universitaires, téléchargement du CV PDF (`FR` / `EN`), GitHub et LinkedIn.
 
 ---
